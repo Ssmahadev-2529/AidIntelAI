@@ -1,0 +1,120 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --p-bg: #f6f5f0;
+  --p-surface: #ffffff;
+  --p-surface-2: #efede6;
+  --p-ink: #1c1c1c;
+  --p-muted: #5a5955;
+  --p-accent: #2f5e4e;
+  --p-accent-ink: #ffffff;
+  --p-hairline: rgba(28, 28, 28, 0.13);
+  --p-hairline-strong: rgba(28, 28, 28, 0.24);
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --p-bg: #1c1c1c;
+  --p-surface: #262626;
+  --p-surface-2: #2e2e2c;
+  --p-ink: #f1f1ef;
+  --p-muted: #9a9b96;
+  --p-accent: #8fa68e;
+  --p-accent-ink: #1c1c1c;
+  --p-hairline: rgba(241, 241, 239, 0.13);
+  --p-hairline-strong: rgba(241, 241, 239, 0.24);
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--p-bg);
+  color: var(--p-ink);
+  font-family: "Reddit Sans", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 10;
+}
+
+/* Skip link: hidden until first Tab */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Tasteskill micro-interaction layer: crisp step on hover, press on active, visible 2px focus ring */
+@media (hover: hover) and (pointer: fine) {
+  .ts-btn {
+    transition: transform 150ms var(--ease-ui), background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+  }
+  .ts-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .ts-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  .ts-card-link {
+    transition: transform 180ms var(--ease-ui), border-color 180ms var(--ease-ui), background-color 180ms var(--ease-ui);
+  }
+  .ts-card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-hairline-strong);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+/* Entrance once on view switch */
+@keyframes tsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ts-enter {
+  animation: tsEnter 360ms var(--ease-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-btn,
+  .ts-card-link,
+  .ts-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

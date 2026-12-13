@@ -1,0 +1,570 @@
+{
+  "important_column_missing_summary": {
+    "activity": [
+      {
+        "column": "iati_identifier",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "title_narrative",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "reporting_org_ref",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "reporting_org_type",
+        "inferred_type": "int",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "reporting_org_narrative",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "recipient_country_code",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "recipient_country_percentage",
+        "inferred_type": "string",
+        "missing_count": 3356,
+        "missing_pct": 40.42
+      },
+      {
+        "column": "recipient_region_code",
+        "inferred_type": "string",
+        "missing_count": 6915,
+        "missing_pct": 83.28
+      },
+      {
+        "column": "sector_vocabulary",
+        "inferred_type": "string",
+        "missing_count": 665,
+        "missing_pct": 8.01
+      },
+      {
+        "column": "sector_code",
+        "inferred_type": "string",
+        "missing_count": 348,
+        "missing_pct": 4.19
+      },
+      {
+        "column": "sector_percentage",
+        "inferred_type": "string",
+        "missing_count": 3216,
+        "missing_pct": 38.73
+      },
+      {
+        "column": "sector_narrative",
+        "inferred_type": "string",
+        "missing_count": 5850,
+        "missing_pct": 70.46
+      },
+      {
+        "column": "activity_status_code",
+        "inferred_type": "int",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "activity_date_type",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "activity_date_iso_date",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "default_currency",
+        "inferred_type": "string",
+        "missing_count": 133,
+        "missing_pct": 1.6
+      },
+      {
+        "column": "budget_not_provided",
+        "inferred_type": "int",
+        "missing_count": 8294,
+        "missing_pct": 99.89
+      },
+      {
+        "column": "budget_value",
+        "inferred_type": "string",
+        "missing_count": 3532,
+        "missing_pct": 42.54
+      },
+      {
+        "column": "transaction_value",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    ],
+    "budgets": [
+      {
+        "column": "iati_identifier",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "budget_type",
+        "inferred_type": "int",
+        "missing_count": 721,
+        "missing_pct": 1.14
+      },
+      {
+        "column": "budget_status",
+        "inferred_type": "int",
+        "missing_count": 3513,
+        "missing_pct": 5.56
+      },
+      {
+        "column": "budget_period_start_iso_date",
+        "inferred_type": "timestamp",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "budget_period_end_iso_date",
+        "inferred_type": "timestamp",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "budget_value",
+        "inferred_type": "double",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "budget_value_currency",
+        "inferred_type": "string",
+        "missing_count": 1836,
+        "missing_pct": 2.91
+      },
+      {
+        "column": "default_currency",
+        "inferred_type": "string",
+        "missing_count": 577,
+        "missing_pct": 0.91
+      },
+      {
+        "column": "budget_value_value_date",
+        "inferred_type": "timestamp",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "reporting_org_ref",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "recipient_country_code",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "sector_code",
+        "inferred_type": "string",
+        "missing_count": 8,
+        "missing_pct": 0.01
+      },
+      {
+        "column": "activity_status_code",
+        "inferred_type": "int",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    ],
+    "transactions": [
+      {
+        "column": "iati_identifier",
+        "inferred_type": "string",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "transaction_ref",
+        "inferred_type": "string",
+        "missing_count": 44764,
+        "missing_pct": 73.66
+      },
+      {
+        "column": "transaction_transaction_type_code",
+        "inferred_type": "int",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "transaction_transaction_date_iso_date",
+        "inferred_type": "timestamp",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "transaction_value",
+        "inferred_type": "double",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "transaction_value_currency",
+        "inferred_type": "string",
+        "missing_count": 27704,
+        "missing_pct": 45.59
+      },
+      {
+        "column": "default_currency",
+        "inferred_type": "string",
+        "missing_count": 563,
+        "missing_pct": 0.93
+      },
+      {
+        "column": "transaction_value_value_date",
+        "inferred_type": "timestamp",
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      {
+        "column": "transaction_provider_org_ref",
+        "inferred_type": "string",
+        "missing_count": 17334,
+        "missing_pct": 28.52
+      },
+      {
+        "column": "transaction_provider_org_narrative",
+        "inferred_type": "string",
+        "missing_count": 18871,
+        "missing_pct": 31.05
+      },
+      {
+        "column": "transaction_receiver_org_ref",
+        "inferred_type": "string",
+        "missing_count": 41088,
+        "missing_pct": 67.61
+      },
+      {
+        "column": "transaction_receiver_org_narrative",
+        "inferred_type": "string",
+        "missing_count": 10129,
+        "missing_pct": 16.67
+      },
+      {
+        "column": "transaction_recipient_country_code",
+        "inferred_type": "string",
+        "missing_count": 60756,
+        "missing_pct": 99.97
+      },
+      {
+        "column": "transaction_sector_code",
+        "inferred_type": "string",
+        "missing_count": 60386,
+        "missing_pct": 99.36
+      }
+    ]
+  },
+  "activity_duplicate_id_samples": [
+    {
+      "iati_identifier": "CH-4-1980001674",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Collaboration in Biotechnology (ISCB)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1980001674",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "\ufeffCH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Collaboration in Biotechnology (ISCB)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1993000599",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "TERI-SDC Partnership: Scaling up Energy Efficient Technologies in Small Enterprises (EESE)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1993000599",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "TERI-SDC Partnership: Scaling up Energy Efficient Technologies in Small Enterprises (EESE)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1993000599",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2020-03-04T00:00:00Z",
+      "reporting_org_ref": "\ufeffCH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "TERI-SDC Partnership: Scaling up Energy Efficient Technologies in Small Enterprises (EESE)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1993000601",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "TERI-SDC Partnership: Scaling up Energy Efficient Technologies in Small Enterprises (EESE)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-1993000601",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "TERI-SDC Partnership: Scaling up Energy Efficient Technologies in Small Enterprises (EESE)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2007004235",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "USAR India -  Capacity building",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2007004235",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "USAR India -  Capacity building",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004749",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Construction assistance in India: Improving energy efficiency in buildings",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004749",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Construction assistance in India: Improving energy efficiency in buildings",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004750",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Construction assistance in India: Improving energy efficiency in buildings",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004750",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Construction assistance in India: Improving energy efficiency in buildings",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004751",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004751",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004751",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2020-03-04T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004751",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2021-04-26T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004752",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2018-12-13T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004752",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2019-03-11T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    },
+    {
+      "iati_identifier": "CH-4-2008004752",
+      "dataset_version": "2.03",
+      "last_updated_datetime": "2020-03-04T00:00:00Z",
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "title_narrative": "Indo-Swiss Programme on Building Energy Efficiency (BEEP)",
+      "activity_status_code": "2"
+    }
+  ],
+  "india_recipient_check": {
+    "total": 8303,
+    "has_IN_in_recipient_country": 8303,
+    "null_recipient_country": 0
+  },
+  "multiline_false_row_counts": {
+    "Activity.csv": 8303,
+    "Budgets.csv": 63169,
+    "Transactions.csv": 60772
+  },
+  "activities_without_budgets_top15_orgs": [
+    {
+      "reporting_org_ref": "US-EIN-300108263",
+      "reporting_org_narrative": "GlobalGiving",
+      "budget_not_provided": null,
+      "count": 1859
+    },
+    {
+      "reporting_org_ref": "XM-DAC-46004",
+      "reporting_org_narrative": "Asian Development Bank",
+      "budget_not_provided": null,
+      "count": 395
+    },
+    {
+      "reporting_org_ref": "XM-DAC-21-1",
+      "reporting_org_narrative": "DFAT / Irish Aid",
+      "budget_not_provided": null,
+      "count": 334
+    },
+    {
+      "reporting_org_ref": "FI-3",
+      "reporting_org_narrative": "Ministry for Foreign Affairs of Finland",
+      "budget_not_provided": null,
+      "count": 253
+    },
+    {
+      "reporting_org_ref": "CH-4",
+      "reporting_org_narrative": "Swiss Agency for Development and Cooperation (SDC)",
+      "budget_not_provided": null,
+      "count": 252
+    },
+    {
+      "reporting_org_ref": "AU-5",
+      "reporting_org_narrative": "Australian Aid",
+      "budget_not_provided": null,
+      "count": 96
+    },
+    {
+      "reporting_org_ref": "XM-DAC-3-1",
+      "reporting_org_narrative": "Ministry of Foreign Affairs\\, Denmark",
+      "budget_not_provided": null,
+      "count": 85
+    },
+    {
+      "reporting_org_ref": "GB-COH-03877777",
+      "reporting_org_narrative": "British International Investment plc",
+      "budget_not_provided": null,
+      "count": 57
+    },
+    {
+      "reporting_org_ref": "47045",
+      "reporting_org_narrative": "The Global Fund to Fight AIDS\\, Tuberculosis and Malaria",
+      "budget_not_provided": null,
+      "count": 20
+    },
+    {
+      "reporting_org_ref": "XM-DAC-41108",
+      "reporting_org_narrative": "International Fund for Agricultural Development",
+      "budget_not_provided": null,
+      "count": 17
+    },
+    {
+      "reporting_org_ref": "XM-DAC-41317",
+      "reporting_org_narrative": "Green Climate Fund",
+      "budget_not_provided": null,
+      "count": 13
+    },
+    {
+      "reporting_org_ref": "US-EIN-941655673",
+      "reporting_org_narrative": "The William and Flora Hewlett Foundation",
+      "budget_not_provided": null,
+      "count": 12
+    },
+    {
+      "reporting_org_ref": "CH-FDJP-CHE-110347351",
+      "reporting_org_narrative": "The Global Alliance for Improved Nutrition",
+      "budget_not_provided": null,
+      "count": 12
+    },
+    {
+      "reporting_org_ref": "GB-CHC-1171353",
+      "reporting_org_narrative": "Global Innovation Fund",
+      "budget_not_provided": null,
+      "count": 8
+    },
+    {
+      "reporting_org_ref": "XM-DAC-69-1",
+      "reporting_org_narrative": "Ministry of Foreign and European Affairs of the Slovak Republic,Ministerstvo zahrani\u010dn\u00fdch vec\u00ed a eur\u00f3pskych z\u00e1le\u017eitost\u00ed SR",
+      "budget_not_provided": null,
+      "count": 8
+    }
+  ]
+}

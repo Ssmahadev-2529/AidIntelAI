@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-11T22:32:39",
+  "usd_period_mismatch": [
+    {
+      "currency": "USD",
+      "budgeted_activities": 2855,
+      "pre_2015_budget": 5975178679.35,
+      "aligned_budget_2015_2026": 30415586111.78,
+      "post_2026_budget": 11532459606.84,
+      "total_effective_budget_all_years": 47923224397.97,
+      "pct_budget_outside_tx_window": 36.53
+    }
+  ],
+  "usd_budget_revisions": [
+    {
+      "currency": "USD",
+      "activities_with_revisions": 238,
+      "revised_periods": 14415,
+      "upward_revisions": 78,
+      "downward_revisions": 8206,
+      "unchanged_revisions": 6131,
+      "sum_original_budget": 50413920432.49,
+      "sum_revised_budget": 22406775642.23,
+      "net_revision_delta": -28007144790.26,
+      "net_revision_pct": -55.55
+    }
+  ],
+  "usd_schedule_delays": [
+    {
+      "currency": "USD",
+      "delay_bucket": "ON_TIME_OR_EARLY (<=0d)",
+      "comparable_activities": 1142,
+      "avg_start_delay_days": 45.1,
+      "avg_end_delay_days": -6.1,
+      "aligned_budget_2015_2026": 27861978268.6,
+      "net_disbursement_2015_2026": 33252059511.36,
+      "aligned_funding_gap": -5390081242.76,
+      "aggregate_utilization_pct": 119.35
+    },
+    {
+      "currency": "USD",
+      "delay_bucket": "MAJOR_DELAY (>180d)",
+      "comparable_activities": 346,
+      "avg_start_delay_days": 35.6,
+      "avg_end_delay_days": 395.8,
+      "aligned_budget_2015_2026": 1712098518.2,
+      "net_disbursement_2015_2026": 2247348692.08,
+      "aligned_funding_gap": -535250173.88,
+      "aggregate_utilization_pct": 131.26
+    },
+    {
+      "currency": "USD",
+      "delay_bucket": "MODERATE_DELAY (1-180d)",
+      "comparable_activities": 224,
+      "avg_start_delay_days": 7.7,
+      "avg_end_delay_days": 106.2,
+      "aligned_budget_2015_2026": 656372466.13,
+      "net_disbursement_2015_2026": 860256782.81,
+      "aligned_funding_gap": -203884316.68,
+      "aggregate_utilization_pct": 131.06
+    },
+    {
+      "currency": "USD",
+      "delay_bucket": "MISSING_PLANNED_OR_ACTUAL_DATES",
+      "comparable_activities": 51,
+      "avg_start_delay_days": null,
+      "avg_end_delay_days": null,
+      "aligned_budget_2015_2026": 185136858.85,
+      "net_disbursement_2015_2026": 110030986.92,
+      "aligned_funding_gap": 75105871.93,
+      "aggregate_utilization_pct": 59.43
+    }
+  ],
+  "usd_activity_status": [
+    {
+      "currency": "USD",
+      "activity_status_code": "3",
+      "activity_status_name": "Finalisation",
+      "comparable_activities": 388,
+      "aligned_budget_2015_2026": 22334132109.57,
+      "net_disbursement_2015_2026": 29645034908.68,
+      "aligned_funding_gap": -7310902799.11,
+      "aggregate_utilization_pct": 132.73
+    },
+    {
+      "currency": "USD",
+      "activity_status_code": "2",
+      "activity_status_name": "Implementation",
+      "comparable_activities": 672,
+      "aligned_budget_2015_2026": 4791772411.61,
+      "net_disbursement_2015_2026": 5267684587.14,
+      "aligned_funding_gap": -475912175.53,
+      "aggregate_utilization_pct": 109.93
+    },
+    {
+      "currency": "USD",
+      "activity_status_code": "4",
+      "activity_status_name": "Closed",
+      "comparable_activities": 609,
+      "aligned_budget_2015_2026": 2175946642.6,
+      "net_disbursement_2015_2026": 1548664682.22,
+      "aligned_funding_gap": 627281960.38,
+      "aggregate_utilization_pct": 71.17
+    },
+    {
+      "currency": "USD",
+      "activity_status_code": "1",
+      "activity_status_name": "Pipeline / Identification",
+      "comparable_activities": 94,
+      "aligned_budget_2015_2026": 1113734948.0,
+      "net_disbursement_2015_2026": 8311795.13,
+      "aligned_funding_gap": 1105423152.87,
+      "aggregate_utilization_pct": 0.75
+    }
+  ],
+  "top_unbudgeted_donors": [
+    {
+      "reporting_org_ref": "XM-DAC-46004",
+      "reporting_org_name": "Asian Development Bank",
+      "currency": "USD",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 336,
+      "tx_count": 15815,
+      "net_disbursement_2015_2026": 30812305711.44
+    },
+    {
+      "reporting_org_ref": "XM-DAC-46004",
+      "reporting_org_name": "Asian Development Bank",
+      "currency": "INR",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 28,
+      "tx_count": 1581,
+      "net_disbursement_2015_2026": 10100000000.0
+    },
+    {
+      "reporting_org_ref": "44000",
+      "reporting_org_name": "World Bank",
+      "currency": "USD",
+      "comparability_status": "ZERO_ALIGNED_BUDGET_WITH_TX",
+      "activity_count": 64,
+      "tx_count": 540,
+      "net_disbursement_2015_2026": 3047830326.0
+    },
+    {
+      "reporting_org_ref": "XM-DAC-3-1",
+      "reporting_org_name": "Ministry of Foreign Affairs, Denmark",
+      "currency": "DKK",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 85,
+      "tx_count": 1172,
+      "net_disbursement_2015_2026": 2023508377.27
+    },
+    {
+      "reporting_org_ref": "44000",
+      "reporting_org_name": "World Bank",
+      "currency": "USD",
+      "comparability_status": "ZERO_VALUE_BUDGET_ONLY",
+      "activity_count": 16,
+      "tx_count": 309,
+      "net_disbursement_2015_2026": 1823193057.0
+    },
+    {
+      "reporting_org_ref": "GB-COH-03877777",
+      "reporting_org_name": "British International Investment plc",
+      "currency": "USD",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 57,
+      "tx_count": 57,
+      "net_disbursement_2015_2026": 1300777316.32
+    },
+    {
+      "reporting_org_ref": "NL-KVK-61172863",
+      "reporting_org_name": "Stichting fondsbeheer DGGF lokaal MKB",
+      "currency": "INR",
+      "comparability_status": "CURRENCY_MISMATCH_UNBUDGETED_CCY",
+      "activity_count": 1,
+      "tx_count": 34,
+      "net_disbursement_2015_2026": 765433657.0
+    },
+    {
+      "reporting_org_ref": "DE-1",
+      "reporting_org_name": "Bundesministerium f\u00fcr wirtschaftliche Zusammenarbeit und Entwicklung (BMZ)",
+      "currency": "EUR",
+      "comparability_status": "ZERO_ALIGNED_BUDGET_WITH_TX",
+      "activity_count": 43,
+      "tx_count": 118,
+      "net_disbursement_2015_2026": 734278763.63
+    },
+    {
+      "reporting_org_ref": "XM-DAC-41317",
+      "reporting_org_name": "Green Climate Fund",
+      "currency": "USD",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 13,
+      "tx_count": 30,
+      "net_disbursement_2015_2026": 635329863.82
+    },
+    {
+      "reporting_org_ref": "47045",
+      "reporting_org_name": "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+      "currency": "USD",
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "activity_count": 19,
+      "tx_count": 115,
+      "net_disbursement_2015_2026": 618572211.97
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-11T22:22:28",
+  "activity": {
+    "raw_rows": 8303,
+    "clean_rows": 8215,
+    "rejected_rows": 88,
+    "activity_sectors_rows": 11334,
+    "activity_countries_rows": 15219
+  },
+  "budgets": {
+    "raw_rows": 63169,
+    "clean_rows": 62465,
+    "superseded_original_rows": 21449,
+    "effective_budget_rows": 41016,
+    "rejected_rows": 704,
+    "rejection_breakdown": [
+      {
+        "rejection_reason": "NEGATIVE_BUDGET_VALUE",
+        "count": 514
+      },
+      {
+        "rejection_reason": "DUPLICATE_BUDGET_RECORD",
+        "count": 101
+      },
+      {
+        "rejection_reason": "END_BEFORE_START",
+        "count": 51
+      },
+      {
+        "rejection_reason": "OUT_OF_RANGE_YEAR",
+        "count": 38
+      }
+    ]
+  },
+  "transactions": {
+    "raw_rows": 60772,
+    "clean_rows": 59931,
+    "rejected_rows": 841,
+    "rejection_breakdown": [
+      {
+        "rejection_reason": "EXACT_DUPLICATE_TRANSACTION",
+        "count": 841
+      }
+    ]
+  }
+}

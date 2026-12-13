@@ -1,0 +1,63 @@
+{
+  "union_distinct_ids": 8215,
+  "in_activity": 8215,
+  "in_budgets": 4754,
+  "in_transactions": 8176,
+  "a_and_b": 4754,
+  "a_and_t": 8176,
+  "b_and_t": 4747,
+  "all_three": 4747,
+  "only_activity": 32,
+  "budgets_not_in_activity": 0,
+  "transactions_not_in_activity": 0,
+  "budget_rows_matched_to_activity": 63169,
+  "total_budget_rows_with_id": 63169,
+  "tx_rows_matched_to_activity": 60772,
+  "total_tx_rows_with_id": 60772,
+  "naive_budgets_x_tx_cartesian_rows": 1224384,
+  "max_single_activity_cartesian_rows": 17178,
+  "pct_activity_with_budget": 57.87,
+  "pct_activity_with_tx": 99.53,
+  "pct_activity_with_both": 57.78,
+  "pct_budget_ids_in_activity": 100.0,
+  "pct_tx_ids_in_activity": 100.0,
+  "pct_budget_rows_matched_to_activity": 100.0,
+  "pct_tx_rows_matched_to_activity": 100.0,
+  "top5_cartesian_fanout_examples": [
+    {
+      "id": "GB-CHC-207544-61007",
+      "a_cnt": 1,
+      "b_cnt": 7,
+      "t_cnt": 2454,
+      "cartesian_rows": 17178
+    },
+    {
+      "id": "44000-P121731",
+      "a_cnt": 1,
+      "b_cnt": 262,
+      "t_cnt": 62,
+      "cartesian_rows": 16244
+    },
+    {
+      "id": "44000-P146653",
+      "a_cnt": 1,
+      "b_cnt": 262,
+      "t_cnt": 61,
+      "cartesian_rows": 15982
+    },
+    {
+      "id": "44000-P096124",
+      "a_cnt": 1,
+      "b_cnt": 300,
+      "t_cnt": 53,
+      "cartesian_rows": 15900
+    },
+    {
+      "id": "44000-P155303",
+      "a_cnt": 1,
+      "b_cnt": 210,
+      "t_cnt": 71,
+      "cartesian_rows": 14910
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Environment & Secrets (never commit real keys or DB credentials)
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!.env.example
+!frontend/.env.example
+
+# Original multi-GB IATI Datastore CSVs (keep local only, never push to GitHub)
+Activity.csv
+Budgets.csv
+Transactions.csv
+
+# Runtime artifacts & local DB
+backend/aidintel_meta.db
+ingestion_snapshots/
+logs/
+.playwright-mcp/
+.taste-skill/
+frontend/.taste-skill/
+
+# Dependencies & Build outputs
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

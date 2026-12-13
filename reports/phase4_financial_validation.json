@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-11T22:20:04",
+  "activity_embedded_tx_type_counts": [
+    {
+      "tx_type_code": "3",
+      "count": 65630,
+      "meaning": "Disbursement"
+    },
+    {
+      "tx_type_code": "5",
+      "count": 35220,
+      "meaning": "Interest Payment"
+    },
+    {
+      "tx_type_code": "4",
+      "count": 33063,
+      "meaning": "Expenditure"
+    },
+    {
+      "tx_type_code": "6",
+      "count": 32739,
+      "meaning": "Loan Repayment"
+    },
+    {
+      "tx_type_code": "2",
+      "count": 14414,
+      "meaning": "Outgoing Commitment"
+    },
+    {
+      "tx_type_code": "1",
+      "count": 9414,
+      "meaning": "Incoming Funds"
+    },
+    {
+      "tx_type_code": "11",
+      "count": 8338,
+      "meaning": "Incoming Commitment"
+    },
+    {
+      "tx_type_code": "7",
+      "count": 103,
+      "meaning": "Reimbursement"
+    },
+    {
+      "tx_type_code": "8",
+      "count": 83,
+      "meaning": "Purchase of Equity"
+    },
+    {
+      "tx_type_code": "10",
+      "count": 3,
+      "meaning": "Credit Guarantee"
+    }
+  ],
+  "budgets_validation": {
+    "total_rows": 63169,
+    "non_numeric_value": 0,
+    "positive_rows": 33995,
+    "zero_rows": 28634,
+    "negative_rows": 540,
+    "missing_eff_currency": 0,
+    "invalid_dates": 0,
+    "end_before_start": 51,
+    "out_of_range_year_rows": 39,
+    "rows_in_2015_2026_window": 41825,
+    "rows_pre_2015": 14995,
+    "rows_post_2026": 6349
+  },
+  "budgets_orig_vs_revised_overlap": {
+    "overlapping_periods_with_both_orig_and_rev": 21357,
+    "activities_with_orig_rev_overlap": 246
+  },
+  "transactions_validation": {
+    "total_rows": 60772,
+    "non_numeric_value": 0,
+    "positive_rows": 44433,
+    "zero_rows": 14243,
+    "negative_reversals": 2096,
+    "missing_eff_currency": 0,
+    "invalid_dates": 0
+  },
+  "transactions_csv_type_breakdown": [
+    {
+      "tx_type": "3",
+      "row_count": 60772,
+      "nominal_sum": 102691741273.12106,
+      "meaning": "Disbursement"
+    }
+  ],
+  "cross_dataset_currency_compatibility": {
+    "activities_in_both_datasets": 4741,
+    "activities_with_at_least_one_matching_currency": 4738,
+    "activities_with_currency_mismatch_only": 3
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-11T22:23:11",
+  "row_counts": {
+    "budget_activity_currency_year": 12206,
+    "tx_activity_currency_year": 15452,
+    "activity_currency_year_fact": 20293,
+    "activity_currency_summary": 8205
+  },
+  "comparability_status_breakdown": [
+    {
+      "comparability_status": "ALIGNED_COMPARABLE",
+      "count": 3455
+    },
+    {
+      "comparability_status": "UNBUDGETED_DISBURSEMENT",
+      "count": 3437
+    },
+    {
+      "comparability_status": "ZERO_ALIGNED_BUDGET_WITH_TX",
+      "count": 1195
+    },
+    {
+      "comparability_status": "ZERO_VALUE_BUDGET_ONLY",
+      "count": 97
+    },
+    {
+      "comparability_status": "CURRENCY_MISMATCH_UNBUDGETED_CCY",
+      "count": 17
+    },
+    {
+      "comparability_status": "BUDGET_OUTSIDE_TX_WINDOW",
+      "count": 4
+    }
+  ],
+  "max_budget_reconciliation_diff": 1.52587890625e-05,
+  "max_tx_reconciliation_diff": 4.57763671875e-05,
+  "reconciliation_passed": true,
+  "currency_reconciliation": [
+    {
+      "currency": "AUD",
+      "source_clean_budget": 19435416.0,
+      "integrated_budget": 19435416.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 70625295.0,
+      "integrated_net_disbursement": 70625295.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "CAD",
+      "source_clean_budget": 2340014746.01,
+      "integrated_budget": 2340014746.01,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 2134501648.1,
+      "integrated_net_disbursement": 2134501648.1,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "CHF",
+      "source_clean_budget": 0.0,
+      "integrated_budget": 0.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 49797928.0,
+      "integrated_net_disbursement": 49797928.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "DKK",
+      "source_clean_budget": 99992323.0,
+      "integrated_budget": 99992323.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 2060425720.95,
+      "integrated_net_disbursement": 2060425720.9499998,
+      "tx_abs_diff": 2.384185791015625e-07
+    },
+    {
+      "currency": "EUR",
+      "source_clean_budget": 11964140415.400013,
+      "integrated_budget": 11964140415.399998,
+      "budget_abs_diff": 1.52587890625e-05,
+      "source_clean_net_disbursement": 7561626234.81493,
+      "integrated_net_disbursement": 7561626234.814942,
+      "tx_abs_diff": 1.239776611328125e-05
+    },
+    {
+      "currency": "GBP",
+      "source_clean_budget": 2425042746.1565304,
+      "integrated_budget": 2425042746.15653,
+      "budget_abs_diff": 4.76837158203125e-07,
+      "source_clean_net_disbursement": 1218973639.16714,
+      "integrated_net_disbursement": 1218973639.1671395,
+      "tx_abs_diff": 4.76837158203125e-07
+    },
+    {
+      "currency": "IDR",
+      "source_clean_budget": 0.0,
+      "integrated_budget": 0.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 220401600.0,
+      "integrated_net_disbursement": 220401600.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "INR",
+      "source_clean_budget": 1208630504.0,
+      "integrated_budget": 1208630504.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 12032310144.0,
+      "integrated_net_disbursement": 12032310144.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "KRW",
+      "source_clean_budget": 1636981352.0,
+      "integrated_budget": 1636981352.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 904083474.0,
+      "integrated_net_disbursement": 904083474.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "NGN",
+      "source_clean_budget": 0.0,
+      "integrated_budget": 0.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 49895717.879999995,
+      "integrated_net_disbursement": 49895717.879999995,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "NOK",
+      "source_clean_budget": 552484350.0,
+      "integrated_budget": 552484350.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 498047444.0,
+      "integrated_net_disbursement": 498047444.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "PKR",
+      "source_clean_budget": 797452.0,
+      "integrated_budget": 797452.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 0.0,
+      "integrated_net_disbursement": 0.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "SEK",
+      "source_clean_budget": 34355440.0,
+      "integrated_budget": 34355440.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 2532000.0,
+      "integrated_net_disbursement": 2532000.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "USD",
+      "source_clean_budget": 47923224397.969635,
+      "integrated_budget": 47923224397.96962,
+      "budget_abs_diff": 1.52587890625e-05,
+      "source_clean_net_disbursement": 75493152647.55899,
+      "integrated_net_disbursement": 75493152647.55894,
+      "tx_abs_diff": 4.57763671875e-05
+    },
+    {
+      "currency": "VND",
+      "source_clean_budget": 0.0,
+      "integrated_budget": 0.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 107802576.0,
+      "integrated_net_disbursement": 107802576.0,
+      "tx_abs_diff": 0.0
+    },
+    {
+      "currency": "XDR",
+      "source_clean_budget": 0.0,
+      "integrated_budget": 0.0,
+      "budget_abs_diff": 0.0,
+      "source_clean_net_disbursement": 201790903.66000003,
+      "integrated_net_disbursement": 201790903.66000003,
+      "tx_abs_diff": 0.0
+    }
+  ]
+}

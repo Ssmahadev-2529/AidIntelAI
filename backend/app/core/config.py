@@ -1,0 +1,52 @@
+"""Application configuration using Pydantic Settings and environment variables."""
+
+import secrets
+from pathlib import Path
+from typing import List, Optional
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="AIDINTEL_",
+        env_file=".env",
+        extra="ignore",
+    )
+
+    app_name: str = "AIDINTEL – Global Development Aid Intelligence API"
+    app_version: str = "1.0.0"
+    base_dir: Path = Path(r"D:\Myprojects\BDA495")
+    cors_origins: List[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
+    aligned_start_year: int = 2015
+    aligned_end_year: int = 2026
+    min_valid_year: int = 1990
+    max_valid_year: int = 2055
+
+    # Database & auth settings (populated via env vars; ephemeral fallback key avoids hardcoded secrets)
+    database_url: str = f"sqlite:///{(Path(r'D:\Myprojects\BDA495') / 'backend' / 'aidintel_meta.db').as_posix()}"
+    jwt_secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 120
+    bootstrap_admin_secret: Optional[str] = None
+
+    @property
+    def processed_dir(self) -> Path:
+        return self.base_dir / "processed"
+
+    @property
+    def output_dir(self) -> Path:
+        return self.base_dir / "output"
+
+    @property
+    def reports_dir(self) -> Path:
+        return self.base_dir / "reports"
+
+
+settings = Settings()

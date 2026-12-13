@@ -1,0 +1,25 @@
+{
+  "indicator": "PA.NUS.FCRF",
+  "indicator_name": "Official exchange rate (LCU per US$, period average)",
+  "source_url": "https://api.worldbank.org/v2/country/IND;EMU;GBR;CAN;AUS;KOR;PAK;VNM;IDN;NGA;CHE;SWE;NOR;DNK/indicator/PA.NUS.FCRF?format=json&date=1990:2025&per_page=1000",
+  "retrieved_utc": "2026-12-13T07:03:39.161527+00:00",
+  "rows_loaded": 531,
+  "currencies_covered": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "DKK",
+    "EUR",
+    "GBP",
+    "IDR",
+    "INR",
+    "KRW",
+    "NGN",
+    "NOK",
+    "PKR",
+    "SEK",
+    "USD",
+    "VND"
+  ],
+  "missing_note": "Currencies/years absent from WDI PA.NUS.FCRF (e.g., XDR IMF SDRs or future post-2025 years) are NOT interpolated or invented and remain explicitly UNCONVERTED."
+}

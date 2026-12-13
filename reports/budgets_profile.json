@@ -1,0 +1,2666 @@
+{
+  "dataset": "Budgets.csv",
+  "generated_at": "2026-12-11T17:44:39",
+  "elapsed_sec": 224.06,
+  "file_metadata": {
+    "path": "D:\\Myprojects\\BDA495\\Budgets.csv",
+    "size_bytes": 1294652371,
+    "size_mb": 1234.68,
+    "size_gb": 1.2057,
+    "format": "CSV (RFC 4180 quoted, multi-value fields serialized with ',' and '\\,')",
+    "delimiter": ",",
+    "quote_char": "\"",
+    "has_utf8_bom": false,
+    "encoding_head_4mb_utf8_valid": true,
+    "line_ending_crlf": false,
+    "line_ending_lf": true
+  },
+  "row_count": 63169,
+  "column_count": 267,
+  "corrupt_record_count": 0,
+  "columns": [
+    "dataset_version",
+    "dataset_generated_datetime",
+    "dataset_linked_data_default",
+    "last_updated_datetime",
+    "xml_lang",
+    "default_currency",
+    "humanitarian",
+    "hierarchy",
+    "linked_data_uri",
+    "budget_not_provided",
+    "iati_identifier",
+    "reporting_org_ref",
+    "reporting_org_type",
+    "reporting_org_secondary_reporter",
+    "reporting_org_narrative",
+    "reporting_org_narrative_xml_lang",
+    "title_narrative",
+    "title_narrative_xml_lang",
+    "description_type",
+    "description_narrative",
+    "description_narrative_xml_lang",
+    "participating_org_ref",
+    "participating_org_type",
+    "participating_org_role",
+    "participating_org_activity_id",
+    "participating_org_crs_channel_code",
+    "participating_org_narrative",
+    "participating_org_narrative_xml_lang",
+    "other_identifier_ref",
+    "other_identifier_type",
+    "other_identifier_owner_org_ref",
+    "other_identifier_owner_org_narrative",
+    "other_identifier_owner_org_narrative_xml_lang",
+    "activity_status_code",
+    "activity_date_type",
+    "activity_date_iso_date",
+    "activity_date_narrative",
+    "activity_date_narrative_xml_lang",
+    "contact_info_type",
+    "contact_info_organisation_narrative",
+    "contact_info_organisation_narrative_xml_lang",
+    "contact_info_department_narrative",
+    "contact_info_department_narrative_xml_lang",
+    "contact_info_person_name_narrative",
+    "contact_info_person_name_narrative_xml_lang",
+    "contact_info_job_title_narrative",
+    "contact_info_job_title_narrative_xml_lang",
+    "contact_info_telephone",
+    "contact_info_email",
+    "contact_info_website",
+    "contact_info_mailing_address_narrative",
+    "contact_info_mailing_address_narrative_xml_lang",
+    "activity_scope_code",
+    "recipient_country_code",
+    "recipient_country_percentage",
+    "recipient_country_narrative",
+    "recipient_country_narrative_xml_lang",
+    "recipient_region_code",
+    "recipient_region_vocabulary",
+    "recipient_region_vocabulary_uri",
+    "recipient_region_percentage",
+    "recipient_region_narrative",
+    "recipient_region_narrative_xml_lang",
+    "location_ref",
+    "location_location_reach_code",
+    "location_location_id_code",
+    "location_location_id_vocabulary",
+    "location_name_narrative",
+    "location_name_narrative_xml_lang",
+    "location_description_narrative",
+    "location_description_narrative_xml_lang",
+    "location_activity_description_narrative",
+    "location_activity_description_narrative_xml_lang",
+    "location_administrative_code",
+    "location_administrative_vocabulary",
+    "location_administrative_level",
+    "location_point_srsName",
+    "location_point_pos",
+    "location_exactness_code",
+    "location_location_class_code",
+    "location_feature_designation_code",
+    "sector_vocabulary",
+    "sector_vocabulary_uri",
+    "sector_code",
+    "sector_percentage",
+    "sector_narrative",
+    "sector_narrative_xml_lang",
+    "tag_code",
+    "tag_vocabulary",
+    "tag_vocabulary_uri",
+    "tag_narrative",
+    "tag_narrative_xml_lang",
+    "country_budget_items_vocabulary",
+    "country_budget_items_budget_item_code",
+    "country_budget_items_budget_item_percentage",
+    "country_budget_items_budget_item_description_narrative",
+    "country_budget_items_budget_item_description_narrative_xml_lang",
+    "humanitarian_scope_type",
+    "humanitarian_scope_vocabulary",
+    "humanitarian_scope_vocabulary_uri",
+    "humanitarian_scope_code",
+    "humanitarian_scope_narrative",
+    "humanitarian_scope_narrative_xml_lang",
+    "policy_marker_vocabulary",
+    "policy_marker_vocabulary_uri",
+    "policy_marker_code",
+    "policy_marker_significance",
+    "policy_marker_narrative",
+    "policy_marker_narrative_xml_lang",
+    "collaboration_type_code",
+    "default_flow_type_code",
+    "default_finance_type_code",
+    "default_aid_type_code",
+    "default_aid_type_vocabulary",
+    "default_tied_status_code",
+    "budget_type",
+    "budget_status",
+    "budget_period_start_iso_date",
+    "budget_period_end_iso_date",
+    "budget_value",
+    "budget_value_currency",
+    "budget_value_value_date",
+    "planned_disbursement_type",
+    "planned_disbursement_period_start_iso_date",
+    "planned_disbursement_period_end_iso_date",
+    "planned_disbursement_value",
+    "planned_disbursement_value_currency",
+    "planned_disbursement_value_value_date",
+    "planned_disbursement_provider_org_ref",
+    "planned_disbursement_provider_org_provider_activity_id",
+    "planned_disbursement_provider_org_type",
+    "planned_disbursement_provider_org_narrative",
+    "planned_disbursement_provider_org_narrative_xml_lang",
+    "planned_disbursement_receiver_org_ref",
+    "planned_disbursement_receiver_org_receiver_activity_id",
+    "planned_disbursement_receiver_org_type",
+    "planned_disbursement_receiver_org_narrative",
+    "planned_disbursement_receiver_org_narrative_xml_lang",
+    "capital_spend_percentage",
+    "document_link_url",
+    "document_link_format",
+    "document_link_title_narrative",
+    "document_link_title_narrative_xml_lang",
+    "document_link_description_narrative",
+    "document_link_description_narrative_xml_lang",
+    "document_link_category_code",
+    "document_link_language_code",
+    "document_link_document_date_iso_date",
+    "related_activity_ref",
+    "related_activity_type",
+    "legacy_data_name",
+    "legacy_data_value",
+    "legacy_data_iati_equivalent",
+    "conditions_attached",
+    "conditions_condition_type",
+    "conditions_condition_narrative",
+    "conditions_condition_narrative_xml_lang",
+    "result_type",
+    "result_aggregation_status",
+    "result_title_narrative",
+    "result_title_narrative_xml_lang",
+    "result_description_narrative",
+    "result_description_narrative_xml_lang",
+    "result_document_link_url",
+    "result_document_link_format",
+    "result_document_link_title_narrative",
+    "result_document_link_title_narrative_xml_lang",
+    "result_document_link_description_narrative",
+    "result_document_link_description_narrative_xml_lang",
+    "result_document_link_category_code",
+    "result_document_link_language_code",
+    "result_document_link_document_date_iso_date",
+    "result_reference_code",
+    "result_reference_vocabulary",
+    "result_reference_vocabulary_uri",
+    "result_indicator_measure",
+    "result_indicator_ascending",
+    "result_indicator_aggregation_status",
+    "result_indicator_title_narrative",
+    "result_indicator_title_narrative_xml_lang",
+    "result_indicator_description_narrative",
+    "result_indicator_description_narrative_xml_lang",
+    "result_indicator_document_link_url",
+    "result_indicator_document_link_format",
+    "result_indicator_document_link_title_narrative",
+    "result_indicator_document_link_title_narrative_xml_lang",
+    "result_indicator_document_link_description_narrative",
+    "result_indicator_document_link_description_narrative_xml_lang",
+    "result_indicator_document_link_category_code",
+    "result_indicator_document_link_language_code",
+    "result_indicator_document_link_document_date_iso_date",
+    "result_indicator_reference_vocabulary",
+    "result_indicator_reference_code",
+    "result_indicator_reference_indicator_uri",
+    "result_indicator_baseline_iso_date",
+    "result_indicator_baseline_year",
+    "result_indicator_baseline_value",
+    "result_indicator_baseline_location_ref",
+    "result_indicator_baseline_dimension_name",
+    "result_indicator_baseline_dimension_value",
+    "result_indicator_baseline_document_link_url",
+    "result_indicator_baseline_document_link_format",
+    "result_indicator_baseline_document_link_title_narrative",
+    "result_indicator_baseline_document_link_title_narrative_xml_lang",
+    "result_indicator_baseline_document_link_description_narrative",
+    "result_indicator_baseline_document_link_description_narrative_xml_lang",
+    "result_indicator_baseline_document_link_category_code",
+    "result_indicator_baseline_document_link_language_code",
+    "result_indicator_baseline_document_link_document_date_iso_date",
+    "result_indicator_baseline_comment_narrative",
+    "result_indicator_baseline_comment_narrative_xml_lang",
+    "result_indicator_period_period_start_iso_date",
+    "result_indicator_period_period_end_iso_date",
+    "result_indicator_period_target_value",
+    "result_indicator_period_target_location_ref",
+    "result_indicator_period_target_dimension_name",
+    "result_indicator_period_target_dimension_value",
+    "result_indicator_period_target_comment_narrative",
+    "result_indicator_period_target_comment_narrative_xml_lang",
+    "result_indicator_period_target_document_link_url",
+    "result_indicator_period_target_document_link_format",
+    "result_indicator_period_target_document_link_title_narrative",
+    "result_indicator_period_target_document_link_title_narrative_xml_lang",
+    "result_indicator_period_target_document_link_description_narrative",
+    "result_indicator_period_target_document_link_description_narrative_xml_lang",
+    "result_indicator_period_target_document_link_category_code",
+    "result_indicator_period_target_document_link_language_code",
+    "result_indicator_period_target_document_link_document_date_iso_date",
+    "result_indicator_period_actual_value",
+    "result_indicator_period_actual_location_ref",
+    "result_indicator_period_actual_dimension_name",
+    "result_indicator_period_actual_dimension_value",
+    "result_indicator_period_actual_comment_narrative",
+    "result_indicator_period_actual_comment_narrative_xml_lang",
+    "result_indicator_period_actual_document_link_url",
+    "result_indicator_period_actual_document_link_format",
+    "result_indicator_period_actual_document_link_title_narrative",
+    "result_indicator_period_actual_document_link_title_narrative_xml_lang",
+    "result_indicator_period_actual_document_link_description_narrative",
+    "result_indicator_period_actual_document_link_description_narrative_xml_lang",
+    "result_indicator_period_actual_document_link_category_code",
+    "result_indicator_period_actual_document_link_language_code",
+    "result_indicator_period_actual_document_link_document_date_iso_date",
+    "crs_add_other_flags_code",
+    "crs_add_other_flags_significance",
+    "crs_add_loan_terms_rate_1",
+    "crs_add_loan_terms_rate_2",
+    "crs_add_loan_terms_repayment_type_code",
+    "crs_add_loan_terms_repayment_plan_code",
+    "crs_add_loan_terms_commitment_date_iso_date",
+    "crs_add_loan_terms_repayment_first_date_iso_date",
+    "crs_add_loan_terms_repayment_final_date_iso_date",
+    "crs_add_loan_status_year",
+    "crs_add_loan_status_currency",
+    "crs_add_loan_status_value_date",
+    "crs_add_loan_status_interest_received",
+    "crs_add_loan_status_principal_outstanding",
+    "crs_add_loan_status_principal_arrears",
+    "crs_add_loan_status_interest_arrears",
+    "crs_add_channel_code",
+    "fss_extraction_date",
+    "fss_priority",
+    "fss_phaseout_year",
+    "fss_forecast",
+    "fss_forecast_year",
+    "fss_forecast_currency",
+    "fss_forecast_value_date"
+  ],
+  "inferred_types": {
+    "dataset_version": "double",
+    "dataset_generated_datetime": "timestamp",
+    "dataset_linked_data_default": "string",
+    "last_updated_datetime": "timestamp",
+    "xml_lang": "string",
+    "default_currency": "string",
+    "humanitarian": "boolean",
+    "hierarchy": "int",
+    "linked_data_uri": "string",
+    "budget_not_provided": "string",
+    "iati_identifier": "string",
+    "reporting_org_ref": "string",
+    "reporting_org_type": "int",
+    "reporting_org_secondary_reporter": "boolean",
+    "reporting_org_narrative": "string",
+    "reporting_org_narrative_xml_lang": "string",
+    "title_narrative": "string",
+    "title_narrative_xml_lang": "string",
+    "description_type": "string",
+    "description_narrative": "string",
+    "description_narrative_xml_lang": "string",
+    "participating_org_ref": "string",
+    "participating_org_type": "string",
+    "participating_org_role": "string",
+    "participating_org_activity_id": "string",
+    "participating_org_crs_channel_code": "string",
+    "participating_org_narrative": "string",
+    "participating_org_narrative_xml_lang": "string",
+    "other_identifier_ref": "string",
+    "other_identifier_type": "string",
+    "other_identifier_owner_org_ref": "string",
+    "other_identifier_owner_org_narrative": "string",
+    "other_identifier_owner_org_narrative_xml_lang": "string",
+    "activity_status_code": "int",
+    "activity_date_type": "string",
+    "activity_date_iso_date": "string",
+    "activity_date_narrative": "string",
+    "activity_date_narrative_xml_lang": "string",
+    "contact_info_type": "string",
+    "contact_info_organisation_narrative": "string",
+    "contact_info_organisation_narrative_xml_lang": "string",
+    "contact_info_department_narrative": "string",
+    "contact_info_department_narrative_xml_lang": "string",
+    "contact_info_person_name_narrative": "string",
+    "contact_info_person_name_narrative_xml_lang": "string",
+    "contact_info_job_title_narrative": "string",
+    "contact_info_job_title_narrative_xml_lang": "string",
+    "contact_info_telephone": "string",
+    "contact_info_email": "string",
+    "contact_info_website": "string",
+    "contact_info_mailing_address_narrative": "string",
+    "contact_info_mailing_address_narrative_xml_lang": "string",
+    "activity_scope_code": "int",
+    "recipient_country_code": "string",
+    "recipient_country_percentage": "string",
+    "recipient_country_narrative": "string",
+    "recipient_country_narrative_xml_lang": "string",
+    "recipient_region_code": "string",
+    "recipient_region_vocabulary": "string",
+    "recipient_region_vocabulary_uri": "string",
+    "recipient_region_percentage": "string",
+    "recipient_region_narrative": "string",
+    "recipient_region_narrative_xml_lang": "string",
+    "location_ref": "string",
+    "location_location_reach_code": "string",
+    "location_location_id_code": "string",
+    "location_location_id_vocabulary": "string",
+    "location_name_narrative": "string",
+    "location_name_narrative_xml_lang": "string",
+    "location_description_narrative": "string",
+    "location_description_narrative_xml_lang": "string",
+    "location_activity_description_narrative": "string",
+    "location_activity_description_narrative_xml_lang": "string",
+    "location_administrative_code": "string",
+    "location_administrative_vocabulary": "string",
+    "location_administrative_level": "string",
+    "location_point_srsName": "string",
+    "location_point_pos": "string",
+    "location_exactness_code": "string",
+    "location_location_class_code": "string",
+    "location_feature_designation_code": "string",
+    "sector_vocabulary": "string",
+    "sector_vocabulary_uri": "string",
+    "sector_code": "string",
+    "sector_percentage": "string",
+    "sector_narrative": "string",
+    "sector_narrative_xml_lang": "string",
+    "tag_code": "string",
+    "tag_vocabulary": "string",
+    "tag_vocabulary_uri": "string",
+    "tag_narrative": "string",
+    "tag_narrative_xml_lang": "string",
+    "country_budget_items_vocabulary": "int",
+    "country_budget_items_budget_item_code": "string",
+    "country_budget_items_budget_item_percentage": "string",
+    "country_budget_items_budget_item_description_narrative": "string",
+    "country_budget_items_budget_item_description_narrative_xml_lang": "string",
+    "humanitarian_scope_type": "string",
+    "humanitarian_scope_vocabulary": "string",
+    "humanitarian_scope_vocabulary_uri": "string",
+    "humanitarian_scope_code": "string",
+    "humanitarian_scope_narrative": "string",
+    "humanitarian_scope_narrative_xml_lang": "string",
+    "policy_marker_vocabulary": "string",
+    "policy_marker_vocabulary_uri": "string",
+    "policy_marker_code": "string",
+    "policy_marker_significance": "string",
+    "policy_marker_narrative": "string",
+    "policy_marker_narrative_xml_lang": "string",
+    "collaboration_type_code": "int",
+    "default_flow_type_code": "int",
+    "default_finance_type_code": "int",
+    "default_aid_type_code": "string",
+    "default_aid_type_vocabulary": "int",
+    "default_tied_status_code": "int",
+    "budget_type": "int",
+    "budget_status": "int",
+    "budget_period_start_iso_date": "timestamp",
+    "budget_period_end_iso_date": "timestamp",
+    "budget_value": "double",
+    "budget_value_currency": "string",
+    "budget_value_value_date": "timestamp",
+    "planned_disbursement_type": "string",
+    "planned_disbursement_period_start_iso_date": "string",
+    "planned_disbursement_period_end_iso_date": "string",
+    "planned_disbursement_value": "string",
+    "planned_disbursement_value_currency": "string",
+    "planned_disbursement_value_value_date": "string",
+    "planned_disbursement_provider_org_ref": "string",
+    "planned_disbursement_provider_org_provider_activity_id": "string",
+    "planned_disbursement_provider_org_type": "string",
+    "planned_disbursement_provider_org_narrative": "string",
+    "planned_disbursement_provider_org_narrative_xml_lang": "string",
+    "planned_disbursement_receiver_org_ref": "string",
+    "planned_disbursement_receiver_org_receiver_activity_id": "string",
+    "planned_disbursement_receiver_org_type": "string",
+    "planned_disbursement_receiver_org_narrative": "string",
+    "planned_disbursement_receiver_org_narrative_xml_lang": "string",
+    "capital_spend_percentage": "double",
+    "document_link_url": "string",
+    "document_link_format": "string",
+    "document_link_title_narrative": "string",
+    "document_link_title_narrative_xml_lang": "string",
+    "document_link_description_narrative": "string",
+    "document_link_description_narrative_xml_lang": "string",
+    "document_link_category_code": "string",
+    "document_link_language_code": "string",
+    "document_link_document_date_iso_date": "string",
+    "related_activity_ref": "string",
+    "related_activity_type": "string",
+    "legacy_data_name": "string",
+    "legacy_data_value": "string",
+    "legacy_data_iati_equivalent": "string",
+    "conditions_attached": "boolean",
+    "conditions_condition_type": "string",
+    "conditions_condition_narrative": "string",
+    "conditions_condition_narrative_xml_lang": "string",
+    "result_type": "string",
+    "result_aggregation_status": "string",
+    "result_title_narrative": "string",
+    "result_title_narrative_xml_lang": "string",
+    "result_description_narrative": "string",
+    "result_description_narrative_xml_lang": "string",
+    "result_document_link_url": "string",
+    "result_document_link_format": "string",
+    "result_document_link_title_narrative": "string",
+    "result_document_link_title_narrative_xml_lang": "string",
+    "result_document_link_description_narrative": "string",
+    "result_document_link_description_narrative_xml_lang": "string",
+    "result_document_link_category_code": "string",
+    "result_document_link_language_code": "string",
+    "result_document_link_document_date_iso_date": "string",
+    "result_reference_code": "string",
+    "result_reference_vocabulary": "string",
+    "result_reference_vocabulary_uri": "string",
+    "result_indicator_measure": "string",
+    "result_indicator_ascending": "string",
+    "result_indicator_aggregation_status": "string",
+    "result_indicator_title_narrative": "string",
+    "result_indicator_title_narrative_xml_lang": "string",
+    "result_indicator_description_narrative": "string",
+    "result_indicator_description_narrative_xml_lang": "string",
+    "result_indicator_document_link_url": "string",
+    "result_indicator_document_link_format": "string",
+    "result_indicator_document_link_title_narrative": "string",
+    "result_indicator_document_link_title_narrative_xml_lang": "string",
+    "result_indicator_document_link_description_narrative": "string",
+    "result_indicator_document_link_description_narrative_xml_lang": "string",
+    "result_indicator_document_link_category_code": "string",
+    "result_indicator_document_link_language_code": "string",
+    "result_indicator_document_link_document_date_iso_date": "string",
+    "result_indicator_reference_vocabulary": "string",
+    "result_indicator_reference_code": "string",
+    "result_indicator_reference_indicator_uri": "string",
+    "result_indicator_baseline_iso_date": "string",
+    "result_indicator_baseline_year": "string",
+    "result_indicator_baseline_value": "string",
+    "result_indicator_baseline_location_ref": "string",
+    "result_indicator_baseline_dimension_name": "string",
+    "result_indicator_baseline_dimension_value": "string",
+    "result_indicator_baseline_document_link_url": "string",
+    "result_indicator_baseline_document_link_format": "string",
+    "result_indicator_baseline_document_link_title_narrative": "string",
+    "result_indicator_baseline_document_link_title_narrative_xml_lang": "string",
+    "result_indicator_baseline_document_link_description_narrative": "string",
+    "result_indicator_baseline_document_link_description_narrative_xml_lang": "string",
+    "result_indicator_baseline_document_link_category_code": "string",
+    "result_indicator_baseline_document_link_language_code": "string",
+    "result_indicator_baseline_document_link_document_date_iso_date": "string",
+    "result_indicator_baseline_comment_narrative": "string",
+    "result_indicator_baseline_comment_narrative_xml_lang": "string",
+    "result_indicator_period_period_start_iso_date": "string",
+    "result_indicator_period_period_end_iso_date": "string",
+    "result_indicator_period_target_value": "string",
+    "result_indicator_period_target_location_ref": "string",
+    "result_indicator_period_target_dimension_name": "string",
+    "result_indicator_period_target_dimension_value": "string",
+    "result_indicator_period_target_comment_narrative": "string",
+    "result_indicator_period_target_comment_narrative_xml_lang": "string",
+    "result_indicator_period_target_document_link_url": "string",
+    "result_indicator_period_target_document_link_format": "string",
+    "result_indicator_period_target_document_link_title_narrative": "string",
+    "result_indicator_period_target_document_link_title_narrative_xml_lang": "string",
+    "result_indicator_period_target_document_link_description_narrative": "string",
+    "result_indicator_period_target_document_link_description_narrative_xml_lang": "string",
+    "result_indicator_period_target_document_link_category_code": "string",
+    "result_indicator_period_target_document_link_language_code": "string",
+    "result_indicator_period_target_document_link_document_date_iso_date": "string",
+    "result_indicator_period_actual_value": "string",
+    "result_indicator_period_actual_location_ref": "string",
+    "result_indicator_period_actual_dimension_name": "string",
+    "result_indicator_period_actual_dimension_value": "string",
+    "result_indicator_period_actual_comment_narrative": "string",
+    "result_indicator_period_actual_comment_narrative_xml_lang": "string",
+    "result_indicator_period_actual_document_link_url": "string",
+    "result_indicator_period_actual_document_link_format": "string",
+    "result_indicator_period_actual_document_link_title_narrative": "string",
+    "result_indicator_period_actual_document_link_title_narrative_xml_lang": "string",
+    "result_indicator_period_actual_document_link_description_narrative": "string",
+    "result_indicator_period_actual_document_link_description_narrative_xml_lang": "string",
+    "result_indicator_period_actual_document_link_category_code": "string",
+    "result_indicator_period_actual_document_link_language_code": "string",
+    "result_indicator_period_actual_document_link_document_date_iso_date": "string",
+    "crs_add_other_flags_code": "string",
+    "crs_add_other_flags_significance": "string",
+    "crs_add_loan_terms_rate_1": "string",
+    "crs_add_loan_terms_rate_2": "string",
+    "crs_add_loan_terms_repayment_type_code": "string",
+    "crs_add_loan_terms_repayment_plan_code": "string",
+    "crs_add_loan_terms_commitment_date_iso_date": "string",
+    "crs_add_loan_terms_repayment_first_date_iso_date": "string",
+    "crs_add_loan_terms_repayment_final_date_iso_date": "string",
+    "crs_add_loan_status_year": "string",
+    "crs_add_loan_status_currency": "string",
+    "crs_add_loan_status_value_date": "string",
+    "crs_add_loan_status_interest_received": "string",
+    "crs_add_loan_status_principal_outstanding": "string",
+    "crs_add_loan_status_principal_arrears": "string",
+    "crs_add_loan_status_interest_arrears": "string",
+    "crs_add_channel_code": "string",
+    "fss_extraction_date": "string",
+    "fss_priority": "string",
+    "fss_phaseout_year": "string",
+    "fss_forecast": "string",
+    "fss_forecast_year": "string",
+    "fss_forecast_currency": "string",
+    "fss_forecast_value_date": "string"
+  },
+  "missing_values": [
+    {
+      "column": "dataset_version",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "dataset_generated_datetime",
+      "missing_count": 364,
+      "non_missing_count": 62805,
+      "missing_pct": 0.58
+    },
+    {
+      "column": "dataset_linked_data_default",
+      "missing_count": 62774,
+      "non_missing_count": 395,
+      "missing_pct": 99.37
+    },
+    {
+      "column": "last_updated_datetime",
+      "missing_count": 3546,
+      "non_missing_count": 59623,
+      "missing_pct": 5.61
+    },
+    {
+      "column": "xml_lang",
+      "missing_count": 1274,
+      "non_missing_count": 61895,
+      "missing_pct": 2.02
+    },
+    {
+      "column": "default_currency",
+      "missing_count": 577,
+      "non_missing_count": 62592,
+      "missing_pct": 0.91
+    },
+    {
+      "column": "humanitarian",
+      "missing_count": 49836,
+      "non_missing_count": 13333,
+      "missing_pct": 78.89
+    },
+    {
+      "column": "hierarchy",
+      "missing_count": 3065,
+      "non_missing_count": 60104,
+      "missing_pct": 4.85
+    },
+    {
+      "column": "linked_data_uri",
+      "missing_count": 63083,
+      "non_missing_count": 86,
+      "missing_pct": 99.86
+    },
+    {
+      "column": "budget_not_provided",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "iati_identifier",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "reporting_org_ref",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "reporting_org_type",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "reporting_org_secondary_reporter",
+      "missing_count": 50837,
+      "non_missing_count": 12332,
+      "missing_pct": 80.48
+    },
+    {
+      "column": "reporting_org_narrative",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "reporting_org_narrative_xml_lang",
+      "missing_count": 8559,
+      "non_missing_count": 54610,
+      "missing_pct": 13.55
+    },
+    {
+      "column": "title_narrative",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "title_narrative_xml_lang",
+      "missing_count": 52397,
+      "non_missing_count": 10772,
+      "missing_pct": 82.95
+    },
+    {
+      "column": "description_type",
+      "missing_count": 522,
+      "non_missing_count": 62647,
+      "missing_pct": 0.83
+    },
+    {
+      "column": "description_narrative",
+      "missing_count": 42957,
+      "non_missing_count": 20212,
+      "missing_pct": 68.0
+    },
+    {
+      "column": "description_narrative_xml_lang",
+      "missing_count": 52077,
+      "non_missing_count": 11092,
+      "missing_pct": 82.44
+    },
+    {
+      "column": "participating_org_ref",
+      "missing_count": 260,
+      "non_missing_count": 62909,
+      "missing_pct": 0.41
+    },
+    {
+      "column": "participating_org_type",
+      "missing_count": 12,
+      "non_missing_count": 63157,
+      "missing_pct": 0.02
+    },
+    {
+      "column": "participating_org_role",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "participating_org_activity_id",
+      "missing_count": 53785,
+      "non_missing_count": 9384,
+      "missing_pct": 85.14
+    },
+    {
+      "column": "participating_org_crs_channel_code",
+      "missing_count": 58578,
+      "non_missing_count": 4591,
+      "missing_pct": 92.73
+    },
+    {
+      "column": "participating_org_narrative",
+      "missing_count": 49,
+      "non_missing_count": 63120,
+      "missing_pct": 0.08
+    },
+    {
+      "column": "participating_org_narrative_xml_lang",
+      "missing_count": 51700,
+      "non_missing_count": 11469,
+      "missing_pct": 81.84
+    },
+    {
+      "column": "other_identifier_ref",
+      "missing_count": 51461,
+      "non_missing_count": 11708,
+      "missing_pct": 81.47
+    },
+    {
+      "column": "other_identifier_type",
+      "missing_count": 51461,
+      "non_missing_count": 11708,
+      "missing_pct": 81.47
+    },
+    {
+      "column": "other_identifier_owner_org_ref",
+      "missing_count": 60857,
+      "non_missing_count": 2312,
+      "missing_pct": 96.34
+    },
+    {
+      "column": "other_identifier_owner_org_narrative",
+      "missing_count": 52429,
+      "non_missing_count": 10740,
+      "missing_pct": 83.0
+    },
+    {
+      "column": "other_identifier_owner_org_narrative_xml_lang",
+      "missing_count": 54916,
+      "non_missing_count": 8253,
+      "missing_pct": 86.94
+    },
+    {
+      "column": "activity_status_code",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "activity_date_type",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "activity_date_iso_date",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "activity_date_narrative",
+      "missing_count": 15627,
+      "non_missing_count": 47542,
+      "missing_pct": 24.74
+    },
+    {
+      "column": "activity_date_narrative_xml_lang",
+      "missing_count": 54802,
+      "non_missing_count": 8367,
+      "missing_pct": 86.75
+    },
+    {
+      "column": "contact_info_type",
+      "missing_count": 1016,
+      "non_missing_count": 62153,
+      "missing_pct": 1.61
+    },
+    {
+      "column": "contact_info_organisation_narrative",
+      "missing_count": 5190,
+      "non_missing_count": 57979,
+      "missing_pct": 8.22
+    },
+    {
+      "column": "contact_info_organisation_narrative_xml_lang",
+      "missing_count": 54081,
+      "non_missing_count": 9088,
+      "missing_pct": 85.61
+    },
+    {
+      "column": "contact_info_department_narrative",
+      "missing_count": 61149,
+      "non_missing_count": 2020,
+      "missing_pct": 96.8
+    },
+    {
+      "column": "contact_info_department_narrative_xml_lang",
+      "missing_count": 55087,
+      "non_missing_count": 8082,
+      "missing_pct": 87.21
+    },
+    {
+      "column": "contact_info_person_name_narrative",
+      "missing_count": 19825,
+      "non_missing_count": 43344,
+      "missing_pct": 31.38
+    },
+    {
+      "column": "contact_info_person_name_narrative_xml_lang",
+      "missing_count": 55237,
+      "non_missing_count": 7932,
+      "missing_pct": 87.44
+    },
+    {
+      "column": "contact_info_job_title_narrative",
+      "missing_count": 62845,
+      "non_missing_count": 324,
+      "missing_pct": 99.49
+    },
+    {
+      "column": "contact_info_job_title_narrative_xml_lang",
+      "missing_count": 55227,
+      "non_missing_count": 7942,
+      "missing_pct": 87.43
+    },
+    {
+      "column": "contact_info_telephone",
+      "missing_count": 10073,
+      "non_missing_count": 53096,
+      "missing_pct": 15.95
+    },
+    {
+      "column": "contact_info_email",
+      "missing_count": 1029,
+      "non_missing_count": 62140,
+      "missing_pct": 1.63
+    },
+    {
+      "column": "contact_info_website",
+      "missing_count": 50501,
+      "non_missing_count": 12668,
+      "missing_pct": 79.95
+    },
+    {
+      "column": "contact_info_mailing_address_narrative",
+      "missing_count": 2646,
+      "non_missing_count": 60523,
+      "missing_pct": 4.19
+    },
+    {
+      "column": "contact_info_mailing_address_narrative_xml_lang",
+      "missing_count": 53823,
+      "non_missing_count": 9346,
+      "missing_pct": 85.2
+    },
+    {
+      "column": "activity_scope_code",
+      "missing_count": 46229,
+      "non_missing_count": 16940,
+      "missing_pct": 73.18
+    },
+    {
+      "column": "recipient_country_code",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "recipient_country_percentage",
+      "missing_count": 1671,
+      "non_missing_count": 61498,
+      "missing_pct": 2.65
+    },
+    {
+      "column": "recipient_country_narrative",
+      "missing_count": 7547,
+      "non_missing_count": 55622,
+      "missing_pct": 11.95
+    },
+    {
+      "column": "recipient_country_narrative_xml_lang",
+      "missing_count": 10344,
+      "non_missing_count": 52825,
+      "missing_pct": 16.38
+    },
+    {
+      "column": "recipient_region_code",
+      "missing_count": 54595,
+      "non_missing_count": 8574,
+      "missing_pct": 86.43
+    },
+    {
+      "column": "recipient_region_vocabulary",
+      "missing_count": 54620,
+      "non_missing_count": 8549,
+      "missing_pct": 86.47
+    },
+    {
+      "column": "recipient_region_vocabulary_uri",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "recipient_region_percentage",
+      "missing_count": 54600,
+      "non_missing_count": 8569,
+      "missing_pct": 86.43
+    },
+    {
+      "column": "recipient_region_narrative",
+      "missing_count": 55246,
+      "non_missing_count": 7923,
+      "missing_pct": 87.46
+    },
+    {
+      "column": "recipient_region_narrative_xml_lang",
+      "missing_count": 55270,
+      "non_missing_count": 7899,
+      "missing_pct": 87.5
+    },
+    {
+      "column": "location_ref",
+      "missing_count": 61053,
+      "non_missing_count": 2116,
+      "missing_pct": 96.65
+    },
+    {
+      "column": "location_location_reach_code",
+      "missing_count": 7095,
+      "non_missing_count": 56074,
+      "missing_pct": 11.23
+    },
+    {
+      "column": "location_location_id_code",
+      "missing_count": 16983,
+      "non_missing_count": 46186,
+      "missing_pct": 26.89
+    },
+    {
+      "column": "location_location_id_vocabulary",
+      "missing_count": 10698,
+      "non_missing_count": 52471,
+      "missing_pct": 16.94
+    },
+    {
+      "column": "location_name_narrative",
+      "missing_count": 6600,
+      "non_missing_count": 56569,
+      "missing_pct": 10.45
+    },
+    {
+      "column": "location_name_narrative_xml_lang",
+      "missing_count": 54863,
+      "non_missing_count": 8306,
+      "missing_pct": 86.85
+    },
+    {
+      "column": "location_description_narrative",
+      "missing_count": 50151,
+      "non_missing_count": 13018,
+      "missing_pct": 79.39
+    },
+    {
+      "column": "location_description_narrative_xml_lang",
+      "missing_count": 54999,
+      "non_missing_count": 8170,
+      "missing_pct": 87.07
+    },
+    {
+      "column": "location_activity_description_narrative",
+      "missing_count": 62941,
+      "non_missing_count": 228,
+      "missing_pct": 99.64
+    },
+    {
+      "column": "location_activity_description_narrative_xml_lang",
+      "missing_count": 55253,
+      "non_missing_count": 7916,
+      "missing_pct": 87.47
+    },
+    {
+      "column": "location_administrative_code",
+      "missing_count": 60930,
+      "non_missing_count": 2239,
+      "missing_pct": 96.46
+    },
+    {
+      "column": "location_administrative_vocabulary",
+      "missing_count": 54645,
+      "non_missing_count": 8524,
+      "missing_pct": 86.51
+    },
+    {
+      "column": "location_administrative_level",
+      "missing_count": 54721,
+      "non_missing_count": 8448,
+      "missing_pct": 86.63
+    },
+    {
+      "column": "location_point_srsName",
+      "missing_count": 8365,
+      "non_missing_count": 54804,
+      "missing_pct": 13.24
+    },
+    {
+      "column": "location_point_pos",
+      "missing_count": 8390,
+      "non_missing_count": 54779,
+      "missing_pct": 13.28
+    },
+    {
+      "column": "location_exactness_code",
+      "missing_count": 7376,
+      "non_missing_count": 55793,
+      "missing_pct": 11.68
+    },
+    {
+      "column": "location_location_class_code",
+      "missing_count": 10717,
+      "non_missing_count": 52452,
+      "missing_pct": 16.97
+    },
+    {
+      "column": "location_feature_designation_code",
+      "missing_count": 53522,
+      "non_missing_count": 9647,
+      "missing_pct": 84.73
+    },
+    {
+      "column": "sector_vocabulary",
+      "missing_count": 932,
+      "non_missing_count": 62237,
+      "missing_pct": 1.48
+    },
+    {
+      "column": "sector_vocabulary_uri",
+      "missing_count": 8716,
+      "non_missing_count": 54453,
+      "missing_pct": 13.8
+    },
+    {
+      "column": "sector_code",
+      "missing_count": 8,
+      "non_missing_count": 63161,
+      "missing_pct": 0.01
+    },
+    {
+      "column": "sector_percentage",
+      "missing_count": 2813,
+      "non_missing_count": 60356,
+      "missing_pct": 4.45
+    },
+    {
+      "column": "sector_narrative",
+      "missing_count": 6430,
+      "non_missing_count": 56739,
+      "missing_pct": 10.18
+    },
+    {
+      "column": "sector_narrative_xml_lang",
+      "missing_count": 53694,
+      "non_missing_count": 9475,
+      "missing_pct": 85.0
+    },
+    {
+      "column": "tag_code",
+      "missing_count": 58385,
+      "non_missing_count": 4784,
+      "missing_pct": 92.43
+    },
+    {
+      "column": "tag_vocabulary",
+      "missing_count": 58385,
+      "non_missing_count": 4784,
+      "missing_pct": 92.43
+    },
+    {
+      "column": "tag_vocabulary_uri",
+      "missing_count": 62588,
+      "non_missing_count": 581,
+      "missing_pct": 99.08
+    },
+    {
+      "column": "tag_narrative",
+      "missing_count": 62138,
+      "non_missing_count": 1031,
+      "missing_pct": 98.37
+    },
+    {
+      "column": "tag_narrative_xml_lang",
+      "missing_count": 62914,
+      "non_missing_count": 255,
+      "missing_pct": 99.6
+    },
+    {
+      "column": "country_budget_items_vocabulary",
+      "missing_count": 52411,
+      "non_missing_count": 10758,
+      "missing_pct": 82.97
+    },
+    {
+      "column": "country_budget_items_budget_item_code",
+      "missing_count": 52411,
+      "non_missing_count": 10758,
+      "missing_pct": 82.97
+    },
+    {
+      "column": "country_budget_items_budget_item_percentage",
+      "missing_count": 52411,
+      "non_missing_count": 10758,
+      "missing_pct": 82.97
+    },
+    {
+      "column": "country_budget_items_budget_item_description_narrative",
+      "missing_count": 52411,
+      "non_missing_count": 10758,
+      "missing_pct": 82.97
+    },
+    {
+      "column": "country_budget_items_budget_item_description_narrative_xml_lang",
+      "missing_count": 55026,
+      "non_missing_count": 8143,
+      "missing_pct": 87.11
+    },
+    {
+      "column": "humanitarian_scope_type",
+      "missing_count": 60391,
+      "non_missing_count": 2778,
+      "missing_pct": 95.6
+    },
+    {
+      "column": "humanitarian_scope_vocabulary",
+      "missing_count": 60391,
+      "non_missing_count": 2778,
+      "missing_pct": 95.6
+    },
+    {
+      "column": "humanitarian_scope_vocabulary_uri",
+      "missing_count": 63156,
+      "non_missing_count": 13,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "humanitarian_scope_code",
+      "missing_count": 60408,
+      "non_missing_count": 2761,
+      "missing_pct": 95.63
+    },
+    {
+      "column": "humanitarian_scope_narrative",
+      "missing_count": 63158,
+      "non_missing_count": 11,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "humanitarian_scope_narrative_xml_lang",
+      "missing_count": 63159,
+      "non_missing_count": 10,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "policy_marker_vocabulary",
+      "missing_count": 48134,
+      "non_missing_count": 15035,
+      "missing_pct": 76.2
+    },
+    {
+      "column": "policy_marker_vocabulary_uri",
+      "missing_count": 63041,
+      "non_missing_count": 128,
+      "missing_pct": 99.8
+    },
+    {
+      "column": "policy_marker_code",
+      "missing_count": 47846,
+      "non_missing_count": 15323,
+      "missing_pct": 75.74
+    },
+    {
+      "column": "policy_marker_significance",
+      "missing_count": 47908,
+      "non_missing_count": 15261,
+      "missing_pct": 75.84
+    },
+    {
+      "column": "policy_marker_narrative",
+      "missing_count": 61762,
+      "non_missing_count": 1407,
+      "missing_pct": 97.77
+    },
+    {
+      "column": "policy_marker_narrative_xml_lang",
+      "missing_count": 54602,
+      "non_missing_count": 8567,
+      "missing_pct": 86.44
+    },
+    {
+      "column": "collaboration_type_code",
+      "missing_count": 1458,
+      "non_missing_count": 61711,
+      "missing_pct": 2.31
+    },
+    {
+      "column": "default_flow_type_code",
+      "missing_count": 44346,
+      "non_missing_count": 18823,
+      "missing_pct": 70.2
+    },
+    {
+      "column": "default_finance_type_code",
+      "missing_count": 44159,
+      "non_missing_count": 19010,
+      "missing_pct": 69.91
+    },
+    {
+      "column": "default_aid_type_code",
+      "missing_count": 828,
+      "non_missing_count": 62341,
+      "missing_pct": 1.31
+    },
+    {
+      "column": "default_aid_type_vocabulary",
+      "missing_count": 58419,
+      "non_missing_count": 4750,
+      "missing_pct": 92.48
+    },
+    {
+      "column": "default_tied_status_code",
+      "missing_count": 696,
+      "non_missing_count": 62473,
+      "missing_pct": 1.1
+    },
+    {
+      "column": "budget_type",
+      "missing_count": 721,
+      "non_missing_count": 62448,
+      "missing_pct": 1.14
+    },
+    {
+      "column": "budget_status",
+      "missing_count": 3513,
+      "non_missing_count": 59656,
+      "missing_pct": 5.56
+    },
+    {
+      "column": "budget_period_start_iso_date",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "budget_period_end_iso_date",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "budget_value",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "budget_value_currency",
+      "missing_count": 1836,
+      "non_missing_count": 61333,
+      "missing_pct": 2.91
+    },
+    {
+      "column": "budget_value_value_date",
+      "missing_count": 0,
+      "non_missing_count": 63169,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "planned_disbursement_type",
+      "missing_count": 52338,
+      "non_missing_count": 10831,
+      "missing_pct": 82.85
+    },
+    {
+      "column": "planned_disbursement_period_start_iso_date",
+      "missing_count": 51697,
+      "non_missing_count": 11472,
+      "missing_pct": 81.84
+    },
+    {
+      "column": "planned_disbursement_period_end_iso_date",
+      "missing_count": 51697,
+      "non_missing_count": 11472,
+      "missing_pct": 81.84
+    },
+    {
+      "column": "planned_disbursement_value",
+      "missing_count": 51697,
+      "non_missing_count": 11472,
+      "missing_pct": 81.84
+    },
+    {
+      "column": "planned_disbursement_value_currency",
+      "missing_count": 52766,
+      "non_missing_count": 10403,
+      "missing_pct": 83.53
+    },
+    {
+      "column": "planned_disbursement_value_value_date",
+      "missing_count": 51697,
+      "non_missing_count": 11472,
+      "missing_pct": 81.84
+    },
+    {
+      "column": "planned_disbursement_provider_org_ref",
+      "missing_count": 52781,
+      "non_missing_count": 10388,
+      "missing_pct": 83.56
+    },
+    {
+      "column": "planned_disbursement_provider_org_provider_activity_id",
+      "missing_count": 59152,
+      "non_missing_count": 4017,
+      "missing_pct": 93.64
+    },
+    {
+      "column": "planned_disbursement_provider_org_type",
+      "missing_count": 52349,
+      "non_missing_count": 10820,
+      "missing_pct": 82.87
+    },
+    {
+      "column": "planned_disbursement_provider_org_narrative",
+      "missing_count": 60248,
+      "non_missing_count": 2921,
+      "missing_pct": 95.38
+    },
+    {
+      "column": "planned_disbursement_provider_org_narrative_xml_lang",
+      "missing_count": 54703,
+      "non_missing_count": 8466,
+      "missing_pct": 86.6
+    },
+    {
+      "column": "planned_disbursement_receiver_org_ref",
+      "missing_count": 58321,
+      "non_missing_count": 4848,
+      "missing_pct": 92.33
+    },
+    {
+      "column": "planned_disbursement_receiver_org_receiver_activity_id",
+      "missing_count": 59843,
+      "non_missing_count": 3326,
+      "missing_pct": 94.73
+    },
+    {
+      "column": "planned_disbursement_receiver_org_type",
+      "missing_count": 57325,
+      "non_missing_count": 5844,
+      "missing_pct": 90.75
+    },
+    {
+      "column": "planned_disbursement_receiver_org_narrative",
+      "missing_count": 60651,
+      "non_missing_count": 2518,
+      "missing_pct": 96.01
+    },
+    {
+      "column": "planned_disbursement_receiver_org_narrative_xml_lang",
+      "missing_count": 54703,
+      "non_missing_count": 8466,
+      "missing_pct": 86.6
+    },
+    {
+      "column": "capital_spend_percentage",
+      "missing_count": 5903,
+      "non_missing_count": 57266,
+      "missing_pct": 9.34
+    },
+    {
+      "column": "document_link_url",
+      "missing_count": 5861,
+      "non_missing_count": 57308,
+      "missing_pct": 9.28
+    },
+    {
+      "column": "document_link_format",
+      "missing_count": 5861,
+      "non_missing_count": 57308,
+      "missing_pct": 9.28
+    },
+    {
+      "column": "document_link_title_narrative",
+      "missing_count": 5861,
+      "non_missing_count": 57308,
+      "missing_pct": 9.28
+    },
+    {
+      "column": "document_link_title_narrative_xml_lang",
+      "missing_count": 52450,
+      "non_missing_count": 10719,
+      "missing_pct": 83.03
+    },
+    {
+      "column": "document_link_description_narrative",
+      "missing_count": 62385,
+      "non_missing_count": 784,
+      "missing_pct": 98.76
+    },
+    {
+      "column": "document_link_description_narrative_xml_lang",
+      "missing_count": 62556,
+      "non_missing_count": 613,
+      "missing_pct": 99.03
+    },
+    {
+      "column": "document_link_category_code",
+      "missing_count": 5861,
+      "non_missing_count": 57308,
+      "missing_pct": 9.28
+    },
+    {
+      "column": "document_link_language_code",
+      "missing_count": 49953,
+      "non_missing_count": 13216,
+      "missing_pct": 79.08
+    },
+    {
+      "column": "document_link_document_date_iso_date",
+      "missing_count": 54147,
+      "non_missing_count": 9022,
+      "missing_pct": 85.72
+    },
+    {
+      "column": "related_activity_ref",
+      "missing_count": 49596,
+      "non_missing_count": 13573,
+      "missing_pct": 78.51
+    },
+    {
+      "column": "related_activity_type",
+      "missing_count": 49596,
+      "non_missing_count": 13573,
+      "missing_pct": 78.51
+    },
+    {
+      "column": "legacy_data_name",
+      "missing_count": 63130,
+      "non_missing_count": 39,
+      "missing_pct": 99.94
+    },
+    {
+      "column": "legacy_data_value",
+      "missing_count": 63130,
+      "non_missing_count": 39,
+      "missing_pct": 99.94
+    },
+    {
+      "column": "legacy_data_iati_equivalent",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "conditions_attached",
+      "missing_count": 52500,
+      "non_missing_count": 10669,
+      "missing_pct": 83.11
+    },
+    {
+      "column": "conditions_condition_type",
+      "missing_count": 53893,
+      "non_missing_count": 9276,
+      "missing_pct": 85.32
+    },
+    {
+      "column": "conditions_condition_narrative",
+      "missing_count": 53893,
+      "non_missing_count": 9276,
+      "missing_pct": 85.32
+    },
+    {
+      "column": "conditions_condition_narrative_xml_lang",
+      "missing_count": 54375,
+      "non_missing_count": 8794,
+      "missing_pct": 86.08
+    },
+    {
+      "column": "result_type",
+      "missing_count": 11297,
+      "non_missing_count": 51872,
+      "missing_pct": 17.88
+    },
+    {
+      "column": "result_aggregation_status",
+      "missing_count": 11850,
+      "non_missing_count": 51319,
+      "missing_pct": 18.76
+    },
+    {
+      "column": "result_title_narrative",
+      "missing_count": 11297,
+      "non_missing_count": 51872,
+      "missing_pct": 17.88
+    },
+    {
+      "column": "result_title_narrative_xml_lang",
+      "missing_count": 54793,
+      "non_missing_count": 8376,
+      "missing_pct": 86.74
+    },
+    {
+      "column": "result_description_narrative",
+      "missing_count": 54990,
+      "non_missing_count": 8179,
+      "missing_pct": 87.05
+    },
+    {
+      "column": "result_description_narrative_xml_lang",
+      "missing_count": 55166,
+      "non_missing_count": 8003,
+      "missing_pct": 87.33
+    },
+    {
+      "column": "result_document_link_url",
+      "missing_count": 63008,
+      "non_missing_count": 161,
+      "missing_pct": 99.75
+    },
+    {
+      "column": "result_document_link_format",
+      "missing_count": 63008,
+      "non_missing_count": 161,
+      "missing_pct": 99.75
+    },
+    {
+      "column": "result_document_link_title_narrative",
+      "missing_count": 63008,
+      "non_missing_count": 161,
+      "missing_pct": 99.75
+    },
+    {
+      "column": "result_document_link_title_narrative_xml_lang",
+      "missing_count": 63018,
+      "non_missing_count": 151,
+      "missing_pct": 99.76
+    },
+    {
+      "column": "result_document_link_description_narrative",
+      "missing_count": 63159,
+      "non_missing_count": 10,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "result_document_link_description_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_document_link_category_code",
+      "missing_count": 63008,
+      "non_missing_count": 161,
+      "missing_pct": 99.75
+    },
+    {
+      "column": "result_document_link_language_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_document_link_document_date_iso_date",
+      "missing_count": 63154,
+      "non_missing_count": 15,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "result_reference_code",
+      "missing_count": 63020,
+      "non_missing_count": 149,
+      "missing_pct": 99.76
+    },
+    {
+      "column": "result_reference_vocabulary",
+      "missing_count": 63020,
+      "non_missing_count": 149,
+      "missing_pct": 99.76
+    },
+    {
+      "column": "result_reference_vocabulary_uri",
+      "missing_count": 63023,
+      "non_missing_count": 146,
+      "missing_pct": 99.77
+    },
+    {
+      "column": "result_indicator_measure",
+      "missing_count": 13382,
+      "non_missing_count": 49787,
+      "missing_pct": 21.18
+    },
+    {
+      "column": "result_indicator_ascending",
+      "missing_count": 11979,
+      "non_missing_count": 51190,
+      "missing_pct": 18.96
+    },
+    {
+      "column": "result_indicator_aggregation_status",
+      "missing_count": 63024,
+      "non_missing_count": 145,
+      "missing_pct": 99.77
+    },
+    {
+      "column": "result_indicator_title_narrative",
+      "missing_count": 11297,
+      "non_missing_count": 51872,
+      "missing_pct": 17.88
+    },
+    {
+      "column": "result_indicator_title_narrative_xml_lang",
+      "missing_count": 54803,
+      "non_missing_count": 8366,
+      "missing_pct": 86.76
+    },
+    {
+      "column": "result_indicator_description_narrative",
+      "missing_count": 62451,
+      "non_missing_count": 718,
+      "missing_pct": 98.86
+    },
+    {
+      "column": "result_indicator_description_narrative_xml_lang",
+      "missing_count": 55028,
+      "non_missing_count": 8141,
+      "missing_pct": 87.11
+    },
+    {
+      "column": "result_indicator_document_link_url",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_format",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_title_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_title_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_description_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_description_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_category_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_language_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_document_link_document_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_reference_vocabulary",
+      "missing_count": 55137,
+      "non_missing_count": 8032,
+      "missing_pct": 87.28
+    },
+    {
+      "column": "result_indicator_reference_code",
+      "missing_count": 55137,
+      "non_missing_count": 8032,
+      "missing_pct": 87.28
+    },
+    {
+      "column": "result_indicator_reference_indicator_uri",
+      "missing_count": 57256,
+      "non_missing_count": 5913,
+      "missing_pct": 90.64
+    },
+    {
+      "column": "result_indicator_baseline_iso_date",
+      "missing_count": 20050,
+      "non_missing_count": 43119,
+      "missing_pct": 31.74
+    },
+    {
+      "column": "result_indicator_baseline_year",
+      "missing_count": 11887,
+      "non_missing_count": 51282,
+      "missing_pct": 18.82
+    },
+    {
+      "column": "result_indicator_baseline_value",
+      "missing_count": 13081,
+      "non_missing_count": 50088,
+      "missing_pct": 20.71
+    },
+    {
+      "column": "result_indicator_baseline_location_ref",
+      "missing_count": 63156,
+      "non_missing_count": 13,
+      "missing_pct": 99.98
+    },
+    {
+      "column": "result_indicator_baseline_dimension_name",
+      "missing_count": 63163,
+      "non_missing_count": 6,
+      "missing_pct": 99.99
+    },
+    {
+      "column": "result_indicator_baseline_dimension_value",
+      "missing_count": 63163,
+      "non_missing_count": 6,
+      "missing_pct": 99.99
+    },
+    {
+      "column": "result_indicator_baseline_document_link_url",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_format",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_title_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_title_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_description_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_description_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_category_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_language_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_document_link_document_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_baseline_comment_narrative",
+      "missing_count": 61866,
+      "non_missing_count": 1303,
+      "missing_pct": 97.94
+    },
+    {
+      "column": "result_indicator_baseline_comment_narrative_xml_lang",
+      "missing_count": 55198,
+      "non_missing_count": 7971,
+      "missing_pct": 87.38
+    },
+    {
+      "column": "result_indicator_period_period_start_iso_date",
+      "missing_count": 11516,
+      "non_missing_count": 51653,
+      "missing_pct": 18.23
+    },
+    {
+      "column": "result_indicator_period_period_end_iso_date",
+      "missing_count": 11516,
+      "non_missing_count": 51653,
+      "missing_pct": 18.23
+    },
+    {
+      "column": "result_indicator_period_target_value",
+      "missing_count": 13604,
+      "non_missing_count": 49565,
+      "missing_pct": 21.54
+    },
+    {
+      "column": "result_indicator_period_target_location_ref",
+      "missing_count": 57367,
+      "non_missing_count": 5802,
+      "missing_pct": 90.82
+    },
+    {
+      "column": "result_indicator_period_target_dimension_name",
+      "missing_count": 57373,
+      "non_missing_count": 5796,
+      "missing_pct": 90.82
+    },
+    {
+      "column": "result_indicator_period_target_dimension_value",
+      "missing_count": 57373,
+      "non_missing_count": 5796,
+      "missing_pct": 90.82
+    },
+    {
+      "column": "result_indicator_period_target_comment_narrative",
+      "missing_count": 27470,
+      "non_missing_count": 35699,
+      "missing_pct": 43.49
+    },
+    {
+      "column": "result_indicator_period_target_comment_narrative_xml_lang",
+      "missing_count": 55229,
+      "non_missing_count": 7940,
+      "missing_pct": 87.43
+    },
+    {
+      "column": "result_indicator_period_target_document_link_url",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_format",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_title_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_title_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_description_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_description_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_category_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_language_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_target_document_link_document_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_value",
+      "missing_count": 12717,
+      "non_missing_count": 50452,
+      "missing_pct": 20.13
+    },
+    {
+      "column": "result_indicator_period_actual_location_ref",
+      "missing_count": 57364,
+      "non_missing_count": 5805,
+      "missing_pct": 90.81
+    },
+    {
+      "column": "result_indicator_period_actual_dimension_name",
+      "missing_count": 57372,
+      "non_missing_count": 5797,
+      "missing_pct": 90.82
+    },
+    {
+      "column": "result_indicator_period_actual_dimension_value",
+      "missing_count": 57372,
+      "non_missing_count": 5797,
+      "missing_pct": 90.82
+    },
+    {
+      "column": "result_indicator_period_actual_comment_narrative",
+      "missing_count": 61580,
+      "non_missing_count": 1589,
+      "missing_pct": 97.48
+    },
+    {
+      "column": "result_indicator_period_actual_comment_narrative_xml_lang",
+      "missing_count": 55217,
+      "non_missing_count": 7952,
+      "missing_pct": 87.41
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_url",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_format",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_title_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_title_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_description_narrative",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_description_narrative_xml_lang",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_category_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_language_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "result_indicator_period_actual_document_link_document_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_other_flags_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_other_flags_significance",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_rate_1",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_rate_2",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_repayment_type_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_repayment_plan_code",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_commitment_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_repayment_first_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_terms_repayment_final_date_iso_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_year",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_currency",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_value_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_interest_received",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_principal_outstanding",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_principal_arrears",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_loan_status_interest_arrears",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "crs_add_channel_code",
+      "missing_count": 63165,
+      "non_missing_count": 4,
+      "missing_pct": 99.99
+    },
+    {
+      "column": "fss_extraction_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_priority",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_phaseout_year",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_forecast",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_forecast_year",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_forecast_currency",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    },
+    {
+      "column": "fss_forecast_value_date",
+      "missing_count": 63169,
+      "non_missing_count": 0,
+      "missing_pct": 100.0
+    }
+  ],
+  "exact_row_duplicates": {
+    "duplicate_group_count": 22,
+    "extra_duplicate_rows": 22,
+    "total_rows_in_dup_groups": 44
+  },
+  "sample_records": [
+    {
+      "iati_identifier": "44000-P071160",
+      "budget_type": "1",
+      "budget_status": "1",
+      "budget_period_start_iso_date": "2006-08-01T00:00:00Z",
+      "budget_period_end_iso_date": "2006-08-31T00:00:00Z",
+      "budget_value": "0.0",
+      "budget_value_currency": "USD",
+      "default_currency": "USD",
+      "budget_value_value_date": "2006-08-31T00:00:00Z",
+      "reporting_org_ref": "44000",
+      "reporting_org_narrative": "World Bank",
+      "title_narrative": "IN: Karnataka Health System Dev",
+      "recipient_country_code": "IN",
+      "sector_code": "12110,12250,12263,13020,16011,FD,HG,SA,BH,000062,000522,000637,000023,000623,000063,000635,000522,000063,000062",
+      "activity_status_code": "3",
+      "budget_not_provided": null
+    },
+    {
+      "iati_identifier": "44000-P071160",
+      "budget_type": "1",
+      "budget_status": "1",
+      "budget_period_start_iso_date": "2006-09-01T00:00:00Z",
+      "budget_period_end_iso_date": "2006-09-30T00:00:00Z",
+      "budget_value": "0.0",
+      "budget_value_currency": "USD",
+      "default_currency": "USD",
+      "budget_value_value_date": "2006-09-30T00:00:00Z",
+      "reporting_org_ref": "44000",
+      "reporting_org_narrative": "World Bank",
+      "title_narrative": "IN: Karnataka Health System Dev",
+      "recipient_country_code": "IN",
+      "sector_code": "12110,12250,12263,13020,16011,FD,HG,SA,BH,000062,000522,000637,000023,000623,000063,000635,000522,000063,000062",
+      "activity_status_code": "3",
+      "budget_not_provided": null
+    },
+    {
+      "iati_identifier": "44000-P071160",
+      "budget_type": "1",
+      "budget_status": "1",
+      "budget_period_start_iso_date": "2006-10-01T00:00:00Z",
+      "budget_period_end_iso_date": "2006-10-31T00:00:00Z",
+      "budget_value": "0.0",
+      "budget_value_currency": "USD",
+      "default_currency": "USD",
+      "budget_value_value_date": "2006-10-31T00:00:00Z",
+      "reporting_org_ref": "44000",
+      "reporting_org_narrative": "World Bank",
+      "title_narrative": "IN: Karnataka Health System Dev",
+      "recipient_country_code": "IN",
+      "sector_code": "12110,12250,12263,13020,16011,FD,HG,SA,BH,000062,000522,000637,000023,000623,000063,000635,000522,000063,000062",
+      "activity_status_code": "3",
+      "budget_not_provided": null
+    },
+    {
+      "iati_identifier": "44000-P071160",
+      "budget_type": "1",
+      "budget_status": "1",
+      "budget_period_start_iso_date": "2006-11-01T00:00:00Z",
+      "budget_period_end_iso_date": "2006-11-30T00:00:00Z",
+      "budget_value": "0.0",
+      "budget_value_currency": "USD",
+      "default_currency": "USD",
+      "budget_value_value_date": "2006-11-30T00:00:00Z",
+      "reporting_org_ref": "44000",
+      "reporting_org_narrative": "World Bank",
+      "title_narrative": "IN: Karnataka Health System Dev",
+      "recipient_country_code": "IN",
+      "sector_code": "12110,12250,12263,13020,16011,FD,HG,SA,BH,000062,000522,000637,000023,000623,000063,000635,000522,000063,000062",
+      "activity_status_code": "3",
+      "budget_not_provided": null
+    },
+    {
+      "iati_identifier": "44000-P071160",
+      "budget_type": "1",
+      "budget_status": "1",
+      "budget_period_start_iso_date": "2006-12-01T00:00:00Z",
+      "budget_period_end_iso_date": "2006-12-31T00:00:00Z",
+      "budget_value": "0.0",
+      "budget_value_currency": "USD",
+      "default_currency": "USD",
+      "budget_value_value_date": "2006-12-31T00:00:00Z",
+      "reporting_org_ref": "44000",
+      "reporting_org_narrative": "World Bank",
+      "title_narrative": "IN: Karnataka Health System Dev",
+      "recipient_country_code": "IN",
+      "sector_code": "12110,12250,12263,13020,16011,FD,HG,SA,BH,000062,000522,000637,000023,000623,000063,000635,000522,000063,000062",
+      "activity_status_code": "3",
+      "budget_not_provided": null
+    }
+  ],
+  "specifics": {
+    "stats": {
+      "null_ids": 0,
+      "distinct_ids": 4754,
+      "missing_budget_value": 0,
+      "comma_separated_budget_value": 0,
+      "non_numeric_budget_value": 0,
+      "negative_budget_value": 540,
+      "zero_budget_value": 28634,
+      "positive_budget_value": 33995,
+      "missing_budget_value_currency": 1836,
+      "missing_effective_currency": 0,
+      "invalid_start_date": "0",
+      "invalid_end_date": "0",
+      "missing_or_invalid_period_dates": "0",
+      "end_before_start": 51,
+      "min_start_date": "1900-01-01",
+      "max_start_date": "9999-12-31",
+      "min_end_date": "1900-01-01",
+      "max_end_date": "2055-01-01"
+    },
+    "key_duplicate_stats": {
+      "dup_groups": 101,
+      "extra_rows": 101
+    },
+    "budget_type_distribution": [
+      {
+        "budget_type": "2",
+        "count": 32251
+      },
+      {
+        "budget_type": "1",
+        "count": 30197
+      },
+      {
+        "budget_type": "<NULL>",
+        "count": 721
+      }
+    ],
+    "budget_status_distribution": [
+      {
+        "budget_status": "1",
+        "count": 54277
+      },
+      {
+        "budget_status": "2",
+        "count": 5379
+      },
+      {
+        "budget_status": "<NULL>",
+        "count": 3513
+      }
+    ],
+    "effective_currency_top30": [
+      {
+        "effective_currency": "USD",
+        "row_count": 54572,
+        "total_amount": 134810868374.18996
+      },
+      {
+        "effective_currency": "GBP",
+        "row_count": 4297,
+        "total_amount": 2430726395.3165293
+      },
+      {
+        "effective_currency": "EUR",
+        "row_count": 3051,
+        "total_amount": 11982728789.020054
+      },
+      {
+        "effective_currency": "CAD",
+        "row_count": 786,
+        "total_amount": 2338540756.9800005
+      },
+      {
+        "effective_currency": "DKK",
+        "row_count": 200,
+        "total_amount": 99965991.0
+      },
+      {
+        "effective_currency": "NOK",
+        "row_count": 200,
+        "total_amount": 546292491.0
+      },
+      {
+        "effective_currency": "INR",
+        "row_count": 24,
+        "total_amount": 1208630504.0
+      },
+      {
+        "effective_currency": "AUD",
+        "row_count": 17,
+        "total_amount": 19435416.0
+      },
+      {
+        "effective_currency": "KRW",
+        "row_count": 10,
+        "total_amount": 1636981352.0
+      },
+      {
+        "effective_currency": "SEK",
+        "row_count": 8,
+        "total_amount": 34355440.0
+      },
+      {
+        "effective_currency": "PKR",
+        "row_count": 4,
+        "total_amount": 797452.0
+      }
+    ],
+    "start_year_distribution": [
+      {
+        "start_year": 1900,
+        "count": 38
+      },
+      {
+        "start_year": 1990,
+        "count": 2
+      },
+      {
+        "start_year": 1992,
+        "count": 1
+      },
+      {
+        "start_year": 1993,
+        "count": 4
+      },
+      {
+        "start_year": 1994,
+        "count": 6
+      },
+      {
+        "start_year": 1995,
+        "count": 3
+      },
+      {
+        "start_year": 1996,
+        "count": 2
+      },
+      {
+        "start_year": 1997,
+        "count": 2
+      },
+      {
+        "start_year": 1998,
+        "count": 2
+      },
+      {
+        "start_year": 2000,
+        "count": 3
+      },
+      {
+        "start_year": 2001,
+        "count": 7
+      },
+      {
+        "start_year": 2002,
+        "count": 4
+      },
+      {
+        "start_year": 2003,
+        "count": 10
+      },
+      {
+        "start_year": 2004,
+        "count": 24
+      },
+      {
+        "start_year": 2005,
+        "count": 101
+      },
+      {
+        "start_year": 2006,
+        "count": 205
+      },
+      {
+        "start_year": 2007,
+        "count": 383
+      },
+      {
+        "start_year": 2008,
+        "count": 465
+      },
+      {
+        "start_year": 2009,
+        "count": 631
+      },
+      {
+        "start_year": 2010,
+        "count": 957
+      },
+      {
+        "start_year": 2011,
+        "count": 1304
+      },
+      {
+        "start_year": 2012,
+        "count": 6201
+      },
+      {
+        "start_year": 2013,
+        "count": 2102
+      },
+      {
+        "start_year": 2014,
+        "count": 2538
+      },
+      {
+        "start_year": 2015,
+        "count": 2894
+      },
+      {
+        "start_year": 2016,
+        "count": 2964
+      },
+      {
+        "start_year": 2017,
+        "count": 3332
+      },
+      {
+        "start_year": 2018,
+        "count": 3295
+      },
+      {
+        "start_year": 2019,
+        "count": 3353
+      },
+      {
+        "start_year": 2020,
+        "count": 3558
+      },
+      {
+        "start_year": 2021,
+        "count": 3940
+      },
+      {
+        "start_year": 2022,
+        "count": 3741
+      },
+      {
+        "start_year": 2023,
+        "count": 3804
+      },
+      {
+        "start_year": 2024,
+        "count": 3702
+      },
+      {
+        "start_year": 2025,
+        "count": 3468
+      },
+      {
+        "start_year": 2026,
+        "count": 3774
+      },
+      {
+        "start_year": 2027,
+        "count": 2539
+      },
+      {
+        "start_year": 2028,
+        "count": 1458
+      },
+      {
+        "start_year": 2029,
+        "count": 992
+      },
+      {
+        "start_year": 2030,
+        "count": 724
+      },
+      {
+        "start_year": 2031,
+        "count": 363
+      },
+      {
+        "start_year": 2032,
+        "count": 84
+      },
+      {
+        "start_year": 2033,
+        "count": 19
+      },
+      {
+        "start_year": 2034,
+        "count": 9
+      },
+      {
+        "start_year": 2035,
+        "count": 8
+      },
+      {
+        "start_year": 2036,
+        "count": 8
+      },
+      {
+        "start_year": 2037,
+        "count": 8
+      },
+      {
+        "start_year": 2038,
+        "count": 8
+      },
+      {
+        "start_year": 2039,
+        "count": 8
+      },
+      {
+        "start_year": 2040,
+        "count": 8
+      },
+      {
+        "start_year": 2041,
+        "count": 8
+      },
+      {
+        "start_year": 2042,
+        "count": 8
+      },
+      {
+        "start_year": 2043,
+        "count": 8
+      },
+      {
+        "start_year": 2044,
+        "count": 8
+      },
+      {
+        "start_year": 2045,
+        "count": 8
+      },
+      {
+        "start_year": 2046,
+        "count": 8
+      },
+      {
+        "start_year": 2047,
+        "count": 8
+      },
+      {
+        "start_year": 2048,
+        "count": 8
+      },
+      {
+        "start_year": 2049,
+        "count": 8
+      },
+      {
+        "start_year": 2050,
+        "count": 8
+      },
+      {
+        "start_year": 2051,
+        "count": 8
+      },
+      {
+        "start_year": 2052,
+        "count": 8
+      },
+      {
+        "start_year": 2053,
+        "count": 8
+      },
+      {
+        "start_year": 2054,
+        "count": 8
+      },
+      {
+        "start_year": 9999,
+        "count": 1
+      }
+    ],
+    "period_length_distribution": [
+      {
+        "period_bucket": "monthly (~<=35d)",
+        "count": 43397
+      },
+      {
+        "period_bucket": "quarterly (36-100d)",
+        "count": 10686
+      },
+      {
+        "period_bucket": "annual (201-370d)",
+        "count": 8298
+      },
+      {
+        "period_bucket": "multi-year (>370d)",
+        "count": 556
+      },
+      {
+        "period_bucket": "half-year (101-200d)",
+        "count": 181
+      },
+      {
+        "period_bucket": "negative (<0d)",
+        "count": 51
+      }
+    ],
+    "rows_per_activity": {
+      "min_rows": 1.0,
+      "median_rows": 3.0,
+      "p95_rows": 38.0,
+      "max_rows": 314.0,
+      "avg_rows": 13.29
+    }
+  }
+}

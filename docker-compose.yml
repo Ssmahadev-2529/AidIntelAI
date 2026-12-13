@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aidintel
+      POSTGRES_USER: aidintel
+      POSTGRES_PASSWORD: ${AIDINTEL_PG_PASSWORD:?Set AIDINTEL_PG_PASSWORD in .env}
+    volumes:
+      - aidintel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aidintel -d aidintel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      AIDINTEL_DATABASE_URL: postgresql+psycopg://aidintel:${AIDINTEL_PG_PASSWORD:?Set AIDINTEL_PG_PASSWORD in .env}@postgres:5432/aidintel
+      AIDINTEL_JWT_SECRET_KEY: ${AIDINTEL_JWT_SECRET_KEY:?Set AIDINTEL_JWT_SECRET_KEY in .env}
+      AIDINTEL_BOOTSTRAP_ADMIN_SECRET: ${AIDINTEL_BOOTSTRAP_ADMIN_SECRET:-}
+      AIDINTEL_CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173","http://127.0.0.1:3000"]'
+    volumes:
+      - ./processed:/app/processed:ro
+      - ./output:/app/output:ro
+      - ./reports:/app/reports:ro
+      - ./ingestion_snapshots:/app/ingestion_snapshots
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  aidintel_pgdata:

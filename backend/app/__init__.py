@@ -1,0 +1,1 @@
+"""AIDINTEL FastAPI Application Package."""
