@@ -43,3 +43,9 @@ def test_fx_converted_summary_never_invents_missing_rates() -> None:
     assert xdr[0]["coverage_pct"] == 0.0
     unconv_ccys = {u["currency"] for u in body["unconverted_remainders"]}
     assert "XDR" in unconv_ccys
+
+    # Verify FX endpoint honors donor/country entity filters
+    filt = client.get("/api/fx/converted-summary", params={"year_start": 2015, "year_end": 2025, "donor": "World Bank"})
+    assert filt.status_code == 200
+    assert filt.json()["converted_usd_net_disbursement_subtotal"] < body["converted_usd_net_disbursement_subtotal"]
+    assert filt.json()["converted_usd_net_disbursement_subtotal"] > 0

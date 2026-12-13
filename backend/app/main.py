@@ -2,9 +2,10 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.app.api import (
     routes_activities,
@@ -42,6 +43,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=settings.cors_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -61,3 +63,20 @@ app.include_router(routes_fx.router, prefix="/api")
 app.include_router(routes_ml.router, prefix="/api")
 app.include_router(routes_ingestion.router, prefix="/api")
 app.include_router(routes_reports.router, prefix="/api")
+
+# Serve compiled React production bundle (single-port production deployment)
+_DIST_DIR = settings.base_dir / "frontend" / "dist"
+if (_DIST_DIR / "index.html").is_file():
+    _ASSETS_DIR = _DIST_DIR / "assets"
+    if _ASSETS_DIR.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if full_path:
+            candidate = (_DIST_DIR / full_path).resolve()
+            if candidate.is_relative_to(_DIST_DIR.resolve()) and candidate.is_file():
+                return FileResponse(str(candidate))
+        return FileResponse(str(_DIST_DIR / "index.html"))

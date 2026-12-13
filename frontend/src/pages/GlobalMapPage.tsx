@@ -230,8 +230,29 @@ export const GlobalMapPage: React.FC = () => {
       {gaps && (
         <div className="space-y-3">
           <h2 className="text-[15px] font-medium">
-            Funding Gaps &amp; Utilization {filters.country ? `(${filters.country})` : "(Global Scope)"} · {gaps.currency}
+            Funding Gaps &amp; Utilization{" "}
+            {filters.country
+              ? selectedRow && selectedRow.unweighted_disbursement_exposure > selectedRow.weighted_net_disbursement
+                ? `(Participating Projects Involving ${filters.country} — Multi-Country Unweighted Pool)`
+                : `(${filters.country})`
+              : "(Global Scope)"}{" "}
+            · {gaps.currency}
           </h2>
+          {filters.country &&
+            selectedRow &&
+            selectedRow.unweighted_disbursement_exposure > selectedRow.weighted_net_disbursement && (
+              <p className="text-[13px] text-[var(--p-muted)]">
+                Co-recipient clarification: {filters.country}&apos;s percentage-weighted net disbursement is{" "}
+                <strong className="font-mono text-[var(--p-ink)]">
+                  {formatMoney(selectedRow.weighted_net_disbursement, selectedRow.currency)}
+                </strong>
+                , while the full multi-country project pool totals{" "}
+                <strong className="font-mono text-[var(--p-ink)]">
+                  {formatMoney(selectedRow.unweighted_disbursement_exposure, selectedRow.currency)}
+                </strong>
+                .
+              </p>
+            )}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <KpiCard
               label="Comparable Budget"

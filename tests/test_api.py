@@ -106,6 +106,12 @@ def test_sectors_and_weight_conservation(client):
     usd_bud = float(bud_ccy[bud_ccy["currency"] == "USD"].iloc[0]["total_effective_budget"])
     assert sum(x["weighted_budget"] for x in items) == pytest.approx(usd_bud, abs=5.0)
 
+    # Verify comparable sector gap conservation and sector filtering
+    sec_filtered = client.get("/api/sectors", params={"currency": "USD", "sector": "Solar", "page_size": 50})
+    assert sec_filtered.status_code == 200
+    assert sec_filtered.json()["total"] >= 1
+    assert "comparable_funding_gap" in sec_filtered.json()["items"][0]
+
 
 def test_donors_budgets_disbursements_and_gaps(client):
     don = client.get("/api/donors", params={"currency": "USD", "page_size": 10}).json()

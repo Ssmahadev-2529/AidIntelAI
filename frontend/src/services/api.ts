@@ -28,7 +28,7 @@ export interface GlobalFilterParams {
   search?: string;
 }
 
-const API_BASE = "/api";
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
 
 function buildQuery(params: Record<string, string | number | undefined | null>): string {
   const sp = new URLSearchParams();
@@ -81,6 +81,7 @@ export const api = {
       year_start: f.year_start,
       year_end: f.year_end,
       country: f.country,
+      sector: f.sector,
       donor: f.donor,
       search: f.search,
       page,
@@ -118,8 +119,15 @@ export const api = {
       page_size,
     }),
   getActivityDetail: (id: string) => apiGet<ActivityDetailResponse>(`/activities/${encodeURI(id)}`),
-  getFxConvertedSummary: (year_start: number, year_end: number) =>
-    apiGet<FxConvertedSummaryResponse>("/fx/converted-summary", { year_start, year_end }),
+  getFxConvertedSummary: (f: GlobalFilterParams) =>
+    apiGet<FxConvertedSummaryResponse>("/fx/converted-summary", {
+      year_start: f.year_start,
+      year_end: f.year_end,
+      country: f.country,
+      sector: f.sector,
+      donor: f.donor,
+      search: f.search,
+    }),
   getMlAnomalies: (currency: string, top_n = 25) =>
     apiGet<MlAnomaliesResponse>("/ml/anomalies", { currency, top_n }),
   getMlForecast: (currency: string, horizon_years = 3) =>

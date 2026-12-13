@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { useFilters } from "../hooks/useFilters";
+import { API_BASE } from "../services/api";
 
 export type PageId =
   | "overview"
@@ -77,6 +78,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
     resetFilters,
   } = useFilters();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
   const [authUser, setAuthUser] = useState<{ username: string; role: string } | null>(() => {
@@ -95,7 +97,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthErr(null);
-    const endpoint = authMode === "login" ? "/api/auth/login" : "/api/auth/register";
+    const endpoint = authMode === "login" ? `${API_BASE}/auth/login` : `${API_BASE}/auth/register`;
     const body = authMode === "login" ? { username, password } : { username, email, password };
     try {
       const res = await fetch(endpoint, {
@@ -144,9 +146,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
 
       {/* Architectural Dark Charcoal Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-[#1c1c1c] text-[#f1f1ef] flex flex-col border-r border-white/10 transform transition-transform duration-200 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 shrink-0 bg-[#1c1c1c] text-[#f1f1ef] flex flex-col border-r border-white/10 transform transition-all duration-200 ${
+          sidebarOpen ? "translate-x-0 w-64" : "-translate-x-full w-64"
+        } ${sidebarCollapsed ? "lg:hidden" : "lg:static lg:translate-x-0 lg:w-64"}`}
       >
         <div className="px-5 h-[68px] border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -220,9 +222,16 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setSidebarOpen(true)}
-                  className="lg:hidden ts-btn min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[4px] border border-[var(--p-hairline-strong)]"
+                  onClick={() => {
+                    if (window.innerWidth >= 1024) {
+                      setSidebarCollapsed((c) => !c);
+                    } else {
+                      setSidebarOpen(true);
+                    }
+                  }}
+                  className="ts-btn min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[4px] border border-[var(--p-hairline-strong)]"
                   aria-label="Open navigation"
+                  title="Toggle sidebar navigation"
                 >
                   <Menu className="w-4 h-4" />
                 </button>
@@ -263,6 +272,40 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
                 </button>
               </div>
             </div>
+
+            {/* Horizontal Top Navigation Bar */}
+            <nav
+              aria-label="Top navigation bar"
+              className="flex items-center gap-1 overflow-x-auto pt-2 border-t border-[var(--p-hairline)]"
+            >
+              {NAV_ITEMS.map((item) => {
+                const active = activePage === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    aria-current={active ? "page" : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.id);
+                    }}
+                    className={`relative shrink-0 px-3 py-2 text-[13px] font-medium whitespace-nowrap rounded-[4px] transition-colors ${
+                      active
+                        ? "text-[var(--p-ink)] bg-[var(--p-surface-2)]"
+                        : "text-[var(--p-muted)] hover:text-[var(--p-ink)] hover:bg-[var(--p-surface-2)]/60"
+                    }`}
+                  >
+                    {item.label}
+                    {active && (
+                      <span
+                        className="absolute left-2 right-2 bottom-0 h-[2px] bg-[var(--p-accent)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
 
             {/* Crisp Sharp Filter Strip */}
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--p-hairline)]">

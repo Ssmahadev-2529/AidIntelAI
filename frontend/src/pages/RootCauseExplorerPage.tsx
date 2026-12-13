@@ -37,10 +37,11 @@ export const RootCauseExplorerPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-xs text-slate-600 dark:text-slate-300">
-        <strong>Analytical Methodology &amp; Epistemic Guardrail:</strong> Each finding separates observed empirical
-        metrics in <strong>{data.currency}</strong> from structural/reporting hypotheses and explicit data limitations.
-        Observed correlations or budget variances do not prove fraud or fund misuse.
+      <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] px-4 py-3 text-[13px] text-[var(--p-ink)]">
+        <strong>Analytical Methodology &amp; Epistemic Guardrail:</strong> Findings reflect the audited{" "}
+        <strong>{data.currency}</strong> cohort across the verified PySpark root-cause tables (updated dynamically by the
+        Currency selector; sub-filtering by country/year is intentionally scoped on Overview, Map, Donors, and Gaps).
+        Observed correlations and budget variances do not prove fraud or fund misuse.
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

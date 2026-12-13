@@ -25,10 +25,13 @@ def test_ml_forecast_chronological_split_and_baseline() -> None:
     body = resp.json()
     assert body["is_estimate"] is True
     assert "ESTIMATE" in body["label"]
-    assert len(body["evaluation"]) == 3
+    assert len(body["evaluation"]) == 4
     models = {e["model"] for e in body["evaluation"]}
+    assert any("Zero Disbursement" in m for m in models)
     assert any("Naive Persistence Baseline" in m for m in models)
     assert any("HistGradientBoostingRegressor" in m for m in models)
+    # Full unbiased panel retains >= 3000 transitions in 2023-2025 USD holdout
+    assert body["evaluation"][0]["n"] >= 3000
     assert len(body["forecasts"]) == 3
     for f in body["forecasts"]:
         assert f["ci_90_lower"] <= f["predicted_disbursement"] <= f["ci_90_upper"]

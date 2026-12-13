@@ -90,6 +90,10 @@ export interface SectorItem {
   weighted_net_disbursement: number;
   weighted_in_budget: number;
   weighted_in_disbursement: number;
+  comparable_budget: number;
+  comparable_disbursement: number;
+  comparable_funding_gap: number;
+  utilization_pct: number | null;
 }
 
 export interface DonorItem {

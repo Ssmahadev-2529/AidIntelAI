@@ -22,7 +22,11 @@ FEATURE_COLS = [
 
 
 def _build_activity_year_panel(fact_cy: pd.DataFrame, currency: str) -> pd.DataFrame:
-    """Create dense (iati_identifier, year) panel up to 2025 with zero future leakage."""
+    """Build complete non-leaking (iati_identifier, year -> year+1) panel including zero-transitions.
+
+    Every active observation in year t <= 2024 is matched against year t+1 actual net disbursement
+    (defaulting to 0.0 when no transaction/budget occurred in t+1), eliminating survivorship bias.
+    """
     sub = fact_cy[(fact_cy["currency"] == currency) & (fact_cy["year"].between(2015, 2025))].copy()
     if sub.empty:
         return pd.DataFrame()
@@ -33,13 +37,15 @@ def _build_activity_year_panel(fact_cy: pd.DataFrame, currency: str) -> pd.DataF
     sub["cum_disb_t"] = sub.groupby("iati_identifier")["disb_t"].cumsum()
     sub["disb_lag1"] = sub.groupby("iati_identifier")["disb_t"].shift(1).fillna(0.0)
     sub["yoy_delta_t"] = sub["disb_t"] - sub["disb_lag1"]
-    sub["years_active"] = sub.groupby("iati_identifier").cumcount() + 1
+    sub["years_active"] = (sub.groupby("iati_identifier").cumcount() + 1).clip(upper=10)
 
-    # Target: disbursement in strictly next observed year (t + 1)
-    sub["next_year"] = sub.groupby("iati_identifier")["year"].shift(-1)
-    sub["y_next_disb"] = sub.groupby("iati_identifier")["disb_t"].shift(-1)
-    panel = sub[(sub["next_year"] == sub["year"] + 1) & sub["y_next_disb"].notna()].copy()
-    panel["target_year"] = panel["next_year"].astype(int)
+    nxt = sub[["iati_identifier", "year", "disb_t"]].copy()
+    nxt["year"] = nxt["year"] - 1
+    nxt = nxt.rename(columns={"disb_t": "y_next_disb"})
+
+    panel = sub[sub["year"] <= 2024].merge(nxt, on=["iati_identifier", "year"], how="left")
+    panel["y_next_disb"] = panel["y_next_disb"].fillna(0.0)
+    panel["target_year"] = (panel["year"] + 1).astype(int)
     return panel
 
 
@@ -72,7 +78,6 @@ def forecast_currency_disbursements(
     test_df = panel[panel["target_year"].between(2023, 2025)] if not panel.empty else pd.DataFrame()
 
     if len(train_df) < 15 or len(test_df) < 5:
-        # Honest fallback for sparse currencies
         last_actual = (
             float(hist_raw[hist_raw["year"] <= 2025]["actual_net_disbursement"].mean())
             if not hist_raw[hist_raw["year"] <= 2025].empty
@@ -109,8 +114,7 @@ def forecast_currency_disbursements(
             "historical": hist_raw.round(2).to_dict(orient="records"),
             "forecasts": forecasts,
             "methodology_note": (
-                f"{currency} has fewer than 15 sequential training pairs; statistical historical mean "
-                "baseline used instead of ML to prevent overfitting."
+                f"{currency} has fewer than 15 training transitions; historical mean baseline used instead of ML."
             ),
         }
 
@@ -119,51 +123,57 @@ def forecast_currency_disbursements(
     X_test = test_df[FEATURE_COLS].to_numpy(dtype=float)
     y_test = test_df["y_next_disb"].to_numpy(dtype=float)
 
-    # 1. Baseline: Naive Persistence (predict next year == disb_t)
+    # 1. Baseline 0: Zero Disbursement Reference
+    y_pred_zero = np.zeros_like(y_test)
+    m_zero = compute_regression_metrics(y_test, y_pred_zero)
+
+    # 2. Baseline 1: Naive Persistence (y_hat = disb_t)
     y_pred_naive = test_df["disb_t"].to_numpy(dtype=float)
     m_naive = compute_regression_metrics(y_test, y_pred_naive)
 
-    # 2. Ridge Regression
+    # 3. Ridge Regression (L2)
     scaler = StandardScaler()
     X_train_s = scaler.fit_transform(X_train)
     X_test_s = scaler.transform(X_test)
-    ridge = Ridge(alpha=10.0)
+    ridge = Ridge(alpha=50.0)
     ridge.fit(X_train_s, y_train)
-    y_pred_ridge = ridge.predict(X_test_s)
+    y_pred_ridge = np.maximum(0.0, ridge.predict(X_test_s))
     m_ridge = compute_regression_metrics(y_test, y_pred_ridge)
 
-    # 3. HistGradientBoostingRegressor
+    # 4. HistGradientBoostingRegressor
     hgbr = HistGradientBoostingRegressor(
-        max_depth=4, learning_rate=0.06, max_iter=150, l2_regularization=5.0, random_state=42
+        max_depth=4, learning_rate=0.05, max_iter=150, l2_regularization=10.0, random_state=42
     )
     hgbr.fit(X_train, y_train)
-    y_pred_hgbr = hgbr.predict(X_test)
+    y_pred_hgbr = np.maximum(0.0, hgbr.predict(X_test))
     m_hgbr = compute_regression_metrics(y_test, y_pred_hgbr)
 
     eval_table = [
+        {"model": "Zero Disbursement Reference", **m_zero},
         {"model": "Naive Persistence Baseline (y_t+1 = y_t)", **m_naive},
         {"model": "Ridge Regression (L2)", **m_ridge},
         {"model": "HistGradientBoostingRegressor", **m_hgbr},
     ]
 
-    # Select lowest held-out RMSE honestly
-    best_idx = int(np.argmin([m_naive["rmse"], m_ridge["rmse"], m_hgbr["rmse"]]))
+    # Compare trainable/persistence candidates honestly by lowest held-out RMSE
+    candidate_indices = [1, 2, 3]
+    best_idx = candidate_indices[int(np.argmin([eval_table[i]["rmse"] for i in candidate_indices]))]
     best_name = eval_table[best_idx]["model"]
-    best_preds_test = [y_pred_naive, y_pred_ridge, y_pred_hgbr][best_idx]
+    best_preds_test = [y_pred_zero, y_pred_naive, y_pred_ridge, y_pred_hgbr][best_idx]
     best_rmse = eval_table[best_idx]["rmse"]
 
-    # Refit winning parametric model on full <= 2025 panel strictly before forecasting >= 2026
+    # Refit winning parametric model on full <= 2025 unbiased transitions
     full_X = panel[FEATURE_COLS].to_numpy(dtype=float)
     full_y = panel["y_next_disb"].to_numpy(dtype=float)
-    if best_idx == 1:
+    if best_idx == 2:
         full_scaler = StandardScaler()
-        full_ridge = Ridge(alpha=10.0).fit(full_scaler.fit_transform(full_X), full_y)
-    elif best_idx == 2:
+        full_ridge = Ridge(alpha=50.0).fit(full_scaler.fit_transform(full_X), full_y)
+    elif best_idx == 3:
         full_hgbr = HistGradientBoostingRegressor(
-            max_depth=4, learning_rate=0.06, max_iter=150, l2_regularization=5.0, random_state=42
+            max_depth=4, learning_rate=0.05, max_iter=150, l2_regularization=10.0, random_state=42
         ).fit(full_X, full_y)
 
-    # Build anchor cohort at year == 2025 (most recent completed historical year)
+    # Anchor on 2025 active cohort state
     anchor_raw = fact_cy[(fact_cy["currency"] == currency) & (fact_cy["year"].between(2015, 2025))].copy()
     anchor_raw = anchor_raw.sort_values(["iati_identifier", "year"])
     anchor_raw["disb_t"] = anchor_raw["net_disbursement_amount"].astype(float)
@@ -171,14 +181,19 @@ def forecast_currency_disbursements(
     anchor_raw["cum_disb_t"] = anchor_raw.groupby("iati_identifier")["disb_t"].cumsum()
     anchor_raw["disb_lag1"] = anchor_raw.groupby("iati_identifier")["disb_t"].shift(1).fillna(0.0)
     anchor_raw["yoy_delta_t"] = anchor_raw["disb_t"] - anchor_raw["disb_lag1"]
-    anchor_raw["years_active"] = anchor_raw.groupby("iati_identifier").cumcount() + 1
+    anchor_raw["years_active"] = (anchor_raw.groupby("iati_identifier").cumcount() + 1).clip(upper=10)
 
     state_df = anchor_raw[anchor_raw["year"] == 2025].copy()
     if state_df.empty:
-        # Use latest available year per activity <= 2025
         state_df = anchor_raw.groupby("iati_identifier", as_index=False).tail(1).copy()
 
-    # Estimate aggregate macro uncertainty from annual sum errors in held-out test years (2023-2025)
+    # Lookup published future scheduled budgets per activity where available in fact_cy
+    sched_lookup = (
+        fact_cy[(fact_cy["currency"] == currency) & (fact_cy["year"].between(2026, 2028))]
+        .set_index(["iati_identifier", "year"])["effective_budget_amount"]
+        .to_dict()
+    )
+
     test_eval_df = test_df[["target_year"]].copy()
     test_eval_df["y_true"] = y_test
     test_eval_df["y_pred"] = best_preds_test
@@ -193,16 +208,15 @@ def forecast_currency_disbursements(
             pred_vec = np.zeros(0)
         else:
             X_cur = cur[FEATURE_COLS].to_numpy(dtype=float)
-            if best_idx == 0:
+            if best_idx == 1:
                 pred_vec = cur["disb_t"].to_numpy(dtype=float)
-            elif best_idx == 1:
+            elif best_idx == 2:
                 pred_vec = full_ridge.predict(full_scaler.transform(X_cur))
             else:
                 pred_vec = full_hgbr.predict(X_cur)
             pred_vec = np.maximum(0.0, pred_vec)
 
         agg_pred = float(pred_vec.sum())
-        # Widen interval with horizon sqrt(step)
         half_width = 1.645 * agg_abs_err * math.sqrt(step)
         sched_b = float(future_budgets.get(fy, 0.0))
 
@@ -217,22 +231,21 @@ def forecast_currency_disbursements(
             "estimated_funding_gap": round(sched_b - agg_pred, 2),
         })
 
-        # Roll forward lagged state iteratively without leakage
         if not cur.empty:
             prev_disb = cur["disb_t"].to_numpy(dtype=float)
             cur["disb_lag1"] = prev_disb
             cur["disb_t"] = pred_vec
             cur["yoy_delta_t"] = cur["disb_t"] - cur["disb_lag1"]
             cur["cum_disb_t"] = cur["cum_disb_t"] + pred_vec
-            cur["years_active"] = cur["years_active"] + 1
-            cur["bud_t"] = 0.0  # forward step unknown at t beyond published schedules
+            cur["years_active"] = (cur["years_active"] + 1).clip(upper=10)
+            cur["bud_t"] = [float(sched_lookup.get((aid, fy), 0.0)) for aid in cur["iati_identifier"]]
 
     return {
         "currency": currency,
         "is_estimate": True,
-        "label": "ESTIMATE ONLY — Out-of-sample chronological model projection",
-        "train_window": "Target years 2016–2022 (strictly <= t covariates)",
-        "test_window": "Target years 2023–2025 (chronological holdout)",
+        "label": "ESTIMATE ONLY — Active Cohort Continuation Projection",
+        "train_window": "Target years 2016–2022 (full unbiased panel, <= t covariates)",
+        "test_window": "Target years 2023–2025 (chronological holdout including zero-transitions)",
         "selected_model": best_name,
         "selected_test_rmse_per_activity": best_rmse,
         "aggregate_annual_rmse": round(agg_abs_err, 2),
@@ -240,8 +253,7 @@ def forecast_currency_disbursements(
         "historical": hist_raw.round(2).to_dict(orient="records"),
         "forecasts": forecasts,
         "methodology_note": (
-            "Chronological activity-year panel split prevents data leakage: only covariates observed up to year t "
-            "(disb_t, disb_{t-1}, bud_t, cum_disb_t) predict year t+1. All projections for 2026–2028 are statistical "
-            "estimates with 90% empirical holdout uncertainty intervals."
+            "Unbiased panel tracks all active t -> t+1 transitions (including 0.0 completions/pauses). "
+            "Forecasts estimate continuation of the active 2025 project cohort and exclude future unannounced new project starts."
         ),
     }

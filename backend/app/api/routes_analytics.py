@@ -58,6 +58,7 @@ def sectors(
     year_start: int = Query(2015, ge=1990, le=2055),
     year_end: int = Query(2026, ge=1990, le=2055),
     country: Optional[str] = Query(None),
+    sector: Optional[str] = Query(None),
     donor: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
     page: int = Query(1, ge=1),
@@ -65,7 +66,7 @@ def sectors(
     store: DataStore = Depends(get_data_store),
 ):
     page_df, total, total_pages = svc.get_sectors(
-        store, currency, year_start, year_end, country, donor, search, page, page_size
+        store, currency, year_start, year_end, country, sector, donor, search, page, page_size
     )
     return {
         "total": total,

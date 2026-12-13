@@ -24,7 +24,7 @@ export const ExecutiveOverviewPage: React.FC = () => {
     Promise.all([
       api.getOverview(filters),
       api.getYearlyTrends(filters),
-      api.getFxConvertedSummary(filters.year_start, filters.year_end),
+      api.getFxConvertedSummary(filters),
     ])
       .then(([ov, tr, fx]) => {
         if (!cancelled) {

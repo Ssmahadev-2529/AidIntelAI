@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Download, FileSpreadsheet, FileText, Upload } from "lucide-react";
 import { useFilters } from "../hooks/useFilters";
+import { API_BASE } from "../services/api";
 
 interface ReportCatalogItem {
   id: string;
@@ -19,11 +20,11 @@ export const ReportsDownloadsPage: React.FC = () => {
   const [stageError, setStageError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/reports/catalog")
+    fetch(`${API_BASE}/reports/catalog`)
       .then((r) => r.json())
       .then((d) => setCatalog(d.reports || []))
       .catch(() => {});
-    fetch("/api/ingestion/history")
+    fetch(`${API_BASE}/ingestion/history`)
       .then((r) => r.json())
       .then((d) => setHistory(d.runs || []))
       .catch(() => {});
@@ -42,11 +43,11 @@ export const ReportsDownloadsPage: React.FC = () => {
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     try {
-      const res = await fetch("/api/ingestion/stage-csv", { method: "POST", body: form, headers });
+      const res = await fetch(`${API_BASE}/ingestion/stage-csv`, { method: "POST", body: form, headers });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
       setStageResult(data);
-      const h = await fetch("/api/ingestion/history").then((r) => r.json());
+      const h = await fetch(`${API_BASE}/ingestion/history`).then((r) => r.json());
       setHistory(h.runs || []);
     } catch (err: any) {
       setStageError(err.message || "Ingestion staging failed.");
@@ -72,21 +73,21 @@ export const ReportsDownloadsPage: React.FC = () => {
             </div>
             <div className="flex flex-wrap gap-2">
               <a
-                href={`/api/reports/export/${r.id}?format=csv&currency=${encodeURIComponent(filters.currency)}`}
+                href={`${API_BASE}/reports/export/${r.id}?format=csv&currency=${encodeURIComponent(filters.currency)}`}
                 download
                 className="ts-btn inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-[4px] text-[13px] font-medium border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] text-[var(--p-ink)] hover:bg-[var(--p-surface-2)]"
               >
                 <Download className="w-3.5 h-3.5" /> CSV
               </a>
               <a
-                href={`/api/reports/export/${r.id}?format=xlsx&currency=${encodeURIComponent(filters.currency)}`}
+                href={`${API_BASE}/reports/export/${r.id}?format=xlsx&currency=${encodeURIComponent(filters.currency)}`}
                 download
                 className="ts-btn inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-[4px] text-[13px] font-medium border border-[var(--p-accent)] text-[var(--p-accent)] hover:bg-sage-50 dark:hover:bg-charcoal-800"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" /> Excel
               </a>
               <a
-                href={`/api/reports/export/${r.id}?format=pdf&currency=${encodeURIComponent(filters.currency)}`}
+                href={`${API_BASE}/reports/export/${r.id}?format=pdf&currency=${encodeURIComponent(filters.currency)}`}
                 download
                 className="ts-btn inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-[4px] text-[13px] font-medium border border-[var(--p-hairline-strong)] text-[#9b2c2c] dark:text-[#e57373] hover:bg-[var(--p-surface-2)]"
               >

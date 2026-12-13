@@ -45,6 +45,11 @@ async def stage_incremental_csv(
             source_label=file.filename or "uploaded.csv",
         )
         record_audit(db, current_user.username, "INGESTION_STAGE", f"type={dataset_type} run={report['run_id']}")
+        report["requires_pipeline_reprocess"] = True
+        report["staging_note"] = (
+            "Snapshot staged non-destructively under ingestion_snapshots/. Run `python -m src.main` to rebuild "
+            "processed/ Parquet analytics with staged increments."
+        )
         return report
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

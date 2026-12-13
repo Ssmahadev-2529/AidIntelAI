@@ -119,6 +119,8 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
                 page.get_by_role("button", name="IN", exact=True).click()
                 page.get_by_text("Drilled down to country:").first.wait_for(timeout=5000)
                 page.get_by_role("button", name="Clear selection").click()
+            if nav_name == "Sector Intelligence":
+                page.get_by_text("Comparable Sector Funding Gaps").first.wait_for(timeout=5000)
 
         # Verify Sign In modal viewer registration flow
         page.get_by_role("button", name="Sign In").click()
@@ -133,6 +135,13 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
         # Toggle dark mode
         page.get_by_label("Toggle dark mode").click()
         assert "dark" in (page.evaluate("document.documentElement.className") or "")
+
+        # Verify horizontal top navigation bar & desktop sidebar collapse toggle
+        top_nav = page.get_by_label("Top navigation bar")
+        top_nav.get_by_role("link", name="Executive Overview").click()
+        page.get_by_text("USD 30.42B").first.wait_for(timeout=10000)
+        page.get_by_role("button", name="Open navigation").click()
+        assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
 
         browser.close()
 

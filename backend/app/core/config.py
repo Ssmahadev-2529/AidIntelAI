@@ -21,9 +21,12 @@ class Settings(BaseSettings):
     cors_origins: List[str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
+    cors_origin_regex: Optional[str] = r"https://.*\.vercel\.app"
     aligned_start_year: int = 2015
     aligned_end_year: int = 2026
     min_valid_year: int = 1990

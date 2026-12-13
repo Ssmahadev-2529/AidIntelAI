@@ -75,6 +75,10 @@ class SectorItem(BaseModel):
     weighted_net_disbursement: float
     weighted_in_budget: float
     weighted_in_disbursement: float
+    comparable_budget: float = 0.0
+    comparable_disbursement: float = 0.0
+    comparable_funding_gap: float = 0.0
+    utilization_pct: Optional[float] = None
 
 
 class DonorItem(BaseModel):

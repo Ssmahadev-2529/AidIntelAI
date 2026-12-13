@@ -58,6 +58,10 @@ def get_converted_usd_summary(
     store: DataStore,
     year_start: int = 2015,
     year_end: int = 2026,
+    country: Optional[str] = None,
+    sector: Optional[str] = None,
+    donor: Optional[str] = None,
+    search: Optional[str] = None,
 ) -> Dict[str, Any]:
     fx_df = load_fx_table()
     meta = load_fx_metadata()
@@ -65,6 +69,38 @@ def get_converted_usd_summary(
     fact = store.fact_cy[
         (store.fact_cy["year"] >= year_start) & (store.fact_cy["year"] <= year_end)
     ].copy()
+
+    if any(x and x.strip() for x in (country, sector, donor, search)):
+        act = store.act_summary
+        ids = set(act["iati_identifier"].unique())
+        if country and country.strip():
+            ctry = country.strip().upper()
+            ids &= set(store.clean_countries[store.clean_countries["country_code"] == ctry]["iati_identifier"])
+        if sector and sector.strip():
+            sq = sector.strip().lower()
+            ids &= set(
+                act[
+                    (act["primary_sector_code"].fillna("").str.lower() == sq)
+                    | (act["primary_sector_name"].fillna("").str.lower().str.contains(sq, regex=False))
+                ]["iati_identifier"]
+            )
+        if donor and donor.strip():
+            dq = donor.strip().lower()
+            ids &= set(
+                act[
+                    (act["reporting_org_ref"].fillna("").str.lower() == dq)
+                    | (act["reporting_org_name"].fillna("").str.lower().str.contains(dq, regex=False))
+                ]["iati_identifier"]
+            )
+        if search and search.strip():
+            q = search.strip().lower()
+            ids &= set(
+                act[
+                    act["iati_identifier"].str.lower().str.contains(q, na=False, regex=False)
+                    | act["title_narrative"].fillna("").str.lower().str.contains(q, na=False, regex=False)
+                ]["iati_identifier"]
+            )
+        fact = fact[fact["iati_identifier"].isin(ids)]
 
     if fact.empty:
         return {

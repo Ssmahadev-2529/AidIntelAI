@@ -371,19 +371,29 @@ def get_sectors(
     year_start: int = 2015,
     year_end: int = 2026,
     country: Optional[str] = None,
+    sector: Optional[str] = None,
     donor: Optional[str] = None,
     search: Optional[str] = None,
     page: int = 1,
     page_size: int = 50,
 ) -> Tuple[pd.DataFrame, int, int]:
-    _, _, f_yr_act, _, _ = _filter_activity_slice(
-        store, currency, year_start, year_end, country, None, donor, search
+    _, _, f_yr_act, comp_df, _ = _filter_activity_slice(
+        store, currency, year_start, year_end, country, sector, donor, search
     )
     ccy = currency.strip().upper()
     if f_yr_act.empty:
         return pd.DataFrame(), 0, 0
 
     joined = f_yr_act.merge(store.clean_sectors, on="iati_identifier", how="inner")
+    if sector:
+        sq = sector.strip().lower()
+        joined = joined[
+            (joined["sector_code"].fillna("").str.lower() == sq)
+            | (joined["sector_name"].fillna("").str.lower().str.contains(sq, regex=False))
+        ]
+    if joined.empty:
+        return pd.DataFrame(), 0, 0
+
     sec_agg = (
         joined.assign(
             w_bud=lambda d: d["yr_effective_budget"] * d["sector_weight"],
@@ -400,10 +410,49 @@ def get_sectors(
             weighted_in_budget=("w_in_bud", "sum"),
             weighted_in_disbursement=("w_in_tx", "sum"),
         )
-        .sort_values(["weighted_budget", "weighted_net_disbursement"], ascending=False)
     )
+
+    if comp_df is not None and not comp_df.empty:
+        comp_sec = comp_df.merge(store.clean_sectors, on="iati_identifier", how="inner")
+        if sector:
+            sq = sector.strip().lower()
+            comp_sec = comp_sec[
+                (comp_sec["sector_code"].fillna("").str.lower() == sq)
+                | (comp_sec["sector_name"].fillna("").str.lower().str.contains(sq, regex=False))
+            ]
+        comp_agg = (
+            comp_sec.assign(
+                cw_bud=lambda d: d["comparable_budget"] * d["sector_weight"],
+                cw_tx=lambda d: d["comparable_disbursement"] * d["sector_weight"],
+            )
+            .groupby(["sector_code", "sector_vocabulary"], as_index=False)
+            .agg(comparable_budget=("cw_bud", "sum"), comparable_disbursement=("cw_tx", "sum"))
+        )
+        sec_agg = sec_agg.merge(comp_agg, on=["sector_code", "sector_vocabulary"], how="left")
+    else:
+        sec_agg["comparable_budget"] = 0.0
+        sec_agg["comparable_disbursement"] = 0.0
+
+    sec_agg["comparable_budget"] = sec_agg["comparable_budget"].fillna(0.0)
+    sec_agg["comparable_disbursement"] = sec_agg["comparable_disbursement"].fillna(0.0)
+    sec_agg["comparable_funding_gap"] = sec_agg["comparable_budget"] - sec_agg["comparable_disbursement"]
+    sec_agg["utilization_pct"] = np.where(
+        sec_agg["comparable_budget"] > 0,
+        (sec_agg["comparable_disbursement"] / sec_agg["comparable_budget"]) * 100.0,
+        np.nan,
+    )
+    sec_agg = sec_agg.sort_values(["weighted_budget", "weighted_net_disbursement"], ascending=False)
     sec_agg["currency"] = ccy
-    for col in ["weighted_budget", "weighted_net_disbursement", "weighted_in_budget", "weighted_in_disbursement"]:
+    for col in [
+        "weighted_budget",
+        "weighted_net_disbursement",
+        "weighted_in_budget",
+        "weighted_in_disbursement",
+        "comparable_budget",
+        "comparable_disbursement",
+        "comparable_funding_gap",
+        "utilization_pct",
+    ]:
         sec_agg[col] = sec_agg[col].round(2)
     return paginate_df(sec_agg, page, page_size)
 
