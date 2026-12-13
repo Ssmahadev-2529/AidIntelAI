@@ -93,8 +93,11 @@ def test_live_production_end_to_end() -> None:
 
             if nav_name == "Global Funding Map":
                 page.wait_for_selector(".leaflet-container", timeout=20000)
-                page.wait_for_selector("img[src*='tile.openstreetmap.org']", timeout=15000)
-                page.wait_for_load_state("networkidle", timeout=15000)
+                page.wait_for_selector("img.leaflet-tile", timeout=15000)
+                page.wait_for_function(
+                    "() => { const t = Array.from(document.querySelectorAll('img.leaflet-tile')); return t.length > 0 && t.every(i => i.complete && i.naturalWidth > 0); }",
+                    timeout=20000,
+                )
                 assert page.get_by_text("Configure Google Maps Platform").count() == 0
                 page.get_by_role("button", name="IN", exact=True).click()
                 page.get_by_text("Drilled down to country:").first.wait_for(timeout=15000)
@@ -106,6 +109,18 @@ def test_live_production_end_to_end() -> None:
                 page.screenshot(path=str(AUDIT_DIR / "live_09_predictive.png"), full_page=False)
             elif nav_name == "Reports & Downloads":
                 page.screenshot(path=str(AUDIT_DIR / "live_12_reports.png"), full_page=False)
+            elif nav_name == "Global Mismatch Map":
+                page.wait_for_selector(".leaflet-container", timeout=20000)
+                page.wait_for_selector("img.leaflet-tile", timeout=15000)
+                page.wait_for_function(
+                    "() => { const t = Array.from(document.querySelectorAll('img.leaflet-tile')); return t.length > 0 && t.every(i => i.complete && i.naturalWidth > 0); }",
+                    timeout=20000,
+                )
+                page.screenshot(path=str(AUDIT_DIR / "live_16_mismatch_map.png"), full_page=False)
+            elif nav_name == "Statistical Analysis":
+                page.screenshot(path=str(AUDIT_DIR / "live_17_stats.png"), full_page=False)
+            elif nav_name == "Evidence Recommendations":
+                page.screenshot(path=str(AUDIT_DIR / "live_18_recommendations.png"), full_page=False)
 
             page_results.append({"page": nav_name, "status": "PASS", "duration_s": round(time.time() - tp, 2)})
 

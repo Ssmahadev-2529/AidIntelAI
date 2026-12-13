@@ -1,70 +1,100 @@
 {
   "live_frontend_url": "https://aidintel-ai.vercel.app",
-  "total_duration_s": 39.62,
-  "pages_verified": 12,
+  "total_duration_s": 38.39,
+  "pages_verified": 18,
   "page_results": [
     {
       "page": "Executive Overview",
       "status": "PASS",
-      "duration_s": 7.76
+      "duration_s": 7.14
     },
     {
       "page": "Global Funding Map",
       "status": "PASS",
-      "duration_s": 7.63
+      "duration_s": 7.19
     },
     {
       "page": "Country Intelligence",
       "status": "PASS",
-      "duration_s": 4.43
+      "duration_s": 3.93
     },
     {
       "page": "Sector Intelligence",
       "status": "PASS",
-      "duration_s": 1.38
+      "duration_s": 1.39
     },
     {
       "page": "Donor Intelligence",
       "status": "PASS",
-      "duration_s": 1.35
+      "duration_s": 0.85
     },
     {
       "page": "Budget vs Disbursement",
       "status": "PASS",
-      "duration_s": 1.38
+      "duration_s": 1.37
     },
     {
       "page": "Funding Gap Investigation",
       "status": "PASS",
-      "duration_s": 0.85
+      "duration_s": 0.86
     },
     {
       "page": "Root-Cause Explorer",
       "status": "PASS",
-      "duration_s": 0.32
+      "duration_s": 0.34
     },
     {
       "page": "Predictive Intelligence",
       "status": "PASS",
-      "duration_s": 7.01
+      "duration_s": 0.42
     },
     {
       "page": "Data Quality & Transparency",
       "status": "PASS",
-      "duration_s": 0.36
+      "duration_s": 0.84
     },
     {
       "page": "Activity Explorer",
       "status": "PASS",
-      "duration_s": 0.35
+      "duration_s": 0.33
     },
     {
       "page": "Reports & Downloads",
       "status": "PASS",
-      "duration_s": 0.39
+      "duration_s": 0.41
+    },
+    {
+      "page": "Development Need Overview",
+      "status": "PASS",
+      "duration_s": 0.85
+    },
+    {
+      "page": "Country Need vs Aid",
+      "status": "PASS",
+      "duration_s": 0.88
+    },
+    {
+      "page": "Sector Mismatch Analysis",
+      "status": "PASS",
+      "duration_s": 1.37
+    },
+    {
+      "page": "Global Mismatch Map",
+      "status": "PASS",
+      "duration_s": 0.98
+    },
+    {
+      "page": "Statistical Analysis",
+      "status": "PASS",
+      "duration_s": 0.93
+    },
+    {
+      "page": "Evidence Recommendations",
+      "status": "PASS",
+      "duration_s": 0.96
     }
   ],
-  "backend_api_calls": 42,
+  "backend_api_calls": 53,
   "non_2xx_3xx_responses": [],
   "request_failures": [],
   "console_errors": [],
