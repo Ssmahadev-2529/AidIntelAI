@@ -9,7 +9,7 @@
   - `aligned_utilization_pct` (clipped to `[-100, 1000]`)
   - `revision_ratio`: `|revised - original| / original` where `original > 0`
   - `reversal_ratio`: `|reversal_amount| / gross_disbursement`
-- **Verified USD Result (`n = 5,246`)**: `263` activities flagged (`5.01%`), top driver profile: `44000-P160408` (budget revision, utilization outlier, gap magnitude).
+- **Verified USD Result (`n = 5,246`)**: `263` activities flagged (`5.01%`), top driver profile: `44000-P160408` (`top_feature_drivers`: `abs_gap_log` robust |z|=19.86, `util_clipped` robust |z|=10.0, `log_disb` robust |z|=1.0).
 - **Epistemic Disclaimer**: Outliers represent statistical distance in scale, revisions, reversals, or utilization—never evidence of fraud or fund misuse.
 
 ## 2. Chronological Funding Forecasting (`ml/forecasting/forecaster.py`)
@@ -25,6 +25,7 @@
 | `HistGradientBoostingRegressor` *(Selected)* | `$7,562,430.53` | `$21,846,753.70` | `0.2272` |
 
 - **Sparse-Currency Safeguard**: Currencies with fewer than `15` sequential training pairs or `< 5` test pairs (e.g., `NGN`) automatically fall back to Historical Mean Baseline.
+- **Explainable ML (XAI)**: `HistGradientBoostingRegressor` computes `sklearn.inspection.permutation_importance` (`n_repeats=5`, `random_state=42`) on the held-out `2023–2025` transitions (`disb_t` ~51.53%, `disb_lag1` ~32.92%, `cum_disb_t` ~13.97%, `years_active` ~1.58%).
 - **Uncertainty Estimates**: Future projections (`2026–2028`) carry `±1.645 * aggregate_annual_rmse * sqrt(step)` 90% empirical intervals and are explicitly marked **ESTIMATE ONLY**.
 
 ## 3. Statistical Need-vs-Allocation Validation (`backend/app/services/development_service.py`)

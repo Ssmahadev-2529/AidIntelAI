@@ -85,6 +85,9 @@ def test_live_production_end_to_end() -> None:
             ("Global Mismatch Map", "Donor Concentration"),
             ("Statistical Analysis", "Formal Hypothesis Tests"),
             ("Evidence Recommendations", "Decision Intelligence Standard"),
+            ("AI Research Assistant", "Grounded AI Research Assistant"),
+            ("Proposal Intelligence", "Draft Logical Framework"),
+            ("Impact Monitoring", "Cumulative Aid Disbursement vs. Annual Flow"),
         ]
         for nav_name, expected_text in nav_checks:
             tp = time.time()
@@ -99,6 +102,7 @@ def test_live_production_end_to_end() -> None:
                     timeout=20000,
                 )
                 assert page.get_by_text("Configure Google Maps Platform").count() == 0
+                page.get_by_text("Donor-to-Recipient Stakeholder Flows").first.wait_for(timeout=10000)
                 page.get_by_role("button", name="IN", exact=True).click()
                 page.get_by_text("Drilled down to country:").first.wait_for(timeout=15000)
                 page.screenshot(path=str(AUDIT_DIR / "live_02_map.png"), full_page=False)
@@ -106,6 +110,7 @@ def test_live_production_end_to_end() -> None:
             elif nav_name == "Sector Intelligence":
                 page.get_by_text("Comparable Sector Funding Gaps").first.wait_for(timeout=15000)
             elif nav_name == "Predictive Intelligence":
+                page.get_by_text("Permutation Feature Importance").first.wait_for(timeout=15000)
                 page.screenshot(path=str(AUDIT_DIR / "live_09_predictive.png"), full_page=False)
             elif nav_name == "Reports & Downloads":
                 page.screenshot(path=str(AUDIT_DIR / "live_12_reports.png"), full_page=False)
@@ -121,8 +126,22 @@ def test_live_production_end_to_end() -> None:
                 page.screenshot(path=str(AUDIT_DIR / "live_17_stats.png"), full_page=False)
             elif nav_name == "Evidence Recommendations":
                 page.screenshot(path=str(AUDIT_DIR / "live_18_recommendations.png"), full_page=False)
+            elif nav_name == "AI Research Assistant":
+                page.get_by_role("button", name="Query Evidence").click()
+                page.get_by_text("Verified Data Findings").first.wait_for(timeout=20000)
+                page.screenshot(path=str(AUDIT_DIR / "live_19_ai_assistant.png"), full_page=False)
+            elif nav_name == "Proposal Intelligence":
+                page.screenshot(path=str(AUDIT_DIR / "live_20_proposals.png"), full_page=False)
+            elif nav_name == "Impact Monitoring":
+                page.screenshot(path=str(AUDIT_DIR / "live_21_impact.png"), full_page=False)
 
             page_results.append({"page": nav_name, "status": "PASS", "duration_s": round(time.time() - tp, 2)})
+
+        # Unified Global Search check
+        gs = page.get_by_label("Unified global search")
+        gs.fill("India")
+        page.get_by_label("Global search results").wait_for(timeout=15000)
+        page.get_by_label("Clear global search").click()
 
         # Horizontal top nav + dark mode + zero horizontal overflow
         top_nav = page.get_by_label("Top navigation bar")
@@ -154,7 +173,7 @@ def test_live_production_end_to_end() -> None:
     }
     report_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    assert len(page_results) == 18
+    assert len(page_results) == 21
     assert len(api_calls) > 0
     assert http_errors == [], f"Unexpected HTTP >=400 errors: {http_errors}"
     assert request_failures == [], f"Unexpected request failures: {request_failures}"

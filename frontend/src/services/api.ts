@@ -16,12 +16,17 @@ import type {
   DonorItem,
   FundingGapsResponse,
   FxConvertedSummaryResponse,
+  GlobalSearchResponse,
+  ImpactMonitoringResponse,
   MlAnomaliesResponse,
   MlForecastResponse,
   OverviewResponse,
   PaginatedResponse,
+  ProposalIntelligenceResponse,
+  RagAssistantResponse,
   RootCausesResponse,
   SectorItem,
+  StakeholderNetworkResponse,
   YearlyTrendItem,
 } from "../types/api";
 
@@ -153,4 +158,20 @@ export const api = {
     apiGet<DevStatisticalAnalysisResponse>("/development/statistical-analysis", params),
   getDevRecommendations: (params: Record<string, string | number | undefined>) =>
     apiGet<DevRecommendationsResponse>("/development/recommendations", params),
+  globalSearch: (q: string, limit = 6) => apiGet<GlobalSearchResponse>("/search", { q, limit }),
+  getStakeholderNetwork: (params: Record<string, string | number | undefined>) =>
+    apiGet<StakeholderNetworkResponse>("/network/stakeholders", params),
+  queryAssistant: async (payload: { query: string; country_code?: string; donor?: string; sector_domain?: string }): Promise<RagAssistantResponse> => {
+    const res = await fetch(`${API_BASE}/assistant/query`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  },
+  getProposalAnalysis: (params: Record<string, string | number | undefined>) =>
+    apiGet<ProposalIntelligenceResponse>("/proposals/analyze", params),
+  getImpactMonitoring: (country_code: string) =>
+    apiGet<ImpactMonitoringResponse>("/impact/monitoring", { country_code }),
 };

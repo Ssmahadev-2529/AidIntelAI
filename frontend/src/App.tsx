@@ -19,6 +19,9 @@ import { DevSectorMismatchPage } from "./pages/DevSectorMismatchPage";
 import { DevMismatchMapPage } from "./pages/DevMismatchMapPage";
 import { DevStatisticalAnalysisPage } from "./pages/DevStatisticalAnalysisPage";
 import { DevRecommendationsPage } from "./pages/DevRecommendationsPage";
+import { AiResearchAssistantPage } from "./pages/AiResearchAssistantPage";
+import { ProposalIntelligencePage } from "./pages/ProposalIntelligencePage";
+import { DevImpactMonitoringPage } from "./pages/DevImpactMonitoringPage";
 
 function renderPage(page: PageId) {
   switch (page) {
@@ -58,6 +61,12 @@ function renderPage(page: PageId) {
       return <DevStatisticalAnalysisPage />;
     case "need-recommendations":
       return <DevRecommendationsPage />;
+    case "ai-assistant":
+      return <AiResearchAssistantPage />;
+    case "proposals":
+      return <ProposalIntelligencePage />;
+    case "impact":
+      return <DevImpactMonitoringPage />;
   }
 }
 

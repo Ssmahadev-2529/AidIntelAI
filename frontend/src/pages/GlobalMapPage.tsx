@@ -7,6 +7,7 @@ import type {
   DonorItem,
   FundingGapsResponse,
   SectorItem,
+  StakeholderNetworkResponse,
 } from "../types/api";
 import { WorldAidMap } from "../components/WorldAidMap";
 import { KpiCard } from "../components/KpiCard";
@@ -24,6 +25,8 @@ export const GlobalMapPage: React.FC = () => {
   const [gaps, setGaps] = useState<FundingGapsResponse | null>(null);
   const [metric, setMetric] = useState<"weighted_net_disbursement" | "weighted_budget">("weighted_net_disbursement");
   const [tileProvider, setTileProvider] = useState<"carto" | "osm">("osm");
+  const [compareCountryCode, setCompareCountryCode] = useState<string>("");
+  const [network, setNetwork] = useState<StakeholderNetworkResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,13 +39,19 @@ export const GlobalMapPage: React.FC = () => {
       api.getDonors(filters, 1, 10),
       api.getSectors(filters, 1, 10),
       api.getFundingGaps(filters, "abs_gap", 1, 10),
+      api.getStakeholderNetwork({
+        country_code: filters.country || "IN",
+        donor: filters.donor || undefined,
+        limit: 10,
+      }).catch(() => null),
     ])
-      .then(([ctryRes, donRes, secRes, gapRes]) => {
+      .then(([ctryRes, donRes, secRes, gapRes, netRes]) => {
         if (!cancelled) {
           setData(ctryRes);
           setDonors(donRes.items);
           setSectors(secRes.items);
           setGaps(gapRes);
+          setNetwork(netRes);
         }
       })
       .catch((e: Error) => {
@@ -62,6 +71,10 @@ export const GlobalMapPage: React.FC = () => {
 
   const selectedRow = filters.country
     ? data.items.find((c) => c.country_code === filters.country) || null
+    : null;
+  const primaryCompareRow = selectedRow || data.items.find((c) => c.country_code === "IN") || data.items[0] || null;
+  const compareRow = compareCountryCode
+    ? data.items.find((c) => c.country_code === compareCountryCode) || null
     : null;
 
   const unmappedCodes = data.items
@@ -166,6 +179,51 @@ export const GlobalMapPage: React.FC = () => {
           >
             OpenStreetMap
           </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <select
+            aria-label="Map Sector Preset"
+            value={filters.sector || ""}
+            onChange={(e) => setSector(e.target.value)}
+            className="min-h-[38px] px-2.5 rounded-[4px] border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] text-[var(--p-ink)]"
+          >
+            <option value="">All Sectors (Quick Filter)</option>
+            <option value="health">Health &amp; Population</option>
+            <option value="education">Education &amp; Training</option>
+            <option value="water">Water &amp; Sanitation (WASH)</option>
+            <option value="energy">Energy &amp; Climate</option>
+            <option value="agriculture">Agriculture &amp; Rural</option>
+            <option value="government">Governance &amp; Civil Society</option>
+          </select>
+
+          <select
+            aria-label="Map Donor Quick Filter"
+            value={filters.donor || ""}
+            onChange={(e) => setDonor(e.target.value)}
+            className="min-h-[38px] max-w-[220px] px-2.5 rounded-[4px] border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] text-[var(--p-ink)]"
+          >
+            <option value="">All Donors (Quick Filter)</option>
+            {donors.map((d) => (
+              <option key={d.reporting_org_ref} value={d.reporting_org_name}>
+                {d.reporting_org_name.slice(0, 36)}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Compare Second Country"
+            value={compareCountryCode}
+            onChange={(e) => setCompareCountryCode(e.target.value)}
+            className="min-h-[38px] px-2.5 rounded-[4px] border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] text-[var(--p-ink)]"
+          >
+            <option value="">Compare Country vs…</option>
+            {data.items.slice(0, 50).map((c) => (
+              <option key={c.country_code} value={c.country_code}>
+                {c.country_code} ({formatCompactMoney(c.weighted_net_disbursement, data.currency)})
+              </option>
+            ))}
+          </select>
         </div>
 
         {filters.country && (
@@ -372,6 +430,88 @@ export const GlobalMapPage: React.FC = () => {
           />
         </div>
       </div>
+
+      {primaryCompareRow && compareRow && (
+        <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[15px] font-medium">
+              2-Country Geospatial Comparison ({primaryCompareRow.country_code} vs {compareRow.country_code} · {data.currency})
+            </h2>
+            <button
+              type="button"
+              onClick={() => setCompareCountryCode("")}
+              className="text-[13px] text-[var(--p-accent)] hover:underline"
+            >
+              Close comparison
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
+            {[primaryCompareRow, compareRow].map((row) => (
+              <div key={row.country_code} className="rounded-[6px] border border-[var(--p-hairline)] p-4 space-y-1.5">
+                <div className="font-mono font-semibold text-[15px] text-[var(--p-accent)]">{row.country_code}</div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--p-muted)]">Activities:</span>
+                  <span className="font-mono">{row.activity_count.toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--p-muted)]">Weighted Effective Budget:</span>
+                  <span className="font-mono">{formatMoney(row.weighted_budget, data.currency)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--p-muted)]">Weighted Net Disbursement:</span>
+                  <span className="font-mono">{formatMoney(row.weighted_net_disbursement, data.currency)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--p-muted)]">Unweighted Project Exposure:</span>
+                  <span className="font-mono">{formatCompactMoney(row.unweighted_budget_exposure, data.currency)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {network && network.items.length > 0 && (
+        <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-[15px] font-medium">
+                Donor-to-Recipient Stakeholder Flows ({filters.country || "IN"} · Gold Layer)
+              </h2>
+              <p className="text-[13px] text-[var(--p-muted)]">
+                Top IATI provider → receiver financial edges anchored in {filters.country || "IN"} (USD-normalised Gold graph;{" "}
+                {network.total_edges.toLocaleString()} matching edges).
+              </p>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[13px] border-collapse">
+              <thead>
+                <tr className="border-b border-[var(--p-hairline)] text-left text-[var(--p-muted)]">
+                  <th className="py-2 pr-3 font-medium">Reporting Donor</th>
+                  <th className="py-2 pr-3 font-medium">Provider</th>
+                  <th className="py-2 pr-3 font-medium">Receiver / Implementer</th>
+                  <th className="py-2 pr-3 font-medium">Domain</th>
+                  <th className="py-2 pr-3 font-medium text-right">Activities</th>
+                  <th className="py-2 font-medium text-right">Weighted Disb. (USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {network.items.slice(0, 8).map((edge, idx) => (
+                  <tr key={`${edge.reporting_org_ref}-${edge.receiver_label}-${idx}`} className="border-b border-[var(--p-hairline)]/60">
+                    <td className="py-2 pr-3">{edge.reporting_org_name}</td>
+                    <td className="py-2 pr-3 text-[var(--p-muted)]">{edge.provider_label}</td>
+                    <td className="py-2 pr-3 font-medium">{edge.receiver_label}</td>
+                    <td className="py-2 pr-3 font-mono text-[12px]">{edge.sector_domain}</td>
+                    <td className="py-2 pr-3 font-mono text-right">{edge.activity_count.toLocaleString()}</td>
+                    <td className="py-2 font-mono text-right">{formatCompactMoney(edge.weighted_disbursement_usd, "USD")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <div className="space-y-2">
         <h2 className="text-[15px] font-medium">Country Allocation &amp; Disbursement Table ({data.currency})</h2>

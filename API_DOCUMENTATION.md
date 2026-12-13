@@ -22,8 +22,8 @@ Interactive Swagger/OpenAPI UI is served automatically at `http://127.0.0.1:8000
 ## Multi-Currency FX & Machine Learning
 - `GET /api/fx/rates?currency=` — Verified World Bank WDI `PA.NUS.FCRF` annual historical FX rates.
 - `GET /api/fx/converted-summary?year_start=2015&year_end=2026` — Converted USD subtotals alongside explicit unconverted native remainders.
-- `GET /api/ml/anomalies?currency=USD&top_n=25` — `IsolationForest` outlier detection + unusual donor rollup.
-- `GET /api/ml/forecast?currency=USD&horizon_years=3` — Chronological holdout evaluation vs. baselines + 2026–2028 estimates with 90% CI.
+- `GET /api/ml/anomalies?currency=USD&top_n=25` — `IsolationForest` outlier detection + per-activity `top_feature_drivers` (`robust_abs_z`) + unusual donor rollup.
+- `GET /api/ml/forecast?currency=USD&horizon_years=3` — Chronological holdout evaluation vs. baselines + 2026–2028 estimates with 90% CI + `permutation_importance` (`relative_share_pct`).
 
 ## Security, Exports & Incremental Ingestion
 - `POST /api/auth/register` — Register `viewer` (or privileged roles with `X-Bootstrap-Secret`).
@@ -43,3 +43,11 @@ Interactive Swagger/OpenAPI UI is served automatically at `http://127.0.0.1:8000
 - `GET /api/development/statistical-analysis?scope=&weights=` — Pearson `r`, Spearman `rho` (`95% CI`), OLS regression (`R^2`), and One-Way ANOVA (`Need` quartiles & `Income` groups) with explicit `H0`/`H1` and limitations.
 - `GET /api/development/recommendations?scope=` — Evidence-based recommendations separating Verified Observations, Contributing Factors, Hypotheses, Uncertainty, and Actions.
 - `GET /api/development/configs` & `POST /api/development/configs` — List and save named indicator weight presets (Analyst/Admin RBAC).
+
+## Practitioner Workflows, RAG Assistant & Geospatial Network (`routes_intelligence.py`)
+- `GET /api/search?q=&limit=6` — Unified Global Search across recipient countries, reporting donors, OECD DAC sectors, and IATI activity IDs/titles.
+- `GET /api/geospatial/map-data?currency=USD&year_start=2015&year_end=2026&sector_domain=&donor=&metric=` — Sector- and donor-filtered country geospatial flows overlaid with Need Index & Mismatch Scores.
+- `GET /api/network/stakeholders?country_code=IN&donor=&sector_domain=&limit=50` — PySpark Gold `donor_recipient_network` edges + Bronze/Silver/Gold `medallion_lineage.json` counts.
+- `POST /api/assistant/query` & `GET /api/assistant/export?query=&format=md|pdf` — Grounded Scikit-Learn TF-IDF + DataStore RAG Research Assistant returning cited documents, verified facts, and explicit limitations, with downloadable Markdown/PDF research briefs.
+- `GET /api/proposals/analyze` & `GET /api/proposals/export?country_code=IN&sector_domain=&target_budget_usd=5000000&format=md|pdf` — Proposal Intelligence matching target country/sector needs with historically active donors, >180d start-delay risk, unbudgeted transaction rates, and Gold implementing partners.
+- `GET /api/impact/monitoring?country_code=IN` — Longitudinal `2015–2025` WDI outcome indicator deltas paired with country project completion rates and cumulative disbursement series (explicitly non-causal observational monitoring).

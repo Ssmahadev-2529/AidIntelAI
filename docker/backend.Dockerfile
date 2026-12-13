@@ -17,6 +17,7 @@ COPY data /app/data
 COPY processed /app/processed
 COPY output /app/output
 COPY reports /app/reports
+COPY *.md /app/
 
 EXPOSE 8000
 

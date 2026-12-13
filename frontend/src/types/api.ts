@@ -309,6 +309,7 @@ export interface MlAnomaliesResponse {
     reversal_ratio: number;
     anomaly_score: number;
     reasons: string[];
+    top_feature_drivers?: { feature: string; robust_abs_z: number }[];
   }[];
   unusual_donors: {
     reporting_org_ref: string;
@@ -331,6 +332,7 @@ export interface MlForecastResponse {
   selected_model: string;
   selected_test_rmse_per_activity?: number;
   aggregate_annual_rmse?: number;
+  feature_importance?: { feature: string; importance_mean: number; importance_std: number; relative_share_pct: number }[];
   evaluation: { model: string; mae: number; rmse: number; r2: number; n: number }[];
   historical: {
     year: number;
@@ -489,6 +491,105 @@ export interface DevCountryAnalysisResponse {
   provenance: DevProvenance;
 }
 
+export interface GlobalSearchResponse {
+  query: string;
+  countries: { code: string; label: string; need_index: number | null }[];
+  donors: { ref: string; label: string }[];
+  sectors: { code: string; label: string }[];
+  activities: { id: string; label: string }[];
+}
+
+export interface RagAssistantResponse {
+  query: string;
+  generated_utc: string;
+  retrieval_mode: string;
+  entities_detected: { country_code: string | null; donor: string | null; sector_domain: string | null };
+  answer_summary: string;
+  verified_facts: string[];
+  country_context: Record<string, any> | null;
+  donor_context: Record<string, any> | null;
+  sector_context: Record<string, any> | null;
+  retrieved_documents: { source_type: string; source: string; text: string; relevance_score: number }[];
+  sources_cited: string[];
+  limitations: string[];
+}
+
+export interface ProposalIntelligenceResponse {
+  proposal_input: {
+    project_title: string;
+    country_code: string;
+    country_name: string;
+    sector_domain: string;
+    target_budget_usd: number;
+  };
+  country_need_context: Record<string, any>;
+  historical_delivery_risks: {
+    match_scope: string;
+    sample_activities: number;
+    major_start_delay_pct_gt_180d: number;
+    unbudgeted_tx_share_pct: number;
+    guidance_note: string;
+  };
+  recommended_donors: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    historical_activities: number;
+    total_disbursement_usd: number;
+    median_activity_disb_usd: number;
+    historical_utilization_pct: number | null;
+    avg_start_delay_days: number | null;
+    alignment_fit_score: number;
+  }[];
+  recommended_implementing_partners: {
+    receiver_label: string;
+    activities: number;
+    weighted_disbursement_usd: number;
+  }[];
+  concept_brief: {
+    problem_statement: string;
+    suggested_lfa_objectives: string[];
+  };
+  provenance: DevProvenance;
+}
+
+export interface ImpactMonitoringResponse {
+  country: DevCountryItem;
+  completion_rate_pct: number;
+  total_activities: number;
+  status_breakdown: Record<string, number>;
+  wdi_outcome_deltas: {
+    indicator_code: string;
+    label: string;
+    baseline_year: number;
+    baseline_value: number;
+    latest_year: number;
+    latest_value: number;
+    absolute_change: number;
+    improved: boolean;
+    observations: number;
+  }[];
+  annual_series: Record<string, any>[];
+  non_causal_disclaimer: string;
+  provenance: DevProvenance;
+}
+
+export interface StakeholderNetworkResponse {
+  total_edges: number;
+  items: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    provider_label: string;
+    receiver_label: string;
+    country_code: string;
+    sector_domain: string;
+    activity_count: number;
+    transaction_rows: number;
+    weighted_disbursement_usd: number;
+    last_tx_year: number;
+  }[];
+  lineage: Record<string, any>;
+}
+
 export interface DevSectorAnalysisResponse {
   scope: string;
   domain_summaries: {
@@ -505,6 +606,105 @@ export interface DevSectorAnalysisResponse {
   }[];
   country_sector_gaps: Record<string, any>[];
   provenance: DevProvenance;
+}
+
+export interface GlobalSearchResponse {
+  query: string;
+  countries: { code: string; label: string; need_index: number | null }[];
+  donors: { ref: string; label: string }[];
+  sectors: { code: string; label: string }[];
+  activities: { id: string; label: string }[];
+}
+
+export interface RagAssistantResponse {
+  query: string;
+  generated_utc: string;
+  retrieval_mode: string;
+  entities_detected: { country_code: string | null; donor: string | null; sector_domain: string | null };
+  answer_summary: string;
+  verified_facts: string[];
+  country_context: Record<string, any> | null;
+  donor_context: Record<string, any> | null;
+  sector_context: Record<string, any> | null;
+  retrieved_documents: { source_type: string; source: string; text: string; relevance_score: number }[];
+  sources_cited: string[];
+  limitations: string[];
+}
+
+export interface ProposalIntelligenceResponse {
+  proposal_input: {
+    project_title: string;
+    country_code: string;
+    country_name: string;
+    sector_domain: string;
+    target_budget_usd: number;
+  };
+  country_need_context: Record<string, any>;
+  historical_delivery_risks: {
+    match_scope: string;
+    sample_activities: number;
+    major_start_delay_pct_gt_180d: number;
+    unbudgeted_tx_share_pct: number;
+    guidance_note: string;
+  };
+  recommended_donors: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    historical_activities: number;
+    total_disbursement_usd: number;
+    median_activity_disb_usd: number;
+    historical_utilization_pct: number | null;
+    avg_start_delay_days: number | null;
+    alignment_fit_score: number;
+  }[];
+  recommended_implementing_partners: {
+    receiver_label: string;
+    activities: number;
+    weighted_disbursement_usd: number;
+  }[];
+  concept_brief: {
+    problem_statement: string;
+    suggested_lfa_objectives: string[];
+  };
+  provenance: DevProvenance;
+}
+
+export interface ImpactMonitoringResponse {
+  country: DevCountryItem;
+  completion_rate_pct: number;
+  total_activities: number;
+  status_breakdown: Record<string, number>;
+  wdi_outcome_deltas: {
+    indicator_code: string;
+    label: string;
+    baseline_year: number;
+    baseline_value: number;
+    latest_year: number;
+    latest_value: number;
+    absolute_change: number;
+    improved: boolean;
+    observations: number;
+  }[];
+  annual_series: Record<string, any>[];
+  non_causal_disclaimer: string;
+  provenance: DevProvenance;
+}
+
+export interface StakeholderNetworkResponse {
+  total_edges: number;
+  items: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    provider_label: string;
+    receiver_label: string;
+    country_code: string;
+    sector_domain: string;
+    activity_count: number;
+    transaction_rows: number;
+    weighted_disbursement_usd: number;
+    last_tx_year: number;
+  }[];
+  lineage: Record<string, any>;
 }
 
 export interface DevStatisticalAnalysisResponse {
@@ -582,6 +782,105 @@ export interface DevStatisticalAnalysisResponse {
   provenance: DevProvenance;
 }
 
+export interface GlobalSearchResponse {
+  query: string;
+  countries: { code: string; label: string; need_index: number | null }[];
+  donors: { ref: string; label: string }[];
+  sectors: { code: string; label: string }[];
+  activities: { id: string; label: string }[];
+}
+
+export interface RagAssistantResponse {
+  query: string;
+  generated_utc: string;
+  retrieval_mode: string;
+  entities_detected: { country_code: string | null; donor: string | null; sector_domain: string | null };
+  answer_summary: string;
+  verified_facts: string[];
+  country_context: Record<string, any> | null;
+  donor_context: Record<string, any> | null;
+  sector_context: Record<string, any> | null;
+  retrieved_documents: { source_type: string; source: string; text: string; relevance_score: number }[];
+  sources_cited: string[];
+  limitations: string[];
+}
+
+export interface ProposalIntelligenceResponse {
+  proposal_input: {
+    project_title: string;
+    country_code: string;
+    country_name: string;
+    sector_domain: string;
+    target_budget_usd: number;
+  };
+  country_need_context: Record<string, any>;
+  historical_delivery_risks: {
+    match_scope: string;
+    sample_activities: number;
+    major_start_delay_pct_gt_180d: number;
+    unbudgeted_tx_share_pct: number;
+    guidance_note: string;
+  };
+  recommended_donors: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    historical_activities: number;
+    total_disbursement_usd: number;
+    median_activity_disb_usd: number;
+    historical_utilization_pct: number | null;
+    avg_start_delay_days: number | null;
+    alignment_fit_score: number;
+  }[];
+  recommended_implementing_partners: {
+    receiver_label: string;
+    activities: number;
+    weighted_disbursement_usd: number;
+  }[];
+  concept_brief: {
+    problem_statement: string;
+    suggested_lfa_objectives: string[];
+  };
+  provenance: DevProvenance;
+}
+
+export interface ImpactMonitoringResponse {
+  country: DevCountryItem;
+  completion_rate_pct: number;
+  total_activities: number;
+  status_breakdown: Record<string, number>;
+  wdi_outcome_deltas: {
+    indicator_code: string;
+    label: string;
+    baseline_year: number;
+    baseline_value: number;
+    latest_year: number;
+    latest_value: number;
+    absolute_change: number;
+    improved: boolean;
+    observations: number;
+  }[];
+  annual_series: Record<string, any>[];
+  non_causal_disclaimer: string;
+  provenance: DevProvenance;
+}
+
+export interface StakeholderNetworkResponse {
+  total_edges: number;
+  items: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    provider_label: string;
+    receiver_label: string;
+    country_code: string;
+    sector_domain: string;
+    activity_count: number;
+    transaction_rows: number;
+    weighted_disbursement_usd: number;
+    last_tx_year: number;
+  }[];
+  lineage: Record<string, any>;
+}
+
 export interface DevRecommendationsResponse {
   scope: string;
   total_recommendations: number;
@@ -599,4 +898,103 @@ export interface DevRecommendationsResponse {
     suggested_action: string;
   }[];
   provenance: DevProvenance;
+}
+
+export interface GlobalSearchResponse {
+  query: string;
+  countries: { code: string; label: string; need_index: number | null }[];
+  donors: { ref: string; label: string }[];
+  sectors: { code: string; label: string }[];
+  activities: { id: string; label: string }[];
+}
+
+export interface RagAssistantResponse {
+  query: string;
+  generated_utc: string;
+  retrieval_mode: string;
+  entities_detected: { country_code: string | null; donor: string | null; sector_domain: string | null };
+  answer_summary: string;
+  verified_facts: string[];
+  country_context: Record<string, any> | null;
+  donor_context: Record<string, any> | null;
+  sector_context: Record<string, any> | null;
+  retrieved_documents: { source_type: string; source: string; text: string; relevance_score: number }[];
+  sources_cited: string[];
+  limitations: string[];
+}
+
+export interface ProposalIntelligenceResponse {
+  proposal_input: {
+    project_title: string;
+    country_code: string;
+    country_name: string;
+    sector_domain: string;
+    target_budget_usd: number;
+  };
+  country_need_context: Record<string, any>;
+  historical_delivery_risks: {
+    match_scope: string;
+    sample_activities: number;
+    major_start_delay_pct_gt_180d: number;
+    unbudgeted_tx_share_pct: number;
+    guidance_note: string;
+  };
+  recommended_donors: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    historical_activities: number;
+    total_disbursement_usd: number;
+    median_activity_disb_usd: number;
+    historical_utilization_pct: number | null;
+    avg_start_delay_days: number | null;
+    alignment_fit_score: number;
+  }[];
+  recommended_implementing_partners: {
+    receiver_label: string;
+    activities: number;
+    weighted_disbursement_usd: number;
+  }[];
+  concept_brief: {
+    problem_statement: string;
+    suggested_lfa_objectives: string[];
+  };
+  provenance: DevProvenance;
+}
+
+export interface ImpactMonitoringResponse {
+  country: DevCountryItem;
+  completion_rate_pct: number;
+  total_activities: number;
+  status_breakdown: Record<string, number>;
+  wdi_outcome_deltas: {
+    indicator_code: string;
+    label: string;
+    baseline_year: number;
+    baseline_value: number;
+    latest_year: number;
+    latest_value: number;
+    absolute_change: number;
+    improved: boolean;
+    observations: number;
+  }[];
+  annual_series: Record<string, any>[];
+  non_causal_disclaimer: string;
+  provenance: DevProvenance;
+}
+
+export interface StakeholderNetworkResponse {
+  total_edges: number;
+  items: {
+    reporting_org_ref: string;
+    reporting_org_name: string;
+    provider_label: string;
+    receiver_label: string;
+    country_code: string;
+    sector_domain: string;
+    activity_count: number;
+    transaction_rows: number;
+    weighted_disbursement_usd: number;
+    last_tx_year: number;
+  }[];
+  lineage: Record<string, any>;
 }

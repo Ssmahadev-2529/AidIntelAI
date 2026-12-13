@@ -110,6 +110,9 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
             ("Global Mismatch Map", "Donor Concentration"),
             ("Statistical Analysis", "Formal Hypothesis Tests"),
             ("Evidence Recommendations", "Decision Intelligence Standard"),
+            ("AI Research Assistant", "Grounded AI Research Assistant"),
+            ("Proposal Intelligence", "Draft Logical Framework"),
+            ("Impact Monitoring", "Cumulative Aid Disbursement vs. Annual Flow"),
         ]
         for nav_name, expected_text in nav_checks:
             page.get_by_role("button", name=nav_name).click()
@@ -120,13 +123,25 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
                 page.get_by_text("Donor Funding Contributions").first.wait_for(timeout=5000)
                 page.get_by_text("Sector Distribution").first.wait_for(timeout=5000)
                 page.get_by_text("Comparable Funding Gap").first.wait_for(timeout=5000)
+                page.get_by_text("Donor-to-Recipient Stakeholder Flows").first.wait_for(timeout=10000)
                 page.get_by_role("button", name="OpenStreetMap").click()
                 page.get_by_role("button", name="CARTO Vector-Style").click()
                 page.get_by_role("button", name="IN", exact=True).click()
                 page.get_by_text("Drilled down to country:").first.wait_for(timeout=5000)
                 page.get_by_role("button", name="Clear selection").click()
-            if nav_name == "Sector Intelligence":
+            elif nav_name == "Sector Intelligence":
                 page.get_by_text("Comparable Sector Funding Gaps").first.wait_for(timeout=5000)
+            elif nav_name == "Predictive Intelligence":
+                page.get_by_text("Permutation Feature Importance").first.wait_for(timeout=10000)
+            elif nav_name == "AI Research Assistant":
+                page.get_by_role("button", name="Query Evidence").click()
+                page.get_by_text("Verified Data Findings").first.wait_for(timeout=10000)
+
+        # Verify Unified Global Search in header
+        gs = page.get_by_label("Unified global search")
+        gs.fill("India")
+        page.get_by_label("Global search results").wait_for(timeout=10000)
+        page.get_by_label("Clear global search").click()
 
         # Verify Sign In modal viewer registration flow
         page.get_by_role("button", name="Sign In").click()

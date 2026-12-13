@@ -77,14 +77,25 @@ def detect_currency_anomalies(
         norm_scores = (raw_scores - min_s) / (max_s - min_s) if max_s > min_s else np.zeros_like(raw_scores)
         df["is_anomaly"] = preds == -1
         df["anomaly_score"] = np.round(norm_scores, 4)
+        z_mat = np.abs(X_scaled)
         method = "IsolationForest (RobustScaler, contamination=0.05)"
     else:
         med = np.median(X, axis=0)
         mad = np.median(np.abs(X - med), axis=0) + 1e-6
-        z = np.max(np.abs(X - med) / mad, axis=1)
+        z_mat = np.abs(X - med) / mad
+        z = np.max(z_mat, axis=1)
         df["is_anomaly"] = z > 3.5
         df["anomaly_score"] = np.round(np.clip(z / (z.max() + 1e-6), 0.0, 1.0), 4)
         method = "MAD Robust Z-Score Fallback (small sample < 20)"
+
+    # Capture top standardized feature deviations per activity for local explainability
+    df["top_feature_drivers"] = [
+        [
+            {"feature": feat_cols[idx], "robust_abs_z": round(float(row_z[idx]), 2)}
+            for idx in np.argsort(-row_z)[:3]
+        ]
+        for row_z in z_mat
+    ]
 
     def _reasons(row: pd.Series) -> List[str]:
         tags: List[str] = []
@@ -137,6 +148,7 @@ def detect_currency_anomalies(
             "reversal_ratio",
             "anomaly_score",
             "reasons",
+            "top_feature_drivers",
         ]
     ].copy()
     for c in ["aligned_budget_2015_2026", "net_disbursement_2015_2026", "aligned_funding_gap", "aligned_utilization_pct"]:

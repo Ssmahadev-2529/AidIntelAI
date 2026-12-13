@@ -128,6 +128,14 @@ class DataStore:
         self.wdi_metadata: Dict[str, Any] = read_json_file(wdi_dir / "wdi_metadata.json")
         self.dev_pipeline_summary: Dict[str, Any] = read_json_file(dev_dir / "development_pipeline_summary.json")
 
+        # Gold Medallion Stakeholder Network & Lineage Manifest (< 6 MB RAM)
+        gold_dir = o / "gold"
+        net_dir = gold_dir / "donor_recipient_network"
+        self.donor_recipient_network = (
+            read_parquet_folder(net_dir) if any(net_dir.glob("*.parquet")) else pd.DataFrame()
+        )
+        self.medallion_lineage: Dict[str, Any] = read_json_file(gold_dir / "medallion_lineage.json")
+
         self.available_currencies = (
             self.act_summary.groupby("currency")["aligned_budget_2015_2026"]
             .sum()

@@ -6,6 +6,7 @@ from typing import Any, Dict, List
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.inspection import permutation_importance
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
@@ -240,6 +241,32 @@ def forecast_currency_disbursements(
             cur["years_active"] = (cur["years_active"] + 1).clip(upper=10)
             cur["bud_t"] = [float(sched_lookup.get((aid, fy), 0.0)) for aid in cur["iati_identifier"]]
 
+    # Permutation feature importance on held-out 2023-2025 transitions (explainable ML)
+    feature_importance: List[Dict[str, Any]] = []
+    if best_idx == 3:
+        perm = permutation_importance(hgbr, X_test, y_test, n_repeats=5, random_state=42)
+        raw_imp = np.maximum(0.0, perm.importances_mean)
+        tot_imp = float(raw_imp.sum()) or 1.0
+        for col, mean_v, std_v in zip(FEATURE_COLS, perm.importances_mean, perm.importances_std):
+            feature_importance.append({
+                "feature": col,
+                "importance_mean": round(float(mean_v), 4),
+                "importance_std": round(float(std_v), 4),
+                "relative_share_pct": round(float(max(0.0, mean_v) / tot_imp) * 100.0, 2),
+            })
+        feature_importance.sort(key=lambda x: x["importance_mean"], reverse=True)
+    elif best_idx == 2:
+        coefs = np.abs(ridge.coef_)
+        tot_c = float(coefs.sum()) or 1.0
+        for col, c_val in zip(FEATURE_COLS, ridge.coef_):
+            feature_importance.append({
+                "feature": col,
+                "importance_mean": round(float(c_val), 4),
+                "importance_std": 0.0,
+                "relative_share_pct": round(float(abs(c_val) / tot_c) * 100.0, 2),
+            })
+        feature_importance.sort(key=lambda x: abs(x["importance_mean"]), reverse=True)
+
     return {
         "currency": currency,
         "is_estimate": True,
@@ -249,6 +276,7 @@ def forecast_currency_disbursements(
         "selected_model": best_name,
         "selected_test_rmse_per_activity": best_rmse,
         "aggregate_annual_rmse": round(agg_abs_err, 2),
+        "feature_importance": feature_importance,
         "evaluation": eval_table,
         "historical": hist_raw.round(2).to_dict(orient="records"),
         "forecasts": forecasts,

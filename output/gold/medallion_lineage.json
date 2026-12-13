@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-12-13T12:17:14.776763+00:00",
+  "architecture": "Bronze (Immutable Raw Sources) -> Silver (PySpark Validated & Normalized) -> Gold (Analytical Marts)",
+  "bronze": {
+    "Activity.csv": {
+      "raw_rows": 8303,
+      "role": "Immutable IATI activity snapshots"
+    },
+    "Budgets.csv": {
+      "raw_rows": 63169,
+      "role": "Immutable IATI planned/revised budgets"
+    },
+    "Transactions.csv": {
+      "raw_rows": 60772,
+      "role": "Immutable IATI disbursement ledger"
+    },
+    "WDI_FX_PA_NUS_FCRF": {
+      "raw_rows": 531,
+      "role": "World Bank annual FX conversion rates"
+    },
+    "WDI_Development_Indicators": {
+      "raw_rows": 23875,
+      "countries_matched": 179,
+      "retrieved_utc": "2026-12-13T11:52:23.783410+00:00"
+    }
+  },
+  "silver": {
+    "clean_activity_rows": 8215,
+    "clean_activity_countries_rows": 15219,
+    "clean_activity_sectors_rows": 11334,
+    "clean_budgets_rows": 62465,
+    "clean_transactions_rows": 59931,
+    "integrated_activity_currency_summary_rows": 8205,
+    "integrated_activity_currency_year_fact_rows": 20293,
+    "quarantined_rejected": {
+      "activity": 88,
+      "budgets": 704,
+      "transactions": 841
+    }
+  },
+  "gold": {
+    "financial_analytics_marts": 23,
+    "development_need_marts": {
+      "country_need_and_aid_panel": 1801,
+      "country_need_index_summary": 185,
+      "sector_need_mismatch": 703,
+      "regional_inequality_summary": 22
+    },
+    "donor_recipient_network_edges": 33761,
+    "financial_conservation_usd": {
+      "fact_fx_net_disbursement_usd": 86517132670.0,
+      "country_weighted_sum_usd": 86517132670.03,
+      "sector_country_weighted_sum_usd": 86517132670.02,
+      "fact_fx_effective_budget_usd": 41476810011.2
+    }
+  }
+}

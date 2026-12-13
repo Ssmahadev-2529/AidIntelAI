@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Activity,
   BarChart3,
   Brain,
+  Briefcase,
   Building2,
   Compass,
   Download,
@@ -12,6 +13,7 @@ import {
   Layers,
   LayoutDashboard,
   Lightbulb,
+  LineChart,
   MapPin,
   Menu,
   Moon,
@@ -20,13 +22,15 @@ import {
   Search,
   ShieldAlert,
   Sigma,
+  Sparkles,
   Sun,
   TrendingUp,
   UserCheck,
   X,
 } from "lucide-react";
 import { useFilters } from "../hooks/useFilters";
-import { API_BASE } from "../services/api";
+import { API_BASE, api } from "../services/api";
+import type { GlobalSearchResponse } from "../types/api";
 
 export type PageId =
   | "overview"
@@ -46,12 +50,15 @@ export type PageId =
   | "need-sector"
   | "need-map"
   | "need-stats"
-  | "need-recommendations";
+  | "need-recommendations"
+  | "ai-assistant"
+  | "proposals"
+  | "impact";
 
 interface NavItem {
   id: PageId;
   label: string;
-  section: "AID FLOW INTELLIGENCE" | "DEVELOPMENT NEED INTELLIGENCE";
+  section: "AID FLOW INTELLIGENCE" | "DEVELOPMENT NEED INTELLIGENCE" | "PRACTITIONER WORKFLOWS & AI";
   icon: React.FC<{ className?: string }>;
 }
 
@@ -74,6 +81,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: "need-map", label: "Global Mismatch Map", section: "DEVELOPMENT NEED INTELLIGENCE", icon: MapPin },
   { id: "need-stats", label: "Statistical Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Sigma },
   { id: "need-recommendations", label: "Evidence Recommendations", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Lightbulb },
+  { id: "ai-assistant", label: "AI Research Assistant", section: "PRACTITIONER WORKFLOWS & AI", icon: Sparkles },
+  { id: "proposals", label: "Proposal Intelligence", section: "PRACTITIONER WORKFLOWS & AI", icon: Briefcase },
+  { id: "impact", label: "Impact Monitoring", section: "PRACTITIONER WORKFLOWS & AI", icon: LineChart },
 ];
 
 interface AppLayoutProps {
@@ -112,6 +122,35 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authErr, setAuthErr] = useState<string | null>(null);
+  const [quickSearch, setQuickSearch] = useState("");
+  const [quickResults, setQuickResults] = useState<GlobalSearchResponse | null>(null);
+  const [quickOpen, setQuickOpen] = useState(false);
+
+  useEffect(() => {
+    const q = quickSearch.trim();
+    if (q.length < 2) {
+      setQuickResults(null);
+      return;
+    }
+    let cancelled = false;
+    const t = setTimeout(() => {
+      api
+        .globalSearch(q, 5)
+        .then((res) => {
+          if (!cancelled) {
+            setQuickResults(res);
+            setQuickOpen(true);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setQuickResults(null);
+        });
+    }, 220);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [quickSearch]);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,7 +231,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
         </div>
 
         <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-3" aria-label="Primary workspace navigation">
-          {(["AID FLOW INTELLIGENCE", "DEVELOPMENT NEED INTELLIGENCE"] as const).map((sec) => (
+          {(["AID FLOW INTELLIGENCE", "DEVELOPMENT NEED INTELLIGENCE", "PRACTITIONER WORKFLOWS & AI"] as const).map((sec) => (
             <div key={sec} className="space-y-0.5">
               <div className="px-3 pt-1 pb-1 text-[10px] font-semibold tracking-wider text-[#9a9b96] uppercase">
                 {sec}
@@ -274,6 +313,139 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
               </div>
 
               <div className="flex items-center gap-2">
+                <div className="relative hidden md:block">
+                  <div className="relative flex items-center">
+                    <Search className="w-3.5 h-3.5 text-[var(--p-muted)] absolute left-2.5 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={quickSearch}
+                      onChange={(e) => setQuickSearch(e.target.value)}
+                      onFocus={() => quickResults && setQuickOpen(true)}
+                      placeholder="Global jump (country, donor, sector, ID)…"
+                      aria-label="Unified global search"
+                      className="w-64 lg:w-72 min-h-[40px] pl-8 pr-7 text-[13px] rounded-[4px] border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] text-[var(--p-ink)]"
+                    />
+                    {quickSearch && (
+                      <button
+                        type="button"
+                        aria-label="Clear global search"
+                        onClick={() => {
+                          setQuickSearch("");
+                          setQuickResults(null);
+                          setQuickOpen(false);
+                        }}
+                        className="absolute right-2 text-[var(--p-muted)] hover:text-[var(--p-ink)]"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {quickOpen && quickResults && (
+                    <div
+                      role="listbox"
+                      aria-label="Global search results"
+                      className="absolute right-0 mt-1.5 w-80 max-h-96 overflow-y-auto z-50 rounded-[8px] border border-[var(--p-hairline-strong)] bg-[var(--p-surface)] shadow-xl p-2 space-y-2 text-[13px]"
+                    >
+                      {quickResults.countries.length === 0 &&
+                      quickResults.donors.length === 0 &&
+                      quickResults.sectors.length === 0 &&
+                      quickResults.activities.length === 0 ? (
+                        <div className="px-2 py-2 text-[var(--p-muted)]">No matching records in DataStore.</div>
+                      ) : (
+                        <>
+                          {quickResults.countries.length > 0 && (
+                            <div>
+                              <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--p-muted)]">
+                                Countries
+                              </div>
+                              {quickResults.countries.map((c) => (
+                                <button
+                                  key={c.code}
+                                  type="button"
+                                  onClick={() => {
+                                    setCountry(c.code);
+                                    onNavigate("need-country");
+                                    setQuickOpen(false);
+                                  }}
+                                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[var(--p-surface-2)] flex justify-between"
+                                >
+                                  <span>{c.label}</span>
+                                  <span className="font-mono text-[12px] text-[var(--p-accent)]">{c.code}</span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {quickResults.donors.length > 0 && (
+                            <div>
+                              <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--p-muted)]">
+                                Donors
+                              </div>
+                              {quickResults.donors.map((d) => (
+                                <button
+                                  key={d.ref}
+                                  type="button"
+                                  onClick={() => {
+                                    setDonor(d.label);
+                                    onNavigate("donors");
+                                    setQuickOpen(false);
+                                  }}
+                                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[var(--p-surface-2)] truncate"
+                                >
+                                  {d.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {quickResults.sectors.length > 0 && (
+                            <div>
+                              <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--p-muted)]">
+                                Sectors
+                              </div>
+                              {quickResults.sectors.map((s) => (
+                                <button
+                                  key={s.code}
+                                  type="button"
+                                  onClick={() => {
+                                    setSector(s.label);
+                                    onNavigate("sectors");
+                                    setQuickOpen(false);
+                                  }}
+                                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[var(--p-surface-2)] truncate"
+                                >
+                                  {s.label} ({s.code})
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                          {quickResults.activities.length > 0 && (
+                            <div>
+                              <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--p-muted)]">
+                                Activities
+                              </div>
+                              {quickResults.activities.map((a) => (
+                                <button
+                                  key={a.id}
+                                  type="button"
+                                  onClick={() => {
+                                    setSearch(a.id);
+                                    onNavigate("activities");
+                                    setQuickOpen(false);
+                                  }}
+                                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[var(--p-surface-2)] truncate"
+                                >
+                                  <span className="font-mono text-[12px] text-[var(--p-accent)] mr-1.5">{a.id}</span>
+                                  {a.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => (authUser ? handleLogout() : setAuthModalOpen(true))}

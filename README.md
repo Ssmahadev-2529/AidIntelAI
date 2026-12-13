@@ -25,14 +25,15 @@ AIDINTEL upgrades the BDA-495 PySpark root-cause analysis pipeline into a full-s
 ```text
 D:\Myprojects\BDA495\
 ├── Activity.csv / Budgets.csv / Transactions.csv  # Read-only raw IATI CSVs
-├── src\                                           # Original PySpark pipeline (preserved)
+├── src\                                           # PySpark Bronze/Silver/Gold pipeline (preserved + medallion_network_analysis.py)
 ├── processed\, output\, reports\, logs\           # Verified Parquet, CSV & JSON outputs
+├── output\gold\                                   # Medallion lineage JSON + Gold donor_recipient_network Parquet/CSV
 ├── dashboard\app.py                               # Original 9-tab Streamlit app (preserved)
 ├── data\fx_rates_wdi.csv                          # World Bank WDI PA.NUS.FCRF historical FX table
 ├── data\wdi\                                      # World Bank WDI 10 socio-economic indicators & metadata
 ├── output\development_need\                       # PySpark Need Index, Sector Mismatch & Panel Parquet
-├── backend\app\                                   # FastAPI REST API, SQLAlchemy RBAC, FX, Statistical & Dev Need
-├── frontend\src\                                  # React + TS + Vite 18-page dashboard & Leaflet maps
+├── backend\app\                                   # FastAPI REST API, SQLAlchemy RBAC, FX, RAG, Proposals, Impact & Dev Need
+├── frontend\src\                                  # React + TS + Vite 21-page dashboard, Leaflet maps & Global Search
 ├── ml\                                            # Anomaly detection, forecasting & evaluation
 ├── ingestion\                                     # Non-destructive incremental CSV staging & CDC diff
 ├── tests\                                         # Pytest API, FX, ML, ingestion, RBAC & Playwright E2E

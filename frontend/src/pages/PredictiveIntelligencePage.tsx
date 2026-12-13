@@ -55,7 +55,16 @@ export const PredictiveIntelligencePage: React.FC = () => {
     { key: "score", header: "Anomaly Score", align: "right", render: (r) => <span className="font-bold text-rose-600 dark:text-rose-400">{r.anomaly_score.toFixed(3)}</span> },
     { key: "bud", header: `Budget (${anom.currency})`, align: "right", render: (r) => formatCompactMoney(r.aligned_budget_2015_2026, anom.currency) },
     { key: "disb", header: `Net Disb. (${anom.currency})`, align: "right", render: (r) => formatCompactMoney(r.net_disbursement_2015_2026, anom.currency) },
-    { key: "reasons", header: "Detected Drivers", render: (r) => <span className="text-xs">{r.reasons.join(" · ")}</span> },
+    { key: "reasons", header: "Detected Drivers & Robust Z", render: (r) => (
+      <div className="space-y-1 text-xs">
+        <div>{r.reasons.join(" · ")}</div>
+        {r.top_feature_drivers && (
+          <div className="font-mono text-[11px] text-[var(--p-muted)]">
+            {r.top_feature_drivers.map((d) => `${d.feature}: z=${d.robust_abs_z}`).join(" | ")}
+          </div>
+        )}
+      </div>
+    ) },
   ];
 
   const donorCols: ColumnDef<MlAnomaliesResponse["unusual_donors"][number]>[] = [
@@ -145,6 +154,33 @@ export const PredictiveIntelligencePage: React.FC = () => {
           layout={{ yaxis: { title: { text: fc.currency } } }}
         />
       </div>
+
+      {fc.feature_importance && fc.feature_importance.length > 0 && (
+        <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5">
+          <h2 className="text-[15px] font-medium mb-1">
+            Explainable ML: Permutation Feature Importance ({fc.selected_model})
+          </h2>
+          <p className="text-[12px] text-[var(--p-muted)] mb-2">
+            Measured on held-out 2023–2025 transitions (`n_repeats = 5`): quantifies which historical covariates drive forecast accuracy.
+          </p>
+          <PlotlyChart
+            height={260}
+            data={[
+              {
+                type: "bar",
+                orientation: "h",
+                y: [...fc.feature_importance].reverse().map((f) => f.feature),
+                x: [...fc.feature_importance].reverse().map((f) => f.relative_share_pct),
+                marker: { color: "#2f5e4e" },
+              },
+            ]}
+            layout={{
+              margin: { l: 120, r: 20, t: 10, b: 36 },
+              xaxis: { title: { text: "Relative Permutation Share (%)" } },
+            }}
+          />
+        </div>
+      )}
 
       {fc.evaluation.length > 0 && (
         <div className="space-y-2">
