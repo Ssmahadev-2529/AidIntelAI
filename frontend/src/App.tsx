@@ -13,6 +13,12 @@ import { PredictiveIntelligencePage } from "./pages/PredictiveIntelligencePage";
 import { DataQualityPage } from "./pages/DataQualityPage";
 import { ActivityExplorerPage } from "./pages/ActivityExplorerPage";
 import { ReportsDownloadsPage } from "./pages/ReportsDownloadsPage";
+import { DevNeedOverviewPage } from "./pages/DevNeedOverviewPage";
+import { DevCountryAnalysisPage } from "./pages/DevCountryAnalysisPage";
+import { DevSectorMismatchPage } from "./pages/DevSectorMismatchPage";
+import { DevMismatchMapPage } from "./pages/DevMismatchMapPage";
+import { DevStatisticalAnalysisPage } from "./pages/DevStatisticalAnalysisPage";
+import { DevRecommendationsPage } from "./pages/DevRecommendationsPage";
 
 function renderPage(page: PageId) {
   switch (page) {
@@ -40,6 +46,18 @@ function renderPage(page: PageId) {
       return <ActivityExplorerPage />;
     case "reports":
       return <ReportsDownloadsPage />;
+    case "need-overview":
+      return <DevNeedOverviewPage />;
+    case "need-country":
+      return <DevCountryAnalysisPage />;
+    case "need-sector":
+      return <DevSectorMismatchPage />;
+    case "need-map":
+      return <DevMismatchMapPage />;
+    case "need-stats":
+      return <DevStatisticalAnalysisPage />;
+    case "need-recommendations":
+      return <DevRecommendationsPage />;
   }
 }
 

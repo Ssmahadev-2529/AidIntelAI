@@ -113,6 +113,21 @@ class DataStore:
             "join_feasibility": read_json_file(r / "join_feasibility.json"),
         }
 
+        # Development Need & WDI integration Parquet tables (optional-safe load, < 2 MB RAM)
+        dev_dir = o / "development_need"
+        wdi_dir = settings.base_dir / "data" / "wdi"
+        self.dev_tables: Dict[str, pd.DataFrame] = {}
+        for tbl in (
+            "country_need_and_aid_panel",
+            "country_need_index_summary",
+            "sector_need_mismatch",
+            "regional_inequality_summary",
+        ):
+            folder = dev_dir / tbl
+            self.dev_tables[tbl] = read_parquet_folder(folder) if any(folder.glob("*.parquet")) else pd.DataFrame()
+        self.wdi_metadata: Dict[str, Any] = read_json_file(wdi_dir / "wdi_metadata.json")
+        self.dev_pipeline_summary: Dict[str, Any] = read_json_file(dev_dir / "development_pipeline_summary.json")
+
         self.available_currencies = (
             self.act_summary.groupby("currency")["aligned_budget_2015_2026"]
             .sum()

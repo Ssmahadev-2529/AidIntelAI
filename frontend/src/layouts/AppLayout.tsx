@@ -1,19 +1,25 @@
 import React, { useState } from "react";
 import {
+  Activity,
   BarChart3,
   Brain,
   Building2,
+  Compass,
   Download,
   FileCheck2,
+  GitCompare,
   Globe2,
   Layers,
   LayoutDashboard,
+  Lightbulb,
+  MapPin,
   Menu,
   Moon,
   RotateCcw,
   Scale,
   Search,
   ShieldAlert,
+  Sigma,
   Sun,
   TrendingUp,
   UserCheck,
@@ -34,27 +40,40 @@ export type PageId =
   | "predictive"
   | "data-quality"
   | "activities"
-  | "reports";
+  | "reports"
+  | "need-overview"
+  | "need-country"
+  | "need-sector"
+  | "need-map"
+  | "need-stats"
+  | "need-recommendations";
 
 interface NavItem {
   id: PageId;
   label: string;
+  section: "AID FLOW INTELLIGENCE" | "DEVELOPMENT NEED INTELLIGENCE";
   icon: React.FC<{ className?: string }>;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "overview", label: "Executive Overview", icon: LayoutDashboard },
-  { id: "map", label: "Global Funding Map", icon: Globe2 },
-  { id: "countries", label: "Country Intelligence", icon: BarChart3 },
-  { id: "sectors", label: "Sector Intelligence", icon: Layers },
-  { id: "donors", label: "Donor Intelligence", icon: Building2 },
-  { id: "budget-vs-disbursement", label: "Budget vs Disbursement", icon: Scale },
-  { id: "funding-gaps", label: "Funding Gap Investigation", icon: TrendingUp },
-  { id: "root-causes", label: "Root-Cause Explorer", icon: ShieldAlert },
-  { id: "predictive", label: "Predictive Intelligence", icon: Brain },
-  { id: "data-quality", label: "Data Quality & Transparency", icon: FileCheck2 },
-  { id: "activities", label: "Activity Explorer", icon: Search },
-  { id: "reports", label: "Reports & Downloads", icon: Download },
+  { id: "overview", label: "Executive Overview", section: "AID FLOW INTELLIGENCE", icon: LayoutDashboard },
+  { id: "map", label: "Global Funding Map", section: "AID FLOW INTELLIGENCE", icon: Globe2 },
+  { id: "countries", label: "Country Intelligence", section: "AID FLOW INTELLIGENCE", icon: BarChart3 },
+  { id: "sectors", label: "Sector Intelligence", section: "AID FLOW INTELLIGENCE", icon: Layers },
+  { id: "donors", label: "Donor Intelligence", section: "AID FLOW INTELLIGENCE", icon: Building2 },
+  { id: "budget-vs-disbursement", label: "Budget vs Disbursement", section: "AID FLOW INTELLIGENCE", icon: Scale },
+  { id: "funding-gaps", label: "Funding Gap Investigation", section: "AID FLOW INTELLIGENCE", icon: TrendingUp },
+  { id: "root-causes", label: "Root-Cause Explorer", section: "AID FLOW INTELLIGENCE", icon: ShieldAlert },
+  { id: "predictive", label: "Predictive Intelligence", section: "AID FLOW INTELLIGENCE", icon: Brain },
+  { id: "data-quality", label: "Data Quality & Transparency", section: "AID FLOW INTELLIGENCE", icon: FileCheck2 },
+  { id: "activities", label: "Activity Explorer", section: "AID FLOW INTELLIGENCE", icon: Search },
+  { id: "reports", label: "Reports & Downloads", section: "AID FLOW INTELLIGENCE", icon: Download },
+  { id: "need-overview", label: "Development Need Overview", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Compass },
+  { id: "need-country", label: "Country Need vs Aid", section: "DEVELOPMENT NEED INTELLIGENCE", icon: GitCompare },
+  { id: "need-sector", label: "Sector Mismatch Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Activity },
+  { id: "need-map", label: "Global Mismatch Map", section: "DEVELOPMENT NEED INTELLIGENCE", icon: MapPin },
+  { id: "need-stats", label: "Statistical Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Sigma },
+  { id: "need-recommendations", label: "Evidence Recommendations", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Lightbulb },
 ];
 
 interface AppLayoutProps {
@@ -172,36 +191,43 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5" aria-label="Primary workspace navigation">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activePage === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={active ? "page" : undefined}
-                onClick={() => {
-                  onNavigate(item.id);
-                  setSidebarOpen(false);
-                }}
-                className={`ts-btn relative w-full flex items-center gap-2.5 px-3 min-h-[40px] rounded-[4px] text-[13px] font-medium transition-colors ${
-                  active
-                    ? "bg-[#262626] text-[#f1f1ef]"
-                    : "text-[#9a9b96] hover:bg-white/5 hover:text-[#f1f1ef]"
-                }`}
-              >
-                {active && (
-                  <span
-                    className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#8fa68e] rounded-r"
-                    aria-hidden="true"
-                  />
-                )}
-                <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#8fa68e]" : ""}`} />
-                <span className="truncate">{item.label}</span>
-              </button>
-            );
-          })}
+        <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-3" aria-label="Primary workspace navigation">
+          {(["AID FLOW INTELLIGENCE", "DEVELOPMENT NEED INTELLIGENCE"] as const).map((sec) => (
+            <div key={sec} className="space-y-0.5">
+              <div className="px-3 pt-1 pb-1 text-[10px] font-semibold tracking-wider text-[#9a9b96] uppercase">
+                {sec}
+              </div>
+              {NAV_ITEMS.filter((i) => i.section === sec).map((item) => {
+                const Icon = item.icon;
+                const active = activePage === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      onNavigate(item.id);
+                      setSidebarOpen(false);
+                    }}
+                    className={`ts-btn relative w-full flex items-center gap-2.5 px-3 min-h-[38px] rounded-[4px] text-[13px] font-medium transition-colors ${
+                      active
+                        ? "bg-[#262626] text-[#f1f1ef]"
+                        : "text-[#9a9b96] hover:bg-white/5 hover:text-[#f1f1ef]"
+                    }`}
+                  >
+                    {active && (
+                      <span
+                        className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#8fa68e] rounded-r"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#8fa68e]" : ""}`} />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className="px-4 py-3.5 border-t border-white/10 text-[13px] text-[#9a9b96] space-y-1">

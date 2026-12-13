@@ -68,14 +68,27 @@ class SchemaMigration(Base):
     )
 
 
+class DevelopmentIndicatorConfig(Base):
+    __tablename__ = "development_indicator_configs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    profile_name: Mapped[str] = mapped_column(String(80), unique=True, nullable=False)
+    weights_json: Mapped[str] = mapped_column(Text, nullable=False)
+    min_indicators: Mapped[int] = mapped_column(Integer, nullable=False, default=4)
+    created_by: Mapped[str] = mapped_column(String(80), nullable=False, default="system")
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc)
+    )
+
+
 def init_db() -> None:
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        mig_id = "001_initial_schema"
-        if not db.query(SchemaMigration).filter(SchemaMigration.version == mig_id).first():
-            db.add(SchemaMigration(version=mig_id))
-            db.commit()
+        for mig_id in ("001_initial_schema", "002_development_need_config"):
+            if not db.query(SchemaMigration).filter(SchemaMigration.version == mig_id).first():
+                db.add(SchemaMigration(version=mig_id))
+        db.commit()
     finally:
         db.close()
 

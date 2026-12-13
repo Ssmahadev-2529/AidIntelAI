@@ -29,8 +29,10 @@ D:\Myprojects\BDA495\
 ├── processed\, output\, reports\, logs\           # Verified Parquet, CSV & JSON outputs
 ├── dashboard\app.py                               # Original 9-tab Streamlit app (preserved)
 ├── data\fx_rates_wdi.csv                          # World Bank WDI PA.NUS.FCRF historical FX table
-├── backend\app\                                   # FastAPI REST API, SQLAlchemy RBAC, FX, Exports
-├── frontend\src\                                  # React + TS + Vite 12-page dashboard & Leaflet map
+├── data\wdi\                                      # World Bank WDI 10 socio-economic indicators & metadata
+├── output\development_need\                       # PySpark Need Index, Sector Mismatch & Panel Parquet
+├── backend\app\                                   # FastAPI REST API, SQLAlchemy RBAC, FX, Statistical & Dev Need
+├── frontend\src\                                  # React + TS + Vite 18-page dashboard & Leaflet maps
 ├── ml\                                            # Anomaly detection, forecasting & evaluation
 ├── ingestion\                                     # Non-destructive incremental CSV staging & CDC diff
 ├── tests\                                         # Pytest API, FX, ML, ingestion, RBAC & Playwright E2E
@@ -42,10 +44,11 @@ D:\Myprojects\BDA495\
 
 ## Setup & Execution
 
-### 1. Run Existing PySpark Pipeline (Optional — Precomputed Outputs Already Present)
+### 1. Run Existing PySpark Pipeline + WDI Development Need Engine (Optional — Precomputed Outputs Already Present)
 ```powershell
 cd D:\Myprojects\BDA495
 $env:PYTHONPATH = "D:\Myprojects\BDA495"
+C:\Users\ssmah\.venvs\bda495\Scripts\python.exe -m src.wdi_ingestion
 C:\Users\ssmah\.venvs\bda495\Scripts\python.exe -m src.main
 ```
 

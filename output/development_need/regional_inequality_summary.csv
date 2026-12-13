@@ -1,0 +1,23 @@
+region_name,income_level_name,country_count,scored_countries,avg_need_index,avg_co_recipient_aid_per_capita,total_weighted_budget_usd,total_weighted_disbursement_usd,avg_donor_hhi,high_need_low_aid_count
+Sub-Saharan Africa ,Low income,21,21,62.02,0.9535,502444407.77,505227684.5,3501.49,18
+Sub-Saharan Africa ,Lower middle income,20,20,47.23,1.0124,663167980.37,607943017.03,3580.66,8
+"Middle East, North Africa, Afghanistan & Pakistan",Low income,3,3,46.66,0.5989,27079266.01,62105257.31,3256.28,2
+East Asia & Pacific,Lower middle income,8,8,35.88,10.5306,89667668.94,102758362.77,5818.06,1
+Latin America & Caribbean ,Lower middle income,5,5,32.48,0.7173,43328642.21,40019313.3,3420.18,0
+Sub-Saharan Africa ,Upper middle income,6,6,31.58,2.6782,243073613.18,260442908.24,6796.3,0
+"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,7,7,30.8,1.7381,149417416.08,188310515.4,5038.15,0
+East Asia & Pacific,Low income,1,1,26.85,0.009,176826.72,238718.92,3779.68,0
+"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,5,5,25.21,0.2864,19594296.18,19511299.89,4793.12,0
+South Asia,Lower middle income,4,4,24.79,2.0881,38421797244.9,83353631511.81,2627.17,0
+Europe & Central Asia,Lower middle income,3,3,24.26,1.27,80650589.58,82980401.93,8010.02,0
+East Asia & Pacific,Upper middle income,13,13,22.99,4.7787,722731491.21,716827735.58,5493.25,0
+Latin America & Caribbean ,Upper middle income,18,18,21.08,3.3022,288325894.43,325908665.75,4507.04,0
+Europe & Central Asia,Upper middle income,15,15,19.46,3.0966,121438851.04,129858466.88,6551.08,0
+Sub-Saharan Africa ,High income,1,1,18.68,1.656,121352.99,203240.89,10000.0,0
+South Asia,Upper middle income,2,2,17.78,17.817,32483282.38,48184441.85,4825.13,0
+Latin America & Caribbean ,High income,12,12,17.77,1.3351,7667459.43,20352552.62,6941.11,0
+East Asia & Pacific,High income,9,9,14.5,8.2432,1597658.55,1582064.89,9374.24,0
+"Middle East, North Africa, Afghanistan & Pakistan",High income,6,6,10.85,0.007,151919.54,169553.3,9255.43,0
+North America,High income,2,2,10.73,0.0121,8991225.75,6969349.67,6672.8,0
+Europe & Central Asia,High income,18,18,9.31,0.0363,52024333.23,43124896.41,7954.69,0
+Unmapped Territory / Non-WDI Economy,Unclassified,6,0,,,878590.75,782711.09,10000.0,0

@@ -5,6 +5,7 @@ import React from "react";
 import { KpiCard } from "../components/KpiCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { DataTable } from "../components/DataTable";
+import { ProvenanceBanner } from "../components/ProvenanceBanner";
 import { WorldAidMap } from "../components/WorldAidMap";
 import { formatCompactMoney, formatMoney, formatPct } from "../utils/format";
 import { COUNTRY_GEO } from "../utils/countryGeo";
@@ -152,5 +153,32 @@ describe("Core Dashboard UI & Zero-Key Leaflet Map Components", () => {
       />
     );
     expect(screen.getByTestId("leaflet-tiles").getAttribute("data-url")).toContain("openstreetmap.org");
+  });
+
+  it("renders ProvenanceBanner coverage, missing-data policy, and portfolio scope boundaries", () => {
+    render(
+      <ProvenanceBanner
+        provenance={{
+          data_sources: ["IATI", "WDI"],
+          aligned_financial_window: "2015-2026",
+          wdi_observation_window: "2010:2025",
+          wdi_retrieved_utc: "2026-12-13T11:52:23Z",
+          pyspark_processed_utc: "2026-12-13T11:55:33Z",
+          country_coverage: {
+            iati_recipient_countries_total: 185,
+            wdi_matched_countries: 179,
+            need_index_scored_countries: 179,
+            unmatched_non_wdi_territories: ["MS", "TW"],
+          },
+          missing_data_policy: "Missing observations remain null.",
+          financial_definition_note: "Transactions.csv contains Disbursements only.",
+          scope_selected: "multi_country_co_recipient",
+          scope_limitation: "India anchored dataset.",
+          aiddata_status: "Not integrated.",
+        }}
+      />
+    );
+    expect(screen.getByText(/179\/185 scored/i)).toBeInTheDocument();
+    expect(screen.getByText(/Missing observations remain null\./i)).toBeInTheDocument();
   });
 });

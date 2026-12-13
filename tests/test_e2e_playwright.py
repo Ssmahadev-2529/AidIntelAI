@@ -104,6 +104,12 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
             ("Data Quality & Transparency", "Cleaning & Quarantine Summary"),
             ("Activity Explorer", "44000-P102771"),
             ("Reports & Downloads", "Country Funding Report"),
+            ("Development Need Overview", "Mean Development Need Index"),
+            ("Country Need vs Aid", "Configurable Indicator Weights"),
+            ("Sector Mismatch Analysis", "Sector Domain Need vs. Allocation Summary"),
+            ("Global Mismatch Map", "Donor Concentration"),
+            ("Statistical Analysis", "Formal Hypothesis Tests"),
+            ("Evidence Recommendations", "Decision Intelligence Standard"),
         ]
         for nav_name, expected_text in nav_checks:
             page.get_by_role("button", name=nav_name).click()

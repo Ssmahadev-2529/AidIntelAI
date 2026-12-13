@@ -1,0 +1,92 @@
+[
+  {
+    "indicator_code": "SI.POV.DDAY",
+    "indicator_name": "Poverty headcount ratio at $2.15 a day (2017 PPP) (% of population)",
+    "domain": "poverty",
+    "unit": "% of population",
+    "direction": "higher_is_more_need",
+    "default_weight": 0.2,
+    "rationale": "Measures extreme income deprivation directly; primary poverty severity signal."
+  },
+  {
+    "indicator_code": "SH.DYN.MORT",
+    "indicator_name": "Mortality rate, under-5 (per 1,000 live births)",
+    "domain": "health",
+    "unit": "per 1,000 live births",
+    "direction": "higher_is_more_need",
+    "default_weight": 0.12,
+    "rationale": "Sensitive summary indicator of maternal/child healthcare access and nutrition."
+  },
+  {
+    "indicator_code": "SP.DYN.LE00.IN",
+    "indicator_name": "Life expectancy at birth, total (years)",
+    "domain": "health",
+    "unit": "years",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.1,
+    "rationale": "Broad population health and healthcare system outcome measure."
+  },
+  {
+    "indicator_code": "SE.SEC.ENRR",
+    "indicator_name": "School enrollment, secondary (% gross)",
+    "domain": "education",
+    "unit": "% gross",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.1,
+    "rationale": "Captures youth human-capital transition beyond basic primary schooling."
+  },
+  {
+    "indicator_code": "SE.PRM.ENRR",
+    "indicator_name": "School enrollment, primary (% gross)",
+    "domain": "education",
+    "unit": "% gross",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.05,
+    "rationale": "Captures foundational primary education access coverage."
+  },
+  {
+    "indicator_code": "EG.ELC.ACCS.ZS",
+    "indicator_name": "Access to electricity (% of population)",
+    "domain": "infrastructure",
+    "unit": "% of population",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.1,
+    "rationale": "Core physical energy infrastructure prerequisite for services and growth."
+  },
+  {
+    "indicator_code": "SH.H2O.BASW.ZS",
+    "indicator_name": "People using at least basic drinking water services (% of population)",
+    "domain": "infrastructure",
+    "unit": "% of population",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.1,
+    "rationale": "Essential WASH (water, sanitation, hygiene) basic infrastructure coverage."
+  },
+  {
+    "indicator_code": "NY.GDP.PCAP.CD",
+    "indicator_name": "GDP per capita (current US$)",
+    "domain": "economic",
+    "unit": "current US$",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.15,
+    "rationale": "Macro-economic capacity per person; lower GDP/capita reflects lower domestic fiscal capacity."
+  },
+  {
+    "indicator_code": "SL.UEM.TOTL.ZS",
+    "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+    "domain": "economic",
+    "unit": "% of labor force",
+    "direction": "higher_is_more_need",
+    "default_weight": 0.08,
+    "rationale": "Labor market distress and livelihoods vulnerability signal."
+  },
+  {
+    "indicator_code": "SP.POP.TOTL",
+    "indicator_name": "Population, total",
+    "domain": "denominator",
+    "unit": "persons",
+    "direction": "denominator_only",
+    "default_weight": 0.0,
+    "rationale": "Demographic denominator for aid per capita and aggregate GDP; excluded from Need Index weights."
+  }
+]

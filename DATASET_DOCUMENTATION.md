@@ -47,3 +47,16 @@ All three datasets reside in `D:\Myprojects\BDA495` and remain completely unmodi
   - `Budgets without Transactions`: `7` (`0.09%`)
   - `Activity only`: `32` (`0.39%`)
 - **Anomalies Handled**: Embedded `\ufeff` BOM characters inside `reporting_org_ref`; `51` budget rows with `end < start`; `38` sentinel-year rows (`1900`, `9999`); `21,357` overlapping Original+Revised budget periods; `841` exact-duplicate transaction rows.
+
+---
+
+## 4. World Bank WDI Development Need Integration (`data/wdi/`)
+Ingested via `python -m src.wdi_ingestion` from `https://api.worldbank.org/v2/` (`source=2`, `2010–2025`):
+- **Country Matching:** **`179 / 185`** IATI recipient ISO-2 codes match World Bank WDI sovereign/economy series (`6` small/non-WDI territories `MS`, `NU`, `SH`, `TK`, `TW`, `WF` remain unmapped and marked `INSUFFICIENT_DATA`).
+- **Integrated Indicators (`23,875` non-null observations):**
+  - Poverty: `SI.POV.DDAY` (`152` countries, `977` obs)
+  - Healthcare: `SH.DYN.MORT` (`177` countries, `2,655` obs), `SP.DYN.LE00.IN` (`179` countries, `2,685` obs)
+  - Education: `SE.SEC.ENRR` (`170` countries, `1,856` obs), `SE.PRM.ENRR` (`175` countries, `2,156` obs)
+  - Infrastructure: `EG.ELC.ACCS.ZS` (`178` countries, `2,670` obs), `SH.H2O.BASW.ZS` (`177` countries, `2,598` obs)
+  - Economic & Demographic Denominators: `NY.GDP.PCAP.CD` (`177` countries, `2,788` obs), `SL.UEM.TOTL.ZS` (`165` countries, `2,626` obs), `SP.POP.TOTL` (`179` countries, `2,864` obs)
+- **Missing-Data & AidData Policy:** Missing country-year observations remain null (never fabricated or interpolated). No AidData geocoded files are present in the repository (`aiddata_status = Not integrated`).

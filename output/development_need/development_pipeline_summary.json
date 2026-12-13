@@ -1,0 +1,16 @@
+{
+  "generated_utc": "2026-12-13T11:55:33.194507+00:00",
+  "aligned_window": "2015-2026",
+  "tables_written": {
+    "country_need_and_aid_panel": 1801,
+    "country_need_index_summary": 185,
+    "sector_need_mismatch": 703,
+    "regional_inequality_summary": 22
+  },
+  "financial_conservation_usd": {
+    "fact_fx_net_disbursement_usd": 86517132670.0,
+    "country_weighted_sum_usd": 86517132670.03,
+    "sector_country_weighted_sum_usd": 86517132670.02,
+    "fact_fx_effective_budget_usd": 41476810011.2
+  }
+}

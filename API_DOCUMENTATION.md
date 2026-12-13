@@ -33,3 +33,13 @@ Interactive Swagger/OpenAPI UI is served automatically at `http://127.0.0.1:8000
 - `GET /api/auth/audit-logs` — Admin/Analyst security audit log history.
 - `GET /api/reports/catalog` & `GET /api/reports/export/{report_type}?format=csv|xlsx|pdf&currency=USD` — Downloadable reports for `countries`, `donors`, `sectors`, `utilization`, `root-causes`, `data-quality`.
 - `GET /api/ingestion/history` & `POST /api/ingestion/stage-csv` — Incremental IATI CSV validation and SHA-256 diff staging (requires `analyst` or `admin` JWT).
+
+## Development Need Intelligence & Allocation Mismatch Engine
+- `GET /api/development/indicators?domain=` — World Bank WDI catalog, polarity, rationale, default weights, and country coverage.
+- `GET /api/development/need-index?scope=multi_country_co_recipient|all_countries&weights=&directions=&min_indicators=4` — Configurable Development Need Index (`0–100`) with dynamic weight normalization and provenance.
+- `GET /api/development/allocation-mismatch?scope=&mismatch_category=&sort_by=` — Mismatch Scores (`Need Index - Allocation Intensity Score`), quadrant classifications, Donor HHI, and regional inequality.
+- `GET /api/development/country-analysis?country_code=CF&compare_code=IN&weights=` — Deep country comparison with `2015–2025` historical trends and per-indicator Need contributions.
+- `GET /api/development/sector-analysis?scope=&sector_domain=&country=` — DAC Sector domains paired with WDI domain need scores and country-sector Spearman correlations.
+- `GET /api/development/statistical-analysis?scope=&weights=` — Pearson `r`, Spearman `rho` (`95% CI`), OLS regression (`R^2`), and One-Way ANOVA (`Need` quartiles & `Income` groups) with explicit `H0`/`H1` and limitations.
+- `GET /api/development/recommendations?scope=` — Evidence-based recommendations separating Verified Observations, Contributing Factors, Hypotheses, Uncertainty, and Actions.
+- `GET /api/development/configs` & `POST /api/development/configs` — List and save named indicator weight presets (Analyst/Admin RBAC).

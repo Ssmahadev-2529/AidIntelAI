@@ -5,6 +5,13 @@ import type {
   CountriesResponse,
   CurrencySummaryItem,
   DataQualityResponse,
+  DevCountryAnalysisResponse,
+  DevIndicatorsResponse,
+  DevMismatchResponse,
+  DevNeedIndexResponse,
+  DevRecommendationsResponse,
+  DevSectorAnalysisResponse,
+  DevStatisticalAnalysisResponse,
   DisbursementRecordItem,
   DonorItem,
   FundingGapsResponse,
@@ -132,4 +139,18 @@ export const api = {
     apiGet<MlAnomaliesResponse>("/ml/anomalies", { currency, top_n }),
   getMlForecast: (currency: string, horizon_years = 3) =>
     apiGet<MlForecastResponse>("/ml/forecast", { currency, horizon_years }),
+  getDevIndicators: (domain?: string) =>
+    apiGet<DevIndicatorsResponse>("/development/indicators", { domain }),
+  getDevNeedIndex: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevNeedIndexResponse>("/development/need-index", params),
+  getDevAllocationMismatch: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevMismatchResponse>("/development/allocation-mismatch", params),
+  getDevCountryAnalysis: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevCountryAnalysisResponse>("/development/country-analysis", params),
+  getDevSectorAnalysis: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevSectorAnalysisResponse>("/development/sector-analysis", params),
+  getDevStatisticalAnalysis: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevStatisticalAnalysisResponse>("/development/statistical-analysis", params),
+  getDevRecommendations: (params: Record<string, string | number | undefined>) =>
+    apiGet<DevRecommendationsResponse>("/development/recommendations", params),
 };

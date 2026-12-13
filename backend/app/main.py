@@ -11,6 +11,7 @@ from backend.app.api import (
     routes_activities,
     routes_analytics,
     routes_auth,
+    routes_development,
     routes_fx,
     routes_health,
     routes_ingestion,
@@ -63,6 +64,7 @@ app.include_router(routes_fx.router, prefix="/api")
 app.include_router(routes_ml.router, prefix="/api")
 app.include_router(routes_ingestion.router, prefix="/api")
 app.include_router(routes_reports.router, prefix="/api")
+app.include_router(routes_development.router, prefix="/api")
 
 # Serve compiled React production bundle (single-port production deployment)
 _DIST_DIR = settings.base_dir / "frontend" / "dist"

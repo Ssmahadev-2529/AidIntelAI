@@ -350,3 +350,253 @@ export interface MlForecastResponse {
   }[];
   methodology_note: string;
 }
+
+export interface WdiIndicatorSpec {
+  indicator_code: string;
+  indicator_name: string;
+  domain: string;
+  unit: string;
+  direction: string;
+  default_weight: number;
+  rationale: string;
+  col_alias: string;
+  observations: number;
+  countries_with_data: number;
+  missing_from_185_iati: number;
+  year_min: number | null;
+  year_max: number | null;
+}
+
+export interface DevProvenance {
+  data_sources: string[];
+  aligned_financial_window: string;
+  wdi_observation_window: string;
+  wdi_retrieved_utc: string | null;
+  pyspark_processed_utc: string | null;
+  country_coverage: {
+    iati_recipient_countries_total: number;
+    wdi_matched_countries: number;
+    need_index_scored_countries: number;
+    unmatched_non_wdi_territories: string[];
+  };
+  missing_data_policy: string;
+  financial_definition_note: string;
+  scope_selected: string;
+  scope_limitation: string;
+  aiddata_status: string;
+}
+
+export interface DevIndicatorReading {
+  value: number | null;
+  year: number | null;
+  need_norm: number | null;
+  contribution: number | null;
+  unit: string;
+  domain: string;
+}
+
+export interface DevCountryItem {
+  country_code: string;
+  iso3_code: string | null;
+  country_name: string;
+  region_name: string | null;
+  income_level_name: string | null;
+  wdi_matched: boolean;
+  scope_tier: string;
+  activity_count: number;
+  single_country_activities: number;
+  multi_country_activities: number;
+  donor_count: number;
+  donor_hhi: number | null;
+  top_donor_ref: string | null;
+  weighted_budget_usd: number;
+  weighted_disbursement_usd: number;
+  budget_utilization_pct: number | null;
+  population: number | null;
+  gdp_per_capita_usd: number | null;
+  aid_per_capita_usd: number | null;
+  annualized_aid_per_capita_usd: number | null;
+  aid_pct_of_gdp: number | null;
+  valid_indicator_count: number;
+  active_weight_coverage_pct: number;
+  need_index: number | null;
+  allocation_intensity_score: number | null;
+  mismatch_score: number | null;
+  mismatch_category: string;
+  health_need_score: number | null;
+  education_need_score: number | null;
+  water_need_score: number | null;
+  energy_infra_need_score: number | null;
+  poverty_econ_need_score: number | null;
+  indicators: Record<string, DevIndicatorReading>;
+}
+
+export interface DevIndicatorsResponse {
+  formula: {
+    step_1_direction: string;
+    step_2_weighting: string;
+    step_3_mismatch: string;
+  };
+  provenance: Record<string, any>;
+  items: WdiIndicatorSpec[];
+}
+
+export interface DevNeedIndexResponse {
+  scope: string;
+  weights_applied: Record<string, number>;
+  directions_applied: Record<string, string>;
+  min_indicators_required: number;
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  summary: {
+    scored_countries: number;
+    insufficient_data_countries: number;
+    mean_need_index: number | null;
+    median_need_index: number | null;
+    total_weighted_budget_usd: number;
+    total_weighted_disbursement_usd: number;
+    regions_available: string[];
+    income_levels_available: string[];
+  };
+  provenance: DevProvenance;
+  items: DevCountryItem[];
+}
+
+export interface DevMismatchResponse {
+  scope: string;
+  weights_applied: Record<string, number>;
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  category_counts: Record<string, number>;
+  top_high_need_low_aid: DevCountryItem[];
+  top_low_need_high_aid: DevCountryItem[];
+  regional_inequality: Record<string, any>[];
+  provenance: DevProvenance;
+  items: DevCountryItem[];
+}
+
+export interface DevCountryAnalysisResponse {
+  country: DevCountryItem;
+  historical_trend: Record<string, any>[];
+  sector_breakdown: Record<string, any>[];
+  compare_country: DevCountryItem | null;
+  compare_historical_trend: Record<string, any>[];
+  weights_applied: Record<string, number>;
+  provenance: DevProvenance;
+}
+
+export interface DevSectorAnalysisResponse {
+  scope: string;
+  domain_summaries: {
+    sector_domain: string;
+    countries_receiving_aid: number;
+    total_activities: number;
+    total_budget_usd: number;
+    total_disbursement_usd: number;
+    avg_domain_need_score: number | null;
+    avg_sector_aid_per_capita_usd: number | null;
+    spearman_need_vs_aid_pc: number | null;
+    spearman_p_value: number | null;
+    top_underserved_country_codes: string[];
+  }[];
+  country_sector_gaps: Record<string, any>[];
+  provenance: DevProvenance;
+}
+
+export interface DevStatisticalAnalysisResponse {
+  scope: string;
+  weights_applied: Record<string, number>;
+  correlation_tests: {
+    test_name: string;
+    method: string;
+    x_variable: string;
+    y_variable: string;
+    sample_n: number;
+    null_hypothesis: string;
+    alternative_hypothesis: string;
+    statistic: number | null;
+    p_value: number | null;
+    confidence_interval_95: number[] | null;
+    significant_at_0_05: boolean;
+    interpretation: string;
+    limitations: string;
+  }[];
+  ols_regression: {
+    model: string;
+    sample_n: number;
+    null_hypothesis?: string;
+    alternative_hypothesis?: string;
+    slope?: number;
+    intercept?: number;
+    r_value?: number;
+    r_squared?: number;
+    p_value?: number;
+    std_err?: number;
+    slope_ci_95?: number[];
+    interpretation?: string;
+    limitations?: string;
+    error?: string;
+  };
+  anova_tests: {
+    test_name: string;
+    null_hypothesis: string;
+    alternative_hypothesis: string;
+    f_statistic: number;
+    p_value: number;
+    significant_at_0_05: boolean;
+    groups: {
+      group: string;
+      n: number;
+      mean_aid_pc_usd: number;
+      median_aid_pc_usd: number;
+      mean_need_index: number;
+    }[];
+    limitations: string;
+  }[];
+  indicator_correlations: {
+    indicator_code: string;
+    indicator_name: string;
+    domain: string;
+    direction: string;
+    sample_n: number;
+    spearman_rho: number;
+    p_value: number;
+    significant_at_0_05: boolean;
+  }[];
+  scatter_points: {
+    country_code: string;
+    country_name: string;
+    region_name: string | null;
+    income_level_name: string | null;
+    need_index: number | null;
+    aid_per_capita_usd: number | null;
+    log1p_aid_pc: number;
+    weighted_disbursement_usd: number | null;
+    mismatch_score: number | null;
+    mismatch_category: string;
+  }[];
+  provenance: DevProvenance;
+}
+
+export interface DevRecommendationsResponse {
+  scope: string;
+  total_recommendations: number;
+  recommendations: {
+    id: string;
+    title: string;
+    priority: string;
+    category: string;
+    identified_issue: string;
+    supporting_evidence: any;
+    relevant_indicators: string[];
+    contributing_factors: string[];
+    hypotheses_requiring_investigation: string[];
+    uncertainty_and_limitations: string;
+    suggested_action: string;
+  }[];
+  provenance: DevProvenance;
+}

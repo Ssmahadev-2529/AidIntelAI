@@ -26,3 +26,13 @@
 
 - **Sparse-Currency Safeguard**: Currencies with fewer than `15` sequential training pairs or `< 5` test pairs (e.g., `NGN`) automatically fall back to Historical Mean Baseline.
 - **Uncertainty Estimates**: Future projections (`2026–2028`) carry `±1.645 * aggregate_annual_rmse * sqrt(step)` 90% empirical intervals and are explicitly marked **ESTIMATE ONLY**.
+
+## 3. Statistical Need-vs-Allocation Validation (`backend/app/services/development_service.py`)
+- **Library**: `scipy.stats` (`pearsonr`, `spearmanr`, `linregress`, `f_oneway`, `t`) over `n = 178` WDI-scored active multi-country co-recipients (`excluding India IN anchor` by default).
+- **Verified Empirical Statistics (Multi-Country Co-Recipient Cohort)**:
+  - **Pearson `r` (Need Index vs. `log1p(Aid/Capita)`)**: `r = 0.0906`, `p = 0.2290` (`R^2 = 0.0082`) — linear association is not statistically significant at `alpha = 0.05`.
+  - **Spearman `rho` (Need Index vs. Aid/Capita)**: `rho = 0.4380`, `p < 0.0001` — moderate monotonic rank correlation.
+  - **Spearman `rho` (Need Index vs. Aid % GDP)**: `rho = 0.7336`, `p < 0.0001`.
+  - **One-Way ANOVA (`log1p(Aid/Capita)` across Need Quartiles)**: `F = 13.1043`, `p < 0.0001`.
+  - **One-Way ANOVA (across World Bank Income Levels)**: `F = 4.7046`, `p = 0.0035`.
+- **Methodological Guardrail**: Observational cross-country correlation and ANOVA tests never establish causation, and co-recipient flows reflect shares of India-anchored multi-country projects rather than total global ODA.

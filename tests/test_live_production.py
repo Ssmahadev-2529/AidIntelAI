@@ -79,6 +79,12 @@ def test_live_production_end_to_end() -> None:
             ("Data Quality & Transparency", "Cleaning & Quarantine Summary"),
             ("Activity Explorer", "44000-P102771"),
             ("Reports & Downloads", "Country Funding Report"),
+            ("Development Need Overview", "Mean Development Need Index"),
+            ("Country Need vs Aid", "Configurable Indicator Weights"),
+            ("Sector Mismatch Analysis", "Sector Domain Need vs. Allocation Summary"),
+            ("Global Mismatch Map", "Donor Concentration"),
+            ("Statistical Analysis", "Formal Hypothesis Tests"),
+            ("Evidence Recommendations", "Decision Intelligence Standard"),
         ]
         for nav_name, expected_text in nav_checks:
             tp = time.time()
@@ -133,7 +139,7 @@ def test_live_production_end_to_end() -> None:
     }
     report_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    assert len(page_results) == 12
+    assert len(page_results) == 18
     assert len(api_calls) > 0
     assert http_errors == [], f"Unexpected HTTP >=400 errors: {http_errors}"
     assert request_failures == [], f"Unexpected request failures: {request_failures}"
