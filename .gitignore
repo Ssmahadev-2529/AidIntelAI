@@ -17,6 +17,7 @@ Transactions.csv
 backend/aidintel_meta.db
 ingestion_snapshots/
 logs/
+reports/live_audit/*.zip
 .playwright-mcp/
 .taste-skill/
 frontend/.taste-skill/

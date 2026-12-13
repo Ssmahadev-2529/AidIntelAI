@@ -21,7 +21,11 @@ export const KpiCard: React.FC<KpiCardProps> = ({ label, value, subtitle, accent
       <p className="text-[13px] font-medium text-[var(--p-muted)]">{label}</p>
       <span className={`w-2 h-2 rounded-full shrink-0 ${DOT_MAP[accent]}`} aria-hidden="true" />
     </div>
-    <p className="mt-2.5 text-2xl sm:text-[28px] font-medium tracking-[-0.03em] font-mono tabular-nums text-[var(--p-ink)]">
+    <p
+      className={`mt-2.5 font-medium tracking-[-0.03em] font-mono tabular-nums text-[var(--p-ink)] ${
+        value.length > 16 ? "text-[17px] sm:text-[19px] break-words leading-snug" : "text-2xl sm:text-[28px]"
+      }`}
+    >
       {value}
     </p>
     {subtitle && (

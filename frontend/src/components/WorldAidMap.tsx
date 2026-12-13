@@ -19,7 +19,7 @@ export const WorldAidMap: React.FC<WorldAidMapProps> = ({
   selectedCountry,
   onSelectCountry,
   darkMode,
-  tileProvider = "carto",
+  tileProvider = "osm",
 }) => {
   const mappable = countries
     .map((c) => {

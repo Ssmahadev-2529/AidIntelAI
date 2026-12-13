@@ -23,7 +23,7 @@ export const GlobalMapPage: React.FC = () => {
   const [sectors, setSectors] = useState<SectorItem[]>([]);
   const [gaps, setGaps] = useState<FundingGapsResponse | null>(null);
   const [metric, setMetric] = useState<"weighted_net_disbursement" | "weighted_budget">("weighted_net_disbursement");
-  const [tileProvider, setTileProvider] = useState<"carto" | "osm">("carto");
+  const [tileProvider, setTileProvider] = useState<"carto" | "osm">("osm");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
