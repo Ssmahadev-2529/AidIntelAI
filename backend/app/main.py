@@ -80,3 +80,13 @@ if (_DIST_DIR / "index.html").is_file():
             if candidate.is_relative_to(_DIST_DIR.resolve()) and candidate.is_file():
                 return FileResponse(str(candidate))
         return FileResponse(str(_DIST_DIR / "index.html"))
+else:
+    @app.get("/", include_in_schema=False)
+    async def api_root():
+        return {
+            "service": settings.app_name,
+            "version": settings.app_version,
+            "status": "ok",
+            "health": "/api/health",
+            "docs": "/docs",
+        }

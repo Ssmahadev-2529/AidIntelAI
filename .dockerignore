@@ -1,0 +1,21 @@
+# Exclude large raw source CSVs, local dev caches, and frontend node_modules from backend Docker builds
+Activity.csv
+Budgets.csv
+Transactions.csv
+.git
+.venv
+.pytest_cache
+.playwright-mcp
+.taste-skill
+frontend
+dashboard
+src
+tests
+logs
+ingestion_snapshots
+__pycache__
+*.pyc
+*.db
+.env
+.env.*
+!.env.example

@@ -1,22 +1,55 @@
 """In-memory Parquet and JSON report store loaded from verified PySpark outputs."""
 
+import gc
 import glob
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
 from backend.app.core.config import settings
 
 
-def read_parquet_folder(folder: Path) -> pd.DataFrame:
+def read_parquet_folder(folder: Path, columns: Optional[List[str]] = None) -> pd.DataFrame:
     """Read all Snappy Parquet part files under a directory into a DataFrame."""
     files = sorted(glob.glob(str(folder / "*.parquet")))
     if not files:
         raise FileNotFoundError(f"Missing Parquet dataset at {folder}")
-    return pd.read_parquet(files)
+    return pd.read_parquet(files, columns=columns)
+
+
+CLEAN_BUDGETS_COLS = [
+    "iati_identifier",
+    "budget_type",
+    "budget_type_name",
+    "budget_status",
+    "budget_status_name",
+    "period_start_date",
+    "period_end_date",
+    "effective_currency",
+    "budget_value_num",
+    "effective_budget_amount",
+    "is_superseded_original",
+    "is_effective_budget",
+    "in_aligned_window",
+]
+
+CLEAN_TX_COLS = [
+    "iati_identifier",
+    "tx_type_code",
+    "tx_type_name",
+    "tx_date",
+    "effective_currency",
+    "tx_value_num",
+    "is_reversal",
+    "provider_org_ref",
+    "provider_org_name",
+    "receiver_org_ref",
+    "receiver_org_name",
+    "transaction_ref",
+]
 
 
 def read_json_file(path: Path) -> Dict[str, Any]:
@@ -34,12 +67,12 @@ class DataStore:
         o = settings.output_dir
         r = settings.reports_dir
 
-        # Processed clean & integrated tables
+        # Processed clean & integrated tables (column-pruned for low cloud memory footprint)
         self.clean_activity = read_parquet_folder(p / "clean" / "activity")
         self.clean_countries = read_parquet_folder(p / "clean" / "activity_countries")
         self.clean_sectors = read_parquet_folder(p / "clean" / "activity_sectors")
-        self.clean_budgets = read_parquet_folder(p / "clean" / "budgets")
-        self.clean_transactions = read_parquet_folder(p / "clean" / "transactions")
+        self.clean_budgets = read_parquet_folder(p / "clean" / "budgets", columns=CLEAN_BUDGETS_COLS)
+        self.clean_transactions = read_parquet_folder(p / "clean" / "transactions", columns=CLEAN_TX_COLS)
 
         self.act_summary = read_parquet_folder(p / "integrated" / "activity_currency_summary")
         self.fact_cy = read_parquet_folder(p / "integrated" / "activity_currency_year_fact")
@@ -86,6 +119,7 @@ class DataStore:
             .sort_values(ascending=False)
             .index.tolist()
         )
+        gc.collect()
 
 
 @lru_cache(maxsize=1)

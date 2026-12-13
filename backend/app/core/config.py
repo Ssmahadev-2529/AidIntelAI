@@ -1,11 +1,14 @@
 """Application configuration using Pydantic Settings and environment variables."""
 
+import os
 import secrets
 from pathlib import Path
 from typing import List, Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -17,7 +20,7 @@ class Settings(BaseSettings):
 
     app_name: str = "AIDINTEL – Global Development Aid Intelligence API"
     app_version: str = "1.0.0"
-    base_dir: Path = Path(r"D:\Myprojects\BDA495")
+    base_dir: Path = PROJECT_ROOT
     cors_origins: List[str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -32,12 +35,24 @@ class Settings(BaseSettings):
     min_valid_year: int = 1990
     max_valid_year: int = 2055
 
-    # Database & auth settings (populated via env vars; ephemeral fallback key avoids hardcoded secrets)
-    database_url: str = f"sqlite:///{(Path(r'D:\Myprojects\BDA495') / 'backend' / 'aidintel_meta.db').as_posix()}"
+    # Database & auth settings (supports AIDINTEL_DATABASE_URL, cloud DATABASE_URL, or portable SQLite fallback)
+    database_url: Optional[str] = None
     jwt_secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 120
     bootstrap_admin_secret: Optional[str] = None
+
+    @property
+    def resolved_database_url(self) -> str:
+        raw = self.database_url or os.environ.get("DATABASE_URL")
+        if not raw:
+            return f"sqlite:///{(self.base_dir / 'backend' / 'aidintel_meta.db').as_posix()}"
+        raw = raw.strip()
+        if raw.startswith("postgres://"):
+            return "postgresql+psycopg://" + raw[len("postgres://") :]
+        if raw.startswith("postgresql://"):
+            return "postgresql+psycopg://" + raw[len("postgresql://") :]
+        return raw
 
     @property
     def processed_dir(self) -> Path:

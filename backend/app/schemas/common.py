@@ -16,6 +16,9 @@ class HealthResponse(BaseModel):
     available_currencies: List[str]
     aligned_window: str = "2015-2026"
     spark_rerun_required: bool = False
+    database_status: str = "connected"
+    database_backend: str = "sqlite"
+    fx_rates_loaded: bool = True
 
 
 class CurrencySummaryItem(BaseModel):
