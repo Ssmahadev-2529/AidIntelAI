@@ -113,6 +113,8 @@ def run_medallion_and_network_pipeline(spark=None) -> Dict[str, Any]:
     p5 = _load_json(config.REPORTS_DIR / "phase5_cleaning_report.json")
     wdi_meta = _load_json(config.BASE_DIR / "data" / "wdi" / "wdi_metadata.json")
     dev_sum = _load_json(config.OUTPUT_DIR / "development_need" / "development_pipeline_summary.json")
+    sub_sum = _load_json(config.OUTPUT_DIR / "geospatial_subnational" / "subnational_summary.json")
+    spark_bench = _load_json(config.OUTPUT_DIR / "spark_benchmark" / "spark_benchmarks.json")
 
     lineage = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -123,7 +125,8 @@ def run_medallion_and_network_pipeline(spark=None) -> Dict[str, Any]:
             "Transactions.csv": {"raw_rows": p5.get("transactions", {}).get("raw_rows", 60772), "role": "Immutable IATI disbursement ledger"},
             "WDI_FX_PA_NUS_FCRF": {"raw_rows": 531, "role": "World Bank annual FX conversion rates"},
             "WDI_Development_Indicators": {
-                "raw_rows": wdi_meta.get("total_non_null_observations", 23875),
+                "raw_rows": wdi_meta.get("total_non_null_observations", 35709),
+                "indicators_count": len(wdi_meta.get("indicators", [])),
                 "countries_matched": wdi_meta.get("wdi_matched_countries", 179),
                 "retrieved_utc": wdi_meta.get("retrieved_utc"),
             },
@@ -146,6 +149,8 @@ def run_medallion_and_network_pipeline(spark=None) -> Dict[str, Any]:
             "financial_analytics_marts": 23,
             "development_need_marts": dev_sum.get("tables_written", {}),
             "donor_recipient_network_edges": int(net_rows_written),
+            "subnational_geospatial": sub_sum,
+            "spark_performance_runs": len(spark_bench.get("benchmarks", [])),
             "financial_conservation_usd": dev_sum.get("financial_conservation_usd", {}),
         },
     }

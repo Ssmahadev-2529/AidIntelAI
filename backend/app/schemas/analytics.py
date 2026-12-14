@@ -192,6 +192,11 @@ class RootCauseFindingCard(BaseModel):
     possible_explanation: str
     limitations: str
     evidence_strength: str
+    relevant_dataset: Optional[str] = None
+    country_sector: Optional[str] = None
+    financial_impact: Optional[str] = None
+    confidence_level: Optional[str] = None
+    recommended_investigation: Optional[str] = None
 
 
 class RootCausesResponse(BaseModel):

@@ -22,6 +22,9 @@ import { DevRecommendationsPage } from "./pages/DevRecommendationsPage";
 import { AiResearchAssistantPage } from "./pages/AiResearchAssistantPage";
 import { ProposalIntelligencePage } from "./pages/ProposalIntelligencePage";
 import { DevImpactMonitoringPage } from "./pages/DevImpactMonitoringPage";
+import { PovertyVsAidPage } from "./pages/PovertyVsAidPage";
+import { HealthcareVsAidPage } from "./pages/HealthcareVsAidPage";
+import { SparkPerformanceLabPage } from "./pages/SparkPerformanceLabPage";
 
 function renderPage(page: PageId) {
   switch (page) {
@@ -67,6 +70,12 @@ function renderPage(page: PageId) {
       return <ProposalIntelligencePage />;
     case "impact":
       return <DevImpactMonitoringPage />;
+    case "poverty-aid":
+      return <PovertyVsAidPage />;
+    case "health-aid":
+      return <HealthcareVsAidPage />;
+    case "spark-lab":
+      return <SparkPerformanceLabPage />;
   }
 }
 

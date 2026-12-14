@@ -113,8 +113,8 @@ def build_provenance(store: DataStore, scored_df: pd.DataFrame, scope: str) -> D
 
     return {
         "data_sources": [
-            "IATI Datastore Clean Activity, Budgets (types 1 & 2), and Transactions (type 3 Disbursements)",
-            "World Bank WDI API v2 (10 socio-economic indicators + FX rate series PA.NUS.FCRF, source=2)",
+            "IATI Datastore Clean Activity, Budgets (types 1 & 2), Transactions (type 3 Disbursements), and Embedded Activity Commitments/Expenditures",
+            "World Bank WDI API v2 (15 socio-economic, poverty, and healthcare indicators + FX rate series PA.NUS.FCRF, source=2)",
         ],
         "aligned_financial_window": "2015-2026",
         "wdi_observation_window": wdi_meta.get("date_range", "2010:2025"),
@@ -131,9 +131,9 @@ def build_provenance(store: DataStore, scored_df: pd.DataFrame, scope: str) -> D
             "Missing WDI country-year observations remain null; weights re-normalize only across >=4 observed indicators.",
         ),
         "financial_definition_note": (
-            "Transactions.csv contains 100% IATI type '3' Disbursements. Outgoing Commitments ('2'/'11') and Recipient "
-            "Expenditures ('4') appear only as activity-level metadata counts in Activity.csv (not dated ledger rows) "
-            "and are never equated with Budgets or Disbursements."
+            "Transactions.csv contains 100% IATI type '3' Disbursements (2015-2026). Activity.csv additionally "
+            "contains activity-level embedded Outgoing/Incoming Commitments ('2'/'11') and Actual Expenditures ('4'), "
+            "which are separated cleanly under output/geospatial_subnational/flow_separation_by_currency."
         ),
         "activity_metadata_tx_types_summary": embedded_tx,
         "scope_selected": scope,
@@ -141,7 +141,7 @@ def build_provenance(store: DataStore, scored_df: pd.DataFrame, scope: str) -> D
             "All 8,215 IATI activities are India-anchored (IN); 661 multi-country activities distribute fractional country_pct "
             "shares across 184 partner countries. Co-recipient flows represent multi-country portfolio shares rather than total global ODA."
         ),
-        "aiddata_status": "Not integrated (no AidData geocoded files present in repository).",
+        "aiddata_status": "IATI Activity.csv subnational coordinates integrated (2,386 geocoded activities, 8,586 pins); external AidData archives not bundled.",
     }
 
 
@@ -220,13 +220,18 @@ def _format_country_rows(df: pd.DataFrame) -> List[Dict[str, Any]]:
             "budget_utilization_pct": r.get("budget_utilization_pct"),
             "population": r.get("SP_POP_TOTL"),
             "gdp_per_capita_usd": r.get("NY_GDP_PCAP_CD"),
+            "gni_per_capita_usd": r.get("NY_GNP_PCAP_CD"),
+            "poverty_headcount_pct": r.get("SI_POV_DDAY"),
             "aid_per_capita_usd": r.get("aid_per_capita_usd"),
             "annualized_aid_per_capita_usd": r.get("annualized_aid_per_capita_usd"),
             "aid_pct_of_gdp": r.get("aid_pct_of_gdp"),
             "valid_indicator_count": r.get("valid_indicator_count") or 0,
             "active_weight_coverage_pct": r.get("active_weight_coverage_pct") or 0.0,
             "need_index": r.get("need_index"),
+            "dni_tier": r.get("dni_tier"),
             "allocation_intensity_score": r.get("allocation_intensity_score"),
+            "aid_alignment_score": r.get("aid_alignment_score"),
+            "alignment_quadrant": r.get("alignment_quadrant"),
             "mismatch_score": r.get("mismatch_score"),
             "mismatch_category": r.get("mismatch_category"),
             "health_need_score": r.get("health_need_score"),
@@ -695,6 +700,9 @@ def get_statistical_analysis_payload(
             "region_name": r["region_name"],
             "income_level_name": r["income_level_name"],
             "need_index": clean_value(r["need_index"]),
+            "dni_tier": r.get("dni_tier"),
+            "aid_alignment_score": clean_value(r.get("aid_alignment_score")),
+            "alignment_quadrant": r.get("alignment_quadrant"),
             "aid_per_capita_usd": clean_value(r["aid_per_capita_usd"]),
             "log1p_aid_pc": round(float(r["log1p_aid_pc"]), 4),
             "weighted_disbursement_usd": clean_value(r["weighted_disbursement_usd"]),
@@ -704,14 +712,348 @@ def get_statistical_analysis_payload(
         for _, r in valid.iterrows()
     ]
 
+    # Formal t-test, Mann-Whitney U, and Chi-square hypothesis tests (Module 5)
+    hypothesis_tests: List[Dict[str, Any]] = []
+    # Explicit Poverty vs Aid test (H0/H1 from specification)
+    pov_sub = valid[valid["SI_POV_DDAY"].notna()]
+    if len(pov_sub) >= 6:
+        blk = _corr_test_block(
+            "Spearman Rank Correlation: Poverty Headcount vs. Aid per Capita",
+            pov_sub["SI_POV_DDAY"].to_numpy(dtype=float),
+            pov_sub["aid_per_capita_usd"].to_numpy(dtype=float),
+            "spearman",
+            "Poverty headcount $2.15/day (%)",
+            "Aid per Capita USD",
+        )
+        hypothesis_tests.append({
+            **blk,
+            "test_type": "Spearman Rank Correlation (Non-Parametric)",
+            "test_statistic": blk.get("statistic"),
+            "significance_level": 0.05,
+            "assumption_diagnostics": "Monotonic rank test; handles extreme outliers and non-linear aid-per-capita curves cleanly.",
+        })
+
+    # 1. Independent Sample t-test (Welch with Levene variance diagnostic): High-Need (>=50) vs Low-Need (<50)
+    hi_need = valid[valid["need_index"] >= 50.0]["log1p_aid_pc"].to_numpy(dtype=float)
+    lo_need = valid[valid["need_index"] < 50.0]["log1p_aid_pc"].to_numpy(dtype=float)
+    if len(hi_need) >= 5 and len(lo_need) >= 5:
+        lev_stat, lev_p = stats.levene(hi_need, lo_need)
+        eq_var = bool(lev_p >= 0.05)
+        t_res = stats.ttest_ind(hi_need, lo_need, equal_var=eq_var)
+        diff_mean = float(np.mean(hi_need) - np.mean(lo_need))
+        se_diff = float(np.sqrt(np.var(hi_need, ddof=1) / len(hi_need) + np.var(lo_need, ddof=1) / len(lo_need)))
+        dof_approx = len(hi_need) + len(lo_need) - 2
+        t_crit_ci = float(stats.t.ppf(0.975, df=max(dof_approx, 1)))
+        hypothesis_tests.append({
+            "test_type": "Independent Sample t-test" + (" (Student)" if eq_var else " (Welch)"),
+            "test_name": "Mean log1p(Aid/Capita) Difference: High Need (>=50) vs. Lower Need (<50)",
+            "null_hypothesis": "H0: Mean log1p(aid per capita USD) is equal between High-Need (DNI >= 50) and Lower-Need (DNI < 50) countries.",
+            "alternative_hypothesis": "H1: Mean log1p(aid per capita USD) differs significantly between High-Need and Lower-Need groups.",
+            "sample_n": int(len(hi_need) + len(lo_need)),
+            "group_sizes": {"high_need_n": int(len(hi_need)), "low_need_n": int(len(lo_need))},
+            "test_statistic": round(float(t_res.statistic), 4),
+            "p_value": round(float(t_res.pvalue), 6),
+            "significance_level": 0.05,
+            "significant_at_0_05": bool(t_res.pvalue < 0.05),
+            "confidence_interval_95": [round(diff_mean - t_crit_ci * se_diff, 4), round(diff_mean + t_crit_ci * se_diff, 4)],
+            "assumption_diagnostics": f"Levene variance equality F={lev_stat:.3f}, p={lev_p:.4f} -> equal_var={eq_var}.",
+            "interpretation": (
+                f"High-Need group mean log1p(aid/cap)={np.mean(hi_need):.3f} vs Lower-Need={np.mean(lo_need):.3f} "
+                f"(t={t_res.statistic:.3f}, p={t_res.pvalue:.4g})."
+            ),
+            "limitations": "Per-capita distributions remain right-skewed even after log1p; see non-parametric Mann-Whitney U companion below.",
+        })
+
+    # 2. Mann-Whitney U Test: High Poverty (>=15%) vs Low Poverty (<15%)
+    hi_pov = pov_sub[pov_sub["SI_POV_DDAY"] >= 15.0]["aid_per_capita_usd"].to_numpy(dtype=float)
+    lo_pov = pov_sub[pov_sub["SI_POV_DDAY"] < 15.0]["aid_per_capita_usd"].to_numpy(dtype=float)
+    if len(hi_pov) >= 5 and len(lo_pov) >= 5:
+        mw_pov = stats.mannwhitneyu(hi_pov, lo_pov, alternative="two-sided")
+        r_rb = 1.0 - (2.0 * float(mw_pov.statistic)) / (len(hi_pov) * len(lo_pov))
+        hypothesis_tests.append({
+            "test_type": "Mann-Whitney U Test (Non-Parametric)",
+            "test_name": "Poverty Tier Aid Distribution: High Poverty (>=15%) vs. Low Poverty (<15%)",
+            "null_hypothesis": "H0: Distribution of aid per capita USD is identically distributed across High-Poverty (>=15%) and Low-Poverty (<15%) countries.",
+            "alternative_hypothesis": "H1: High-Poverty and Low-Poverty countries differ systematically in aid per capita distribution.",
+            "sample_n": int(len(hi_pov) + len(lo_pov)),
+            "group_sizes": {"high_poverty_n": int(len(hi_pov)), "low_poverty_n": int(len(lo_pov))},
+            "test_statistic": round(float(mw_pov.statistic), 2),
+            "p_value": round(float(mw_pov.pvalue), 6),
+            "significance_level": 0.05,
+            "significant_at_0_05": bool(mw_pov.pvalue < 0.05),
+            "confidence_interval_95": None,
+            "assumption_diagnostics": f"Rank-biserial effect size r={r_rb:.3f}; requires no normality assumption.",
+            "interpretation": (
+                f"High-Poverty median aid=${np.median(hi_pov):.4f}/cap vs Low-Poverty=${np.median(lo_pov):.4f}/cap "
+                f"(U={mw_pov.statistic:.0f}, p={mw_pov.pvalue:.4g})."
+            ),
+            "limitations": "Only tests stochastic dominance within India-anchored multi-country shares; poverty surveys are sparse in small states.",
+        })
+
+    # 3. Mann-Whitney U Test: High Health Need (>=50) vs Lower Health Need (<50)
+    hl_valid = valid[valid["health_need_score"].notna()]
+    hi_hl = hl_valid[hl_valid["health_need_score"] >= 50.0]["aid_per_capita_usd"].to_numpy(dtype=float)
+    lo_hl = hl_valid[hl_valid["health_need_score"] < 50.0]["aid_per_capita_usd"].to_numpy(dtype=float)
+    if len(hi_hl) >= 5 and len(lo_hl) >= 5:
+        mw_hl = stats.mannwhitneyu(hi_hl, lo_hl, alternative="two-sided")
+        hypothesis_tests.append({
+            "test_type": "Mann-Whitney U Test (Non-Parametric)",
+            "test_name": "Healthcare Deficiency Aid Distribution: High Health Need (>=50) vs. Lower Health Need (<50)",
+            "null_hypothesis": "H0: Aid per capita USD does not differ systematically by Healthcare Need classification.",
+            "alternative_hypothesis": "H1: High Health Need countries differ significantly in aid per capita compared to Lower Health Need countries.",
+            "sample_n": int(len(hi_hl) + len(lo_hl)),
+            "group_sizes": {"high_health_need_n": int(len(hi_hl)), "lower_health_need_n": int(len(lo_hl))},
+            "test_statistic": round(float(mw_hl.statistic), 2),
+            "p_value": round(float(mw_hl.pvalue), 6),
+            "significance_level": 0.05,
+            "significant_at_0_05": bool(mw_hl.pvalue < 0.05),
+            "confidence_interval_95": None,
+            "assumption_diagnostics": "Non-parametric rank-sum comparison over right-skewed per-capita disbursements.",
+            "interpretation": (
+                f"High-Health-Need median aid=${np.median(hi_hl):.4f}/cap vs Lower-Health-Need=${np.median(lo_hl):.4f}/cap "
+                f"(U={mw_hl.statistic:.0f}, p={mw_hl.pvalue:.4g})."
+            ),
+            "limitations": "Total portfolio aid per capita includes non-health infrastructure grants; see Module 2 Health Aid analysis for sector isolation.",
+        })
+
+    # 4. Chi-Square Test of Independence: World Bank Income Level x Aid Alignment Quadrant
+    chi_df = valid[
+        valid["income_level_name"].notna()
+        & (valid["income_level_name"] != "Unclassified")
+        & valid["alignment_quadrant"].notna()
+        & (valid["alignment_quadrant"] != "Insufficient Data")
+    ]
+    if len(chi_df) >= 20:
+        ct = pd.crosstab(chi_df["income_level_name"], chi_df["alignment_quadrant"])
+        ct = ct.loc[ct.sum(axis=1) > 0, ct.sum(axis=0) > 0]
+        if ct.shape[0] >= 2 and ct.shape[1] >= 2:
+            chi2_val, chi_p, dof, ex = stats.chi2_contingency(ct)
+            min_exp = float(np.min(ex))
+            n_tot = float(ct.to_numpy().sum())
+            k_min = max(min(ct.shape[0] - 1, ct.shape[1] - 1), 1)
+            cramers_v = float(np.sqrt(chi2_val / (n_tot * k_min))) if n_tot > 0 else 0.0
+            hypothesis_tests.append({
+                "test_type": "Chi-Square Test of Independence",
+                "test_name": "World Bank Income Group vs. Aid Alignment Quadrant",
+                "null_hypothesis": "H0: Country Aid Alignment Quadrant is statistically independent of World Bank Income Classification.",
+                "alternative_hypothesis": "H1: Aid Alignment Quadrant depends significantly on World Bank Income Classification.",
+                "sample_n": int(n_tot),
+                "group_sizes": {str(idx): int(ct.loc[idx].sum()) for idx in ct.index},
+                "test_statistic": round(float(chi2_val), 4),
+                "p_value": round(float(chi_p), 6),
+                "significance_level": 0.05,
+                "significant_at_0_05": bool(chi_p < 0.05),
+                "confidence_interval_95": None,
+                "assumption_diagnostics": f"dof={int(dof)}, Cramers V={cramers_v:.3f}, min expected cell count={min_exp:.2f}.",
+                "interpretation": (
+                    f"Chi2({int(dof)})={chi2_val:.2f}, p={chi_p:.4g}, Cramers V={cramers_v:.3f}; "
+                    + ("small expected cells (<5) warrant caution." if min_exp < 5.0 else "minimum expected frequency assumption satisfied (>=5).")
+                ),
+                "limitations": "Quadrant cutoffs at score 50 discretize continuous indices and partially correlate with GDP/capita inside both classifications.",
+            })
+
     return {
         "scope": sc,
         "weights_applied": eff_w,
         "correlation_tests": tests,
+        "hypothesis_tests": hypothesis_tests,
         "ols_regression": regression,
         "anova_tests": anova_results,
         "indicator_correlations": indicator_corrs,
         "scatter_points": scatter_points,
+        "provenance": build_provenance(store, scored, sc),
+    }
+
+
+def get_poverty_aid_payload(
+    store: DataStore,
+    scope: str = "multi_country_co_recipient",
+    region: Optional[str] = None,
+    income_level: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Module 1: Poverty vs. Aid Allocation Analysis (SI.POV.DDAY, GDP/GNI/capita, Population, Income Level)."""
+    sc = _validate_scope(scope)
+    scored, _, _ = _get_scored_df(store)
+    df = _scope_filter(scored, sc)
+    if region and region.strip():
+        df = df[df["region_name"].fillna("").str.lower() == region.strip().lower()]
+    if income_level and income_level.strip():
+        df = df[df["income_level_name"].fillna("").str.lower() == income_level.strip().lower()]
+
+    pov_df = df[df["SI_POV_DDAY"].notna()].copy()
+    hi_pov_low_aid = df[
+        (df["SI_POV_DDAY"].fillna(-1) >= 20.0) & (df["alignment_quadrant"] == "High need + low funding")
+    ].sort_values(["SI_POV_DDAY", "mismatch_score"], ascending=[False, False])
+    lo_pov_hi_aid = df[
+        (df["SI_POV_DDAY"].fillna(999) < 10.0) & (df["alignment_quadrant"] == "Low need + high funding")
+    ].sort_values("aid_per_capita_usd", ascending=False)
+
+    def _adequacy(r: pd.Series) -> str:
+        if pd.isna(r.get("mismatch_score")):
+            return "Insufficient Indicators"
+        ms = float(r["mismatch_score"])
+        if ms >= 35.0:
+            return "Severely Under-Indexed"
+        if ms >= 15.0:
+            return "Moderately Under-Indexed"
+        if ms <= -20.0:
+            return "Relatively Over-Indexed"
+        return "Balanced Alignment"
+
+    df["funding_adequacy_tier"] = df.apply(_adequacy, axis=1)
+    adequacy_counts = df["funding_adequacy_tier"].value_counts().to_dict()
+
+    valid_corr = pov_df[pov_df["aid_per_capita_usd"].notna() & (pov_df["weighted_disbursement_usd"] > 0)]
+    corr_stats = {}
+    if len(valid_corr) >= 6:
+        sp = stats.spearmanr(valid_corr["SI_POV_DDAY"].to_numpy(dtype=float), valid_corr["aid_per_capita_usd"].to_numpy(dtype=float))
+        pe = stats.pearsonr(valid_corr["SI_POV_DDAY"].to_numpy(dtype=float), np.log1p(valid_corr["aid_per_capita_usd"].to_numpy(dtype=float)))
+        corr_stats = {
+            "sample_n": int(len(valid_corr)),
+            "spearman_poverty_vs_aid_pc": round(float(sp.statistic), 4),
+            "spearman_p_value": round(float(sp.pvalue), 6),
+            "pearson_poverty_vs_log_aid_pc": round(float(pe.statistic), 4),
+            "pearson_p_value": round(float(pe.pvalue), 6),
+        }
+
+    ranked = df.sort_values(["poverty_econ_need_score", "SI_POV_DDAY"], ascending=False, na_position="last")
+    rows = [
+        {
+            "country_code": r["country_code"],
+            "country_name": r["country_name"] or r["country_code"],
+            "region_name": r["region_name"],
+            "income_level_name": r["income_level_name"],
+            "poverty_headcount_pct": clean_value(r["SI_POV_DDAY"]),
+            "poverty_year": clean_value(r.get("SI_POV_DDAY__yr")),
+            "gdp_per_capita_usd": clean_value(r["NY_GDP_PCAP_CD"]),
+            "gni_per_capita_usd": clean_value(r.get("NY_GNP_PCAP_CD")),
+            "population": clean_value(r["SP_POP_TOTL"]),
+            "weighted_budget_usd": clean_value(r["weighted_budget_usd"]),
+            "weighted_disbursement_usd": clean_value(r["weighted_disbursement_usd"]),
+            "aid_per_capita_usd": clean_value(r["aid_per_capita_usd"]),
+            "poverty_econ_need_score": clean_value(r["poverty_econ_need_score"]),
+            "need_index": clean_value(r["need_index"]),
+            "dni_tier": r.get("dni_tier"),
+            "aid_alignment_score": clean_value(r.get("aid_alignment_score")),
+            "alignment_quadrant": r.get("alignment_quadrant"),
+            "mismatch_score": clean_value(r["mismatch_score"]),
+            "funding_adequacy_tier": r["funding_adequacy_tier"],
+        }
+        for _, r in ranked.iterrows()
+    ]
+
+    return {
+        "scope": sc,
+        "summary": {
+            "countries_analyzed": int(len(df)),
+            "countries_with_poverty_data": int(len(pov_df)),
+            "high_poverty_low_aid_count": int(len(hi_pov_low_aid)),
+            "low_poverty_high_aid_count": int(len(lo_pov_hi_aid)),
+            "mean_poverty_headcount_pct": round(float(pov_df["SI_POV_DDAY"].mean()), 2) if not pov_df.empty else None,
+            "adequacy_breakdown": {str(k): int(v) for k, v in adequacy_counts.items()},
+        },
+        "correlations": corr_stats,
+        "high_poverty_low_aid": [r for r in rows if r["country_code"] in set(hi_pov_low_aid["country_code"])][:25],
+        "low_poverty_high_aid": [r for r in rows if r["country_code"] in set(lo_pov_hi_aid["country_code"])][:25],
+        "items": rows,
+        "provenance": build_provenance(store, scored, sc),
+    }
+
+
+def get_health_aid_payload(
+    store: DataStore,
+    scope: str = "multi_country_co_recipient",
+    region: Optional[str] = None,
+    income_level: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Module 2: Healthcare Need vs. Aid Allocation Analysis across 6 World Bank Health Indicators."""
+    sc = _validate_scope(scope)
+    scored, _, _ = _get_scored_df(store)
+    df = _scope_filter(scored, sc)
+    if region and region.strip():
+        df = df[df["region_name"].fillna("").str.lower() == region.strip().lower()]
+    if income_level and income_level.strip():
+        df = df[df["income_level_name"].fillna("").str.lower() == income_level.strip().lower()]
+
+    sec_df = store.dev_tables.get("sector_need_mismatch", pd.DataFrame())
+    health_sec = pd.DataFrame()
+    if not sec_df.empty:
+        health_sec = sec_df[sec_df["sector_domain"] == "Health & Reproductive Health"][
+            ["country_code", "sector_budget_usd", "sector_disbursement_usd", "sector_aid_per_capita_usd", "sector_share_of_country_pct"]
+        ].rename(columns={
+            "sector_budget_usd": "health_budget_usd",
+            "sector_disbursement_usd": "health_disbursement_usd",
+            "sector_aid_per_capita_usd": "health_aid_per_capita_usd",
+            "sector_share_of_country_pct": "health_share_of_aid_pct",
+        })
+        df = df.merge(health_sec, on="country_code", how="left")
+    for col in ("health_budget_usd", "health_disbursement_usd", "health_aid_per_capita_usd", "health_share_of_aid_pct"):
+        if col not in df.columns:
+            df[col] = 0.0
+    df["health_budget_usd"] = df["health_budget_usd"].fillna(0.0)
+    df["health_disbursement_usd"] = df["health_disbursement_usd"].fillna(0.0)
+    df["health_aid_per_capita_usd"] = df["health_aid_per_capita_usd"].fillna(0.0)
+
+    health_specs = [s for s in WDI_INDICATORS if s.domain == "health"]
+    health_corrs: List[Dict[str, Any]] = []
+    valid_base = df[df["aid_per_capita_usd"].notna() & (df["weighted_disbursement_usd"] > 0)]
+    for spec in health_specs:
+        col = spec.col_alias
+        sub = valid_base[valid_base[col].notna()]
+        if len(sub) >= 6:
+            sr_tot = stats.spearmanr(sub[col].to_numpy(dtype=float), sub["aid_per_capita_usd"].to_numpy(dtype=float))
+            sr_hl = stats.spearmanr(sub[col].to_numpy(dtype=float), sub["health_aid_per_capita_usd"].to_numpy(dtype=float))
+            health_corrs.append({
+                "indicator_code": spec.indicator_code,
+                "indicator_name": spec.indicator_name,
+                "direction": spec.direction,
+                "sample_n": int(len(sub)),
+                "spearman_vs_total_aid_pc": round(float(sr_tot.statistic), 4),
+                "p_value_total_aid": round(float(sr_tot.pvalue), 6),
+                "spearman_vs_health_aid_pc": round(float(sr_hl.statistic), 4),
+                "p_value_health_aid": round(float(sr_hl.pvalue), 6),
+            })
+
+    ranked = df.sort_values(["health_need_score", "SH_STA_MMRT"], ascending=False, na_position="last")
+    rows = [
+        {
+            "country_code": r["country_code"],
+            "country_name": r["country_name"] or r["country_code"],
+            "region_name": r["region_name"],
+            "income_level_name": r["income_level_name"],
+            "health_need_score": clean_value(r["health_need_score"]),
+            "health_exp_pct_gdp": clean_value(r.get("SH_XPD_CHEX_GD_ZS")),
+            "infant_mortality_per_1k": clean_value(r.get("SP_DYN_IMRT_IN")),
+            "under5_mortality_per_1k": clean_value(r.get("SH_DYN_MORT")),
+            "life_expectancy_yrs": clean_value(r.get("SP_DYN_LE00_IN")),
+            "maternal_mortality_per_100k": clean_value(r.get("SH_STA_MMRT")),
+            "physicians_per_1k": clean_value(r.get("SH_MED_PHYS_ZS")),
+            "health_disbursement_usd": clean_value(r["health_disbursement_usd"]),
+            "health_aid_per_capita_usd": clean_value(r["health_aid_per_capita_usd"]),
+            "health_share_of_aid_pct": clean_value(r["health_share_of_aid_pct"]),
+            "total_aid_per_capita_usd": clean_value(r["aid_per_capita_usd"]),
+            "need_index": clean_value(r["need_index"]),
+            "dni_tier": r.get("dni_tier"),
+            "alignment_quadrant": r.get("alignment_quadrant"),
+            "investigation_flag": bool(pd.notna(r["health_need_score"]) and float(r["health_need_score"]) >= 60.0 and float(r["health_disbursement_usd"]) < 500_000.0),
+        }
+        for _, r in ranked.iterrows()
+    ]
+    flagged = [r for r in rows if r["investigation_flag"]]
+
+    return {
+        "scope": sc,
+        "summary": {
+            "countries_analyzed": int(len(df)),
+            "high_health_need_count": int((df["health_need_score"].fillna(-1) >= 60.0).sum()),
+            "countries_flagged_for_investigation": int(len(flagged)),
+            "total_health_disbursement_usd": round(float(df["health_disbursement_usd"].sum()), 2),
+            "mean_health_need_score": round(float(df["health_need_score"].mean()), 2) if df["health_need_score"].notna().any() else None,
+        },
+        "health_correlations": health_corrs,
+        "flagged_countries": flagged[:25],
+        "items": rows,
+        "non_causal_note": "Correlations between national health burdens and DAC Health aid reflect statistical association only, never causal effectiveness or negligence.",
         "provenance": build_provenance(store, scored, sc),
     }
 

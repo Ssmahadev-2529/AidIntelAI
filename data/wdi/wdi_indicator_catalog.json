@@ -14,8 +14,26 @@
     "domain": "health",
     "unit": "per 1,000 live births",
     "direction": "higher_is_more_need",
-    "default_weight": 0.12,
+    "default_weight": 0.08,
     "rationale": "Sensitive summary indicator of maternal/child healthcare access and nutrition."
+  },
+  {
+    "indicator_code": "SP.DYN.IMRT.IN",
+    "indicator_name": "Mortality rate, infant (per 1,000 live births)",
+    "domain": "health",
+    "unit": "per 1,000 live births",
+    "direction": "higher_is_more_need",
+    "default_weight": 0.1,
+    "rationale": "Primary neonatal and acute infant healthcare deficiency indicator."
+  },
+  {
+    "indicator_code": "SH.STA.MMRT",
+    "indicator_name": "Maternal mortality ratio (modeled estimate, per 100,000 live births)",
+    "domain": "health",
+    "unit": "per 100,000 live births",
+    "direction": "higher_is_more_need",
+    "default_weight": 0.1,
+    "rationale": "Measures critical obstetric and primary healthcare system gaps."
   },
   {
     "indicator_code": "SP.DYN.LE00.IN",
@@ -23,8 +41,26 @@
     "domain": "health",
     "unit": "years",
     "direction": "higher_is_less_need",
-    "default_weight": 0.1,
+    "default_weight": 0.06,
     "rationale": "Broad population health and healthcare system outcome measure."
+  },
+  {
+    "indicator_code": "SH.XPD.CHEX.GD.ZS",
+    "indicator_name": "Current health expenditure (% of GDP)",
+    "domain": "health",
+    "unit": "% of GDP",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.05,
+    "rationale": "Domestic healthcare financing investment relative to economic output."
+  },
+  {
+    "indicator_code": "SH.MED.PHYS.ZS",
+    "indicator_name": "Physicians (per 1,000 people)",
+    "domain": "health",
+    "unit": "per 1,000 people",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.05,
+    "rationale": "Clinical healthcare workforce density; sparse in low-reporting years."
   },
   {
     "indicator_code": "SE.SEC.ENRR",
@@ -32,7 +68,7 @@
     "domain": "education",
     "unit": "% gross",
     "direction": "higher_is_less_need",
-    "default_weight": 0.1,
+    "default_weight": 0.07,
     "rationale": "Captures youth human-capital transition beyond basic primary schooling."
   },
   {
@@ -41,7 +77,7 @@
     "domain": "education",
     "unit": "% gross",
     "direction": "higher_is_less_need",
-    "default_weight": 0.05,
+    "default_weight": 0.04,
     "rationale": "Captures foundational primary education access coverage."
   },
   {
@@ -50,7 +86,7 @@
     "domain": "infrastructure",
     "unit": "% of population",
     "direction": "higher_is_less_need",
-    "default_weight": 0.1,
+    "default_weight": 0.06,
     "rationale": "Core physical energy infrastructure prerequisite for services and growth."
   },
   {
@@ -59,7 +95,7 @@
     "domain": "infrastructure",
     "unit": "% of population",
     "direction": "higher_is_less_need",
-    "default_weight": 0.1,
+    "default_weight": 0.06,
     "rationale": "Essential WASH (water, sanitation, hygiene) basic infrastructure coverage."
   },
   {
@@ -68,8 +104,17 @@
     "domain": "economic",
     "unit": "current US$",
     "direction": "higher_is_less_need",
-    "default_weight": 0.15,
-    "rationale": "Macro-economic capacity per person; lower GDP/capita reflects lower domestic fiscal capacity."
+    "default_weight": 0.08,
+    "rationale": "Macro-economic capacity per person; log10-transformed before need inversion."
+  },
+  {
+    "indicator_code": "NY.GNP.PCAP.CD",
+    "indicator_name": "GNI per capita, Atlas method (current US$)",
+    "domain": "poverty",
+    "unit": "current US$",
+    "direction": "higher_is_less_need",
+    "default_weight": 0.0,
+    "rationale": "World Bank Atlas income benchmark used alongside GDP/capita and poverty headcount (optional weight)."
   },
   {
     "indicator_code": "SL.UEM.TOTL.ZS",
@@ -77,7 +122,7 @@
     "domain": "economic",
     "unit": "% of labor force",
     "direction": "higher_is_more_need",
-    "default_weight": 0.08,
+    "default_weight": 0.05,
     "rationale": "Labor market distress and livelihoods vulnerability signal."
   },
   {

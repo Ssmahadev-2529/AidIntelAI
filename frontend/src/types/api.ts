@@ -207,6 +207,11 @@ export interface RootCauseFindingCard {
   possible_explanation: string;
   limitations: string;
   evidence_strength: string;
+  relevant_dataset?: string | null;
+  country_sector?: string | null;
+  financial_impact?: string | null;
+  confidence_level?: string | null;
+  recommended_investigation?: string | null;
 }
 
 export interface RootCausesResponse {
@@ -416,13 +421,18 @@ export interface DevCountryItem {
   budget_utilization_pct: number | null;
   population: number | null;
   gdp_per_capita_usd: number | null;
+  gni_per_capita_usd?: number | null;
+  poverty_headcount_pct?: number | null;
   aid_per_capita_usd: number | null;
   annualized_aid_per_capita_usd: number | null;
   aid_pct_of_gdp: number | null;
   valid_indicator_count: number;
   active_weight_coverage_pct: number;
   need_index: number | null;
+  dni_tier?: string | null;
   allocation_intensity_score: number | null;
+  aid_alignment_score?: number | null;
+  alignment_quadrant?: string | null;
   mismatch_score: number | null;
   mismatch_category: string;
   health_need_score: number | null;
@@ -773,13 +783,138 @@ export interface DevStatisticalAnalysisResponse {
     region_name: string | null;
     income_level_name: string | null;
     need_index: number | null;
+    dni_tier?: string | null;
+    aid_alignment_score?: number | null;
+    alignment_quadrant?: string | null;
     aid_per_capita_usd: number | null;
     log1p_aid_pc: number;
     weighted_disbursement_usd: number | null;
     mismatch_score: number | null;
     mismatch_category: string;
   }[];
+  hypothesis_tests?: {
+    test_type: string;
+    test_name: string;
+    null_hypothesis: string;
+    alternative_hypothesis: string;
+    sample_n: number;
+    group_sizes?: Record<string, number>;
+    test_statistic: number | null;
+    p_value: number | null;
+    significance_level: number;
+    significant_at_0_05: boolean;
+    confidence_interval_95?: number[] | null;
+    assumption_diagnostics?: string;
+    interpretation: string;
+    limitations: string;
+  }[];
   provenance: DevProvenance;
+}
+
+export interface PovertyAidResponse {
+  scope: string;
+  summary: {
+    countries_analyzed: number;
+    countries_with_poverty_data: number;
+    high_poverty_low_aid_count: number;
+    low_poverty_high_aid_count: number;
+    mean_poverty_headcount_pct: number | null;
+    adequacy_breakdown: Record<string, number>;
+  };
+  correlations: {
+    sample_n?: number;
+    spearman_poverty_vs_aid_pc?: number;
+    spearman_p_value?: number;
+    pearson_poverty_vs_log_aid_pc?: number;
+    pearson_p_value?: number;
+  };
+  high_poverty_low_aid: Record<string, any>[];
+  low_poverty_high_aid: Record<string, any>[];
+  items: Record<string, any>[];
+  provenance: DevProvenance;
+}
+
+export interface HealthAidResponse {
+  scope: string;
+  summary: {
+    countries_analyzed: number;
+    high_health_need_count: number;
+    countries_flagged_for_investigation: number;
+    total_health_disbursement_usd: number;
+    mean_health_need_score: number | null;
+  };
+  health_correlations: {
+    indicator_code: string;
+    indicator_name: string;
+    direction: string;
+    sample_n: number;
+    spearman_vs_total_aid_pc: number;
+    p_value_total_aid: number;
+    spearman_vs_health_aid_pc: number;
+    p_value_health_aid: number;
+  }[];
+  flagged_countries: Record<string, any>[];
+  items: Record<string, any>[];
+  non_causal_note: string;
+  provenance: DevProvenance;
+}
+
+export interface SparkBenchmarkRow {
+  experiment_group: string;
+  variant: string;
+  execution_time_ms: number;
+  num_partitions: number;
+  spark_jobs: number;
+  spark_stages: number;
+  shuffle_read_bytes: number;
+  shuffle_write_bytes: number;
+  spill_bytes: number;
+  peak_execution_memory_bytes: number;
+  input_bytes: number;
+  output_size_bytes: number;
+  result_summary: string;
+  notes: string;
+}
+
+export interface SparkPerformanceResponse {
+  generated_utc?: string;
+  spark_version: string;
+  spark_master?: string;
+  driver_memory?: string;
+  default_shuffle_partitions?: number;
+  storage_footprint_bytes: Record<string, number>;
+  benchmarks: SparkBenchmarkRow[];
+  methodology_note?: string;
+}
+
+export interface SubnationalGeoResponse {
+  summary: {
+    geocoded_activities: number;
+    total_subnational_pins: number;
+    spatial_clusters: number;
+    flow_currency_rows: number;
+    source?: string;
+  };
+  clusters_total: number;
+  clusters: {
+    lat_grid: number;
+    lon_grid: number;
+    representative_location: string;
+    pin_count: number;
+    activity_count: number;
+    donor_count: number;
+    top_sector: string | null;
+    sample_donor: string | null;
+    estimated_site_disbursement_usd: number;
+  }[];
+  flow_separation: {
+    flow_category: string;
+    currency: string;
+    transaction_rows: number;
+    activity_count: number;
+    native_amount: number;
+    fx_converted_usd: number | null;
+  }[];
 }
 
 export interface GlobalSearchResponse {

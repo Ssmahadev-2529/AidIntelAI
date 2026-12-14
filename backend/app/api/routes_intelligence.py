@@ -122,3 +122,29 @@ def impact_monitoring(
     store: DataStore = Depends(get_data_store),
 ) -> Dict[str, Any]:
     return intel_svc.get_impact_monitoring_payload(store, country_code=country_code)
+
+
+@router.get("/spark/performance", summary="Module 6: Real PySpark optimization benchmark results & Spark UI stage telemetry")
+def spark_performance(store: DataStore = Depends(get_data_store)) -> Dict[str, Any]:
+    if not store.spark_benchmarks:
+        return {"spark_version": "unknown", "benchmarks": [], "storage_footprint_bytes": {}}
+    return store.spark_benchmarks
+
+
+@router.get("/geospatial/subnational", summary="Module 7: Subnational IATI coordinate pins & Commitments/Disbursements/Expenditure flow separation")
+def geospatial_subnational(
+    limit: int = Query(default=150, ge=10, le=500),
+    sector: Optional[str] = Query(default=None),
+    store: DataStore = Depends(get_data_store),
+) -> Dict[str, Any]:
+    from backend.app.services.analytics_service import df_to_records
+    clusters = store.subnational_clusters.copy()
+    if sector and sector.strip() and not clusters.empty:
+        sq = sector.strip().lower()
+        clusters = clusters[clusters["top_sector"].fillna("").str.lower().str.contains(sq, regex=False)]
+    return {
+        "summary": store.subnational_summary,
+        "clusters_total": int(len(clusters)),
+        "clusters": df_to_records(clusters.head(limit)),
+        "flow_separation": df_to_records(store.flow_separation),
+    }

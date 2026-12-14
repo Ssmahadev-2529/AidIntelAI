@@ -30,10 +30,13 @@ D:\Myprojects\BDA495\
 ├── output\gold\                                   # Medallion lineage JSON + Gold donor_recipient_network Parquet/CSV
 ├── dashboard\app.py                               # Original 9-tab Streamlit app (preserved)
 ├── data\fx_rates_wdi.csv                          # World Bank WDI PA.NUS.FCRF historical FX table
-├── data\wdi\                                      # World Bank WDI 10 socio-economic indicators & metadata
-├── output\development_need\                       # PySpark Need Index, Sector Mismatch & Panel Parquet
+├── data\wdi\                                      # World Bank WDI 15 poverty, health & socio-economic indicators
+├── output\development_need\                       # PySpark 5-tier DNI, Aid Alignment, Sector Mismatch & Panel Parquet
+├── output\geospatial_subnational\                 # PySpark subnational coordinates (2,386 acts) & separated flows
+├── output\spark_benchmark\                        # Real Spark 4.3.0 UI Performance Lab measurements (18 runs)
+├── sql\ & notebooks\                              # Spark SQL query collection & 3 PySpark Jupyter notebooks
 ├── backend\app\                                   # FastAPI REST API, SQLAlchemy RBAC, FX, RAG, Proposals, Impact & Dev Need
-├── frontend\src\                                  # React + TS + Vite 21-page dashboard, Leaflet maps & Global Search
+├── frontend\src\                                  # React + TS + Vite 24-page dashboard, Leaflet maps & Global Search
 ├── ml\                                            # Anomaly detection, forecasting & evaluation
 ├── ingestion\                                     # Non-destructive incremental CSV staging & CDC diff
 ├── tests\                                         # Pytest API, FX, ML, ingestion, RBAC & Playwright E2E

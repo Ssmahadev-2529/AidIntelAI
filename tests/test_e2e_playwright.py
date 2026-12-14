@@ -105,6 +105,8 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
             ("Activity Explorer", "44000-P102771"),
             ("Reports & Downloads", "Country Funding Report"),
             ("Development Need Overview", "Mean Development Need Index"),
+            ("Poverty & Aid Analysis", "Poverty Headcount (%) vs. log1p(Aid per Capita USD)"),
+            ("Healthcare & Aid Analysis", "Health-Sector FX Disbursed"),
             ("Country Need vs Aid", "Configurable Indicator Weights"),
             ("Sector Mismatch Analysis", "Sector Domain Need vs. Allocation Summary"),
             ("Global Mismatch Map", "Donor Concentration"),
@@ -113,6 +115,7 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
             ("AI Research Assistant", "Grounded AI Research Assistant"),
             ("Proposal Intelligence", "Draft Logical Framework"),
             ("Impact Monitoring", "Cumulative Aid Disbursement vs. Annual Flow"),
+            ("Spark Performance Lab", "Parquet Compression (Budgets)"),
         ]
         for nav_name, expected_text in nav_checks:
             page.get_by_role("button", name=nav_name).click()
@@ -124,6 +127,7 @@ def test_e2e_all_twelve_pages_and_flows(live_frontend_url: str) -> None:
                 page.get_by_text("Sector Distribution").first.wait_for(timeout=5000)
                 page.get_by_text("Comparable Funding Gap").first.wait_for(timeout=5000)
                 page.get_by_text("Donor-to-Recipient Stakeholder Flows").first.wait_for(timeout=10000)
+                page.get_by_text("Subnational Geocoded Project Hotspots").first.wait_for(timeout=10000)
                 page.get_by_role("button", name="OpenStreetMap").click()
                 page.get_by_role("button", name="CARTO Vector-Style").click()
                 page.get_by_role("button", name="IN", exact=True).click()

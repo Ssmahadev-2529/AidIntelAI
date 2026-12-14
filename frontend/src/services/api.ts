@@ -17,16 +17,20 @@ import type {
   FundingGapsResponse,
   FxConvertedSummaryResponse,
   GlobalSearchResponse,
+  HealthAidResponse,
   ImpactMonitoringResponse,
   MlAnomaliesResponse,
   MlForecastResponse,
   OverviewResponse,
   PaginatedResponse,
+  PovertyAidResponse,
   ProposalIntelligenceResponse,
   RagAssistantResponse,
   RootCausesResponse,
   SectorItem,
+  SparkPerformanceResponse,
   StakeholderNetworkResponse,
+  SubnationalGeoResponse,
   YearlyTrendItem,
 } from "../types/api";
 
@@ -174,4 +178,11 @@ export const api = {
     apiGet<ProposalIntelligenceResponse>("/proposals/analyze", params),
   getImpactMonitoring: (country_code: string) =>
     apiGet<ImpactMonitoringResponse>("/impact/monitoring", { country_code }),
+  getPovertyAid: (params: Record<string, string | undefined>) =>
+    apiGet<PovertyAidResponse>("/development/poverty-aid", params),
+  getHealthAid: (params: Record<string, string | undefined>) =>
+    apiGet<HealthAidResponse>("/development/health-aid", params),
+  getSparkPerformance: () => apiGet<SparkPerformanceResponse>("/spark/performance"),
+  getSubnationalGeospatial: (limit = 120, sector?: string) =>
+    apiGet<SubnationalGeoResponse>("/geospatial/subnational", { limit, sector }),
 };

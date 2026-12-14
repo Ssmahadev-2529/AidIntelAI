@@ -1,77 +1,77 @@
 {
   "live_frontend_url": "https://aidintel-ai.vercel.app",
-  "total_duration_s": 38.39,
-  "pages_verified": 18,
+  "total_duration_s": 70.74,
+  "pages_verified": 21,
   "page_results": [
     {
       "page": "Executive Overview",
       "status": "PASS",
-      "duration_s": 7.14
+      "duration_s": 11.43
     },
     {
       "page": "Global Funding Map",
       "status": "PASS",
-      "duration_s": 7.19
+      "duration_s": 9.91
     },
     {
       "page": "Country Intelligence",
       "status": "PASS",
-      "duration_s": 3.93
+      "duration_s": 5.96
     },
     {
       "page": "Sector Intelligence",
       "status": "PASS",
-      "duration_s": 1.39
+      "duration_s": 1.4
     },
     {
       "page": "Donor Intelligence",
       "status": "PASS",
-      "duration_s": 0.85
+      "duration_s": 0.86
     },
     {
       "page": "Budget vs Disbursement",
       "status": "PASS",
-      "duration_s": 1.37
+      "duration_s": 1.9
     },
     {
       "page": "Funding Gap Investigation",
       "status": "PASS",
-      "duration_s": 0.86
+      "duration_s": 1.35
     },
     {
       "page": "Root-Cause Explorer",
       "status": "PASS",
-      "duration_s": 0.34
+      "duration_s": 0.35
     },
     {
       "page": "Predictive Intelligence",
       "status": "PASS",
-      "duration_s": 0.42
+      "duration_s": 12.72
     },
     {
       "page": "Data Quality & Transparency",
       "status": "PASS",
-      "duration_s": 0.84
+      "duration_s": 0.86
     },
     {
       "page": "Activity Explorer",
       "status": "PASS",
-      "duration_s": 0.33
+      "duration_s": 0.85
     },
     {
       "page": "Reports & Downloads",
       "status": "PASS",
-      "duration_s": 0.41
+      "duration_s": 0.42
     },
     {
       "page": "Development Need Overview",
       "status": "PASS",
-      "duration_s": 0.85
+      "duration_s": 0.86
     },
     {
       "page": "Country Need vs Aid",
       "status": "PASS",
-      "duration_s": 0.88
+      "duration_s": 0.87
     },
     {
       "page": "Sector Mismatch Analysis",
@@ -86,15 +86,30 @@
     {
       "page": "Statistical Analysis",
       "status": "PASS",
-      "duration_s": 0.93
+      "duration_s": 0.95
     },
     {
       "page": "Evidence Recommendations",
       "status": "PASS",
-      "duration_s": 0.96
+      "duration_s": 1.46
+    },
+    {
+      "page": "AI Research Assistant",
+      "status": "PASS",
+      "duration_s": 2.01
+    },
+    {
+      "page": "Proposal Intelligence",
+      "status": "PASS",
+      "duration_s": 1.44
+    },
+    {
+      "page": "Impact Monitoring",
+      "status": "PASS",
+      "duration_s": 1.43
     }
   ],
-  "backend_api_calls": 53,
+  "backend_api_calls": 62,
   "non_2xx_3xx_responses": [],
   "request_failures": [],
   "console_errors": [],

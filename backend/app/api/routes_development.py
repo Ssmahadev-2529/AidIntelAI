@@ -5,12 +5,14 @@ import json
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from backend.app.core.database import DevelopmentIndicatorConfig, User, get_db
 from backend.app.core.security import record_audit, require_roles
 from backend.app.services import development_service as dev_svc
+from backend.app.services import export_service as exp_svc
 from backend.app.services.data_store import DataStore, get_data_store
 
 router = APIRouter(prefix="/development", tags=["Development Need Intelligence"])
@@ -19,7 +21,7 @@ router = APIRouter(prefix="/development", tags=["Development Need Intelligence"]
 class WeightConfigSaveRequest(BaseModel):
     profile_name: str = Field(..., min_length=2, max_length=60, pattern=r"^[a-zA-Z0-9_.-]+$")
     weights: Dict[str, float]
-    min_indicators: int = Field(default=4, ge=1, le=9)
+    min_indicators: int = Field(default=4, ge=1, le=14)
 
 
 @router.get("/indicators", summary="List integrated World Bank WDI indicators, weights & coverage")
@@ -37,7 +39,7 @@ def get_need_index(
     income_level: Optional[str] = Query(default=None),
     weights: Optional[str] = Query(default=None, description="Optional JSON map of WDI indicator_code -> weight"),
     directions: Optional[str] = Query(default=None, description="Optional JSON map of indicator_code -> higher_is_more_need|higher_is_less_need"),
-    min_indicators: int = Query(default=4, ge=1, le=9),
+    min_indicators: int = Query(default=4, ge=1, le=14),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=50, ge=1, le=200),
     store: DataStore = Depends(get_data_store),
@@ -64,7 +66,7 @@ def get_allocation_mismatch(
     search: Optional[str] = Query(default=None),
     sort_by: str = Query(default="mismatch_score", pattern="^(mismatch_score|need_index|aid_per_capita|disbursement_usd|donor_hhi)$"),
     weights: Optional[str] = Query(default=None),
-    min_indicators: int = Query(default=4, ge=1, le=9),
+    min_indicators: int = Query(default=4, ge=1, le=14),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=50, ge=1, le=200),
     store: DataStore = Depends(get_data_store),
@@ -89,7 +91,7 @@ def get_country_analysis(
     country_code: str = Query(default="IN", min_length=2, max_length=3),
     compare_code: Optional[str] = Query(default=None, min_length=2, max_length=3),
     weights: Optional[str] = Query(default=None),
-    min_indicators: int = Query(default=4, ge=1, le=9),
+    min_indicators: int = Query(default=4, ge=1, le=14),
     store: DataStore = Depends(get_data_store),
 ) -> Dict[str, Any]:
     return dev_svc.get_country_analysis_payload(
@@ -120,7 +122,7 @@ def get_sector_analysis(
 def get_statistical_analysis(
     scope: str = Query(default="multi_country_co_recipient"),
     weights: Optional[str] = Query(default=None),
-    min_indicators: int = Query(default=4, ge=1, le=9),
+    min_indicators: int = Query(default=4, ge=1, le=14),
     store: DataStore = Depends(get_data_store),
 ) -> Dict[str, Any]:
     return dev_svc.get_statistical_analysis_payload(
@@ -135,7 +137,7 @@ def get_statistical_analysis(
 def get_recommendations(
     scope: str = Query(default="multi_country_co_recipient"),
     weights: Optional[str] = Query(default=None),
-    min_indicators: int = Query(default=4, ge=1, le=9),
+    min_indicators: int = Query(default=4, ge=1, le=14),
     store: DataStore = Depends(get_data_store),
 ) -> Dict[str, Any]:
     return dev_svc.get_recommendations_payload(
@@ -143,6 +145,76 @@ def get_recommendations(
         scope=scope,
         weights_json=weights,
         min_indicators=min_indicators,
+    )
+
+
+@router.get("/poverty-aid", summary="Module 1: Poverty headcount, GDP/GNI per capita & income level vs Aid Allocation")
+def get_poverty_aid(
+    scope: str = Query(default="multi_country_co_recipient"),
+    region: Optional[str] = Query(default=None),
+    income_level: Optional[str] = Query(default=None),
+    store: DataStore = Depends(get_data_store),
+) -> Dict[str, Any]:
+    return dev_svc.get_poverty_aid_payload(store, scope=scope, region=region, income_level=income_level)
+
+
+@router.get("/poverty-aid/export", summary="Export Module 1 Poverty vs Aid ranking as CSV or PDF")
+def export_poverty_aid(
+    scope: str = Query(default="multi_country_co_recipient"),
+    format: str = Query(default="csv", pattern="^(csv|pdf)$"),
+    region: Optional[str] = Query(default=None),
+    income_level: Optional[str] = Query(default=None),
+    store: DataStore = Depends(get_data_store),
+):
+    import pandas as pd
+    payload = dev_svc.get_poverty_aid_payload(store, scope=scope, region=region, income_level=income_level)
+    df = pd.DataFrame(payload["items"])
+    if format == "csv":
+        return Response(
+            content=exp_svc.export_csv_bytes(df),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="aidintel_poverty_vs_aid.csv"'},
+        )
+    pdf = exp_svc.export_pdf_bytes("AIDINTEL Poverty vs Aid Allocation Report", f"Scope: {scope}", df)
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="aidintel_poverty_vs_aid.pdf"'},
+    )
+
+
+@router.get("/health-aid", summary="Module 2: 6 WDI Healthcare indicators vs Healthcare & Total Aid Allocation")
+def get_health_aid(
+    scope: str = Query(default="multi_country_co_recipient"),
+    region: Optional[str] = Query(default=None),
+    income_level: Optional[str] = Query(default=None),
+    store: DataStore = Depends(get_data_store),
+) -> Dict[str, Any]:
+    return dev_svc.get_health_aid_payload(store, scope=scope, region=region, income_level=income_level)
+
+
+@router.get("/health-aid/export", summary="Export Module 2 Healthcare vs Aid ranking as CSV or PDF")
+def export_health_aid(
+    scope: str = Query(default="multi_country_co_recipient"),
+    format: str = Query(default="csv", pattern="^(csv|pdf)$"),
+    region: Optional[str] = Query(default=None),
+    income_level: Optional[str] = Query(default=None),
+    store: DataStore = Depends(get_data_store),
+):
+    import pandas as pd
+    payload = dev_svc.get_health_aid_payload(store, scope=scope, region=region, income_level=income_level)
+    df = pd.DataFrame(payload["items"])
+    if format == "csv":
+        return Response(
+            content=exp_svc.export_csv_bytes(df),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="aidintel_health_vs_aid.csv"'},
+        )
+    pdf = exp_svc.export_pdf_bytes("AIDINTEL Healthcare Need vs Aid Report", f"Scope: {scope}", df)
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="aidintel_health_vs_aid.pdf"'},
     )
 
 

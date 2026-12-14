@@ -6,10 +6,12 @@ import {
   Briefcase,
   Building2,
   Compass,
+  Cpu,
   Download,
   FileCheck2,
   GitCompare,
   Globe2,
+  HeartPulse,
   Layers,
   LayoutDashboard,
   Lightbulb,
@@ -26,6 +28,7 @@ import {
   Sun,
   TrendingUp,
   UserCheck,
+  Users,
   X,
 } from "lucide-react";
 import { useFilters } from "../hooks/useFilters";
@@ -46,6 +49,8 @@ export type PageId =
   | "activities"
   | "reports"
   | "need-overview"
+  | "poverty-aid"
+  | "health-aid"
   | "need-country"
   | "need-sector"
   | "need-map"
@@ -53,7 +58,8 @@ export type PageId =
   | "need-recommendations"
   | "ai-assistant"
   | "proposals"
-  | "impact";
+  | "impact"
+  | "spark-lab";
 
 interface NavItem {
   id: PageId;
@@ -76,6 +82,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: "activities", label: "Activity Explorer", section: "AID FLOW INTELLIGENCE", icon: Search },
   { id: "reports", label: "Reports & Downloads", section: "AID FLOW INTELLIGENCE", icon: Download },
   { id: "need-overview", label: "Development Need Overview", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Compass },
+  { id: "poverty-aid", label: "Poverty & Aid Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Users },
+  { id: "health-aid", label: "Healthcare & Aid Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: HeartPulse },
   { id: "need-country", label: "Country Need vs Aid", section: "DEVELOPMENT NEED INTELLIGENCE", icon: GitCompare },
   { id: "need-sector", label: "Sector Mismatch Analysis", section: "DEVELOPMENT NEED INTELLIGENCE", icon: Activity },
   { id: "need-map", label: "Global Mismatch Map", section: "DEVELOPMENT NEED INTELLIGENCE", icon: MapPin },
@@ -84,6 +92,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "ai-assistant", label: "AI Research Assistant", section: "PRACTITIONER WORKFLOWS & AI", icon: Sparkles },
   { id: "proposals", label: "Proposal Intelligence", section: "PRACTITIONER WORKFLOWS & AI", icon: Briefcase },
   { id: "impact", label: "Impact Monitoring", section: "PRACTITIONER WORKFLOWS & AI", icon: LineChart },
+  { id: "spark-lab", label: "Spark Performance Lab", section: "PRACTITIONER WORKFLOWS & AI", icon: Cpu },
 ];
 
 interface AppLayoutProps {

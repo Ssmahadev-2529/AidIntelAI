@@ -1,0 +1,8 @@
+{
+  "generated_utc": "2026-12-14T15:04:01.042721+00:00",
+  "source": "IATI Activity.csv subnational location_point_pos & embedded IATI transactions (types 2,3,4,11)",
+  "geocoded_activities": 2386,
+  "total_subnational_pins": 8586,
+  "spatial_clusters": 2695,
+  "flow_currency_rows": 34
+}

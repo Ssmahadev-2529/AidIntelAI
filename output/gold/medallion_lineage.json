@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-13T12:17:14.776763+00:00",
+  "generated_utc": "2026-12-14T15:11:33.613380+00:00",
   "architecture": "Bronze (Immutable Raw Sources) -> Silver (PySpark Validated & Normalized) -> Gold (Analytical Marts)",
   "bronze": {
     "Activity.csv": {
@@ -19,9 +19,10 @@
       "role": "World Bank annual FX conversion rates"
     },
     "WDI_Development_Indicators": {
-      "raw_rows": 23875,
+      "raw_rows": 35709,
+      "indicators_count": 15,
       "countries_matched": 179,
-      "retrieved_utc": "2026-12-13T11:52:23.783410+00:00"
+      "retrieved_utc": "2026-12-14T14:59:16.891722+00:00"
     }
   },
   "silver": {
@@ -47,6 +48,15 @@
       "regional_inequality_summary": 22
     },
     "donor_recipient_network_edges": 33761,
+    "subnational_geospatial": {
+      "generated_utc": "2026-12-14T15:04:01.042721+00:00",
+      "source": "IATI Activity.csv subnational location_point_pos & embedded IATI transactions (types 2,3,4,11)",
+      "geocoded_activities": 2386,
+      "total_subnational_pins": 8586,
+      "spatial_clusters": 2695,
+      "flow_currency_rows": 34
+    },
+    "spark_performance_runs": 18,
     "financial_conservation_usd": {
       "fact_fx_net_disbursement_usd": 86517132670.0,
       "country_weighted_sum_usd": 86517132670.03,

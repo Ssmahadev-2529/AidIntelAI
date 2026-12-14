@@ -96,3 +96,21 @@ def test_proposal_impact_geospatial_and_search_endpoints() -> None:
         assert srch.status_code == 200
         srch_data = srch.json()
         assert len(srch_data["countries"]) >= 1
+
+        sp = client.get("/api/spark/performance")
+        assert sp.status_code == 200
+        sp_data = sp.json()
+        assert len(sp_data["benchmarks"]) == 18
+        assert sp_data["storage_footprint_bytes"]["parquet_compression_ratio_budgets"] > 100
+
+        sub = client.get("/api/geospatial/subnational")
+        assert sub.status_code == 200
+        sub_data = sub.json()
+        assert sub_data["summary"]["geocoded_activities"] == 2386
+        assert len(sub_data["flow_separation"]) >= 30
+        assert len(sub_data["clusters"]) > 0
+
+        rc = client.get("/api/root-causes", params={"currency": "USD"})
+        assert rc.status_code == 200
+        assert len(rc.json()["findings"]) >= 10
+        assert rc.json()["findings"][0]["relevant_dataset"]

@@ -136,6 +136,19 @@ class DataStore:
         )
         self.medallion_lineage: Dict[str, Any] = read_json_file(gold_dir / "medallion_lineage.json")
 
+        # Subnational Geocoded Pins, Clusters & IATI Flow Separation (< 1 MB RAM)
+        geo_dir = o / "geospatial_subnational"
+        cl_dir = geo_dir / "subnational_location_clusters"
+        fl_dir = geo_dir / "flow_separation_by_currency"
+        pin_dir = geo_dir / "subnational_project_locations"
+        self.subnational_clusters = read_parquet_folder(cl_dir) if any(cl_dir.glob("*.parquet")) else pd.DataFrame()
+        self.flow_separation = read_parquet_folder(fl_dir) if any(fl_dir.glob("*.parquet")) else pd.DataFrame()
+        self.subnational_pins = read_parquet_folder(pin_dir) if any(pin_dir.glob("*.parquet")) else pd.DataFrame()
+        self.subnational_summary: Dict[str, Any] = read_json_file(geo_dir / "subnational_summary.json")
+
+        # Real PySpark Performance Lab Benchmarks JSON
+        self.spark_benchmarks: Dict[str, Any] = read_json_file(o / "spark_benchmark" / "spark_benchmarks.json")
+
         self.available_currencies = (
             self.act_summary.groupby("currency")["aligned_budget_2015_2026"]
             .sum()

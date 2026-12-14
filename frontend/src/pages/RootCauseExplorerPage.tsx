@@ -92,6 +92,13 @@ export const RootCauseExplorerPage: React.FC = () => {
                   <dt className="font-medium text-[var(--p-muted)] text-[13px]">5. Limitations</dt>
                   <dd className="text-[var(--p-muted)] mt-0.5 italic">{f.limitations}</dd>
                 </div>
+                {f.relevant_dataset && (
+                  <div className="pt-2 border-t border-[var(--p-hairline)] space-y-1 text-[12px]">
+                    <div><strong className="text-[var(--p-muted)]">Dataset:</strong> <span className="font-mono">{f.relevant_dataset}</span></div>
+                    <div><strong className="text-[var(--p-muted)]">Impact:</strong> <span className="font-mono">{f.financial_impact}</span></div>
+                    <div><strong className="text-[var(--p-muted)]">Next Investigation:</strong> {f.recommended_investigation}</div>
+                  </div>
+                )}
               </dl>
             </article>
           );

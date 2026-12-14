@@ -170,6 +170,35 @@ export const DevStatisticalAnalysisPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {data.hypothesis_tests && data.hypothesis_tests.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            {data.hypothesis_tests.map((ht, idx) => (
+              <div key={`${ht.test_name}-${idx}`} className="rounded-[8px] border border-[var(--p-accent)]/40 bg-[var(--p-surface)] p-4 text-[12px] space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] font-mono uppercase text-[var(--p-accent)]">{ht.test_type}</span>
+                    <h3 className="text-[14px] font-medium text-[var(--p-ink)]">{ht.test_name}</h3>
+                  </div>
+                  <span className={`font-mono px-2 py-0.5 rounded text-[11px] ${ht.significant_at_0_05 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-slate-500/15 text-[var(--p-muted)]"}`}>
+                    p = {ht.p_value} (alpha={ht.significance_level})
+                  </span>
+                </div>
+                <p><strong>H0:</strong> {ht.null_hypothesis}</p>
+                <p><strong>H1:</strong> {ht.alternative_hypothesis}</p>
+                <p className="font-mono text-[var(--p-ink)]">
+                  Stat = {ht.test_statistic} · n = {ht.sample_n}
+                  {ht.confidence_interval_95 ? ` · 95% CI [${ht.confidence_interval_95.join(", ")}]` : ""}
+                </p>
+                {ht.assumption_diagnostics && (
+                  <p className="text-[var(--p-muted)]"><strong>Diagnostics:</strong> {ht.assumption_diagnostics}</p>
+                )}
+                <p className="text-[var(--p-ink)]"><strong>Interpretation:</strong> {ht.interpretation}</p>
+                <p className="text-[var(--p-muted)]"><strong>Limitations:</strong> {ht.limitations}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* ANOVA Group Breakdown */}

@@ -1,0 +1,35 @@
+flow_category,currency,transaction_rows,activity_count,native_amount,fx_converted_usd
+Actual Expenditure (Type 4),USD,27556,1201,2034719861.31,2034719861.31
+Actual Expenditure (Type 4),GBP,4839,177,355013597.62,472808099.97
+Actual Expenditure (Type 4),EUR,659,43,52649388.55,58034462.12
+Actual Expenditure (Type 4),DKK,6,2,557839.0,85933.24
+Actual Expenditure (Type 4),INR,1,1,202652.0,2453.44
+Actual Expenditure (Type 4),XOF,1,1,50000.0,
+Actual Expenditure (Type 4),AMD,1,1,85723.0,
+Commitment (Types 2 & 11),USD,18155,3292,142146179930.06,142146179930.06
+Commitment (Types 2 & 11),EUR,1369,717,12642501004.37,14256882114.18
+Commitment (Types 2 & 11),INR,30,30,135341437834.0,1926834443.8
+Commitment (Types 2 & 11),CAD,1226,198,2408503575.22,1863515898.04
+Commitment (Types 2 & 11),GBP,1343,655,1166915684.59,1685864809.66
+Commitment (Types 2 & 11),DKK,129,63,1715066911.53,247443308.62
+Commitment (Types 2 & 11),AUD,107,105,92481023.0,80034133.44
+Commitment (Types 2 & 11),NOK,159,65,704452647.0,74385906.43
+Commitment (Types 2 & 11),CHF,208,208,30614194.0,32486971.24
+Commitment (Types 2 & 11),SEK,3,1,74000000.0,8649845.26
+Commitment (Types 2 & 11),KRW,5,5,18762814686.0,
+Commitment (Types 2 & 11),XDR,18,11,303073451.05,
+Disbursement (Type 3),USD,34950,5273,92588360244.12,92588360244.12
+Disbursement (Type 3),EUR,3488,1315,8339298981.44,8478424756.86
+Disbursement (Type 3),GBP,21258,802,1535432336.09,2017115078.69
+Disbursement (Type 3),CAD,1056,194,2289671026.19,1733749475.17
+Disbursement (Type 3),DKK,1861,158,2091518456.47,284381413.41
+Disbursement (Type 3),AUD,184,108,94272053.0,73942094.19
+Disbursement (Type 3),NOK,360,65,546292484.0,57474448.34
+Disbursement (Type 3),CHF,255,255,31759286.0,34114924.35
+Disbursement (Type 3),INR,1686,35,12032310144.0,24350361.88
+Disbursement (Type 3),SEK,8,2,2532000.0,212001.06
+Disbursement (Type 3),NGN,9,1,49895717.88,32861.14
+Disbursement (Type 3),IDR,1,1,220401600.0,13900.68
+Disbursement (Type 3),VND,1,1,107802576.0,4461.13
+Disbursement (Type 3),XDR,503,11,303072541.25,
+Disbursement (Type 3),KRW,10,10,904083474.0,

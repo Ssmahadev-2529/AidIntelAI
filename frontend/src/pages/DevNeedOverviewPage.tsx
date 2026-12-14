@@ -71,9 +71,25 @@ export const DevNeedOverviewPage: React.FC = () => {
     { key: "region", header: "World Bank Region", render: (r) => r.region_name || "—" },
     {
       key: "ni",
-      header: "Need Index (0-100)",
+      header: "Need Index & Tier",
       align: "right",
-      render: (r) => <span className="font-mono font-semibold">{r.need_index?.toFixed(2) ?? "N/A"}</span>,
+      render: (r) => (
+        <div className="text-right">
+          <div className="font-mono font-semibold">{r.need_index?.toFixed(2) ?? "N/A"}</div>
+          <div className="text-[11px] text-[var(--p-muted)]">{r.dni_tier || ""}</div>
+        </div>
+      ),
+    },
+    {
+      key: "align",
+      header: "Alignment (0-100)",
+      align: "right",
+      render: (r) => (
+        <div className="text-right">
+          <div className="font-mono font-semibold">{r.aid_alignment_score?.toFixed(1) ?? "N/A"}</div>
+          <div className="text-[11px] text-[var(--p-muted)]">{r.alignment_quadrant || ""}</div>
+        </div>
+      ),
     },
     {
       key: "aidpc",
@@ -174,7 +190,7 @@ export const DevNeedOverviewPage: React.FC = () => {
         <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5">
           <h2 className="text-[15px] font-medium text-[var(--p-ink)]">Top 12 Highest Measured Need Countries</h2>
           <p className="text-[12px] text-[var(--p-muted)] mb-2">
-            Composite Need Index (0–100) vs. Allocation Intensity Score (0–100) across 9 WDI indicators
+            Composite Need Index (0–100) vs. Allocation Intensity Score (0–100) across 15 WDI indicators
           </p>
           <PlotlyChart
             height={360}

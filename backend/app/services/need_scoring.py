@@ -43,8 +43,26 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="health",
         unit="per 1,000 live births",
         direction="higher_is_more_need",
-        default_weight=0.12,
+        default_weight=0.08,
         rationale="Sensitive summary indicator of maternal/child healthcare access and nutrition.",
+    ),
+    WdiIndicatorSpec(
+        indicator_code="SP.DYN.IMRT.IN",
+        indicator_name="Mortality rate, infant (per 1,000 live births)",
+        domain="health",
+        unit="per 1,000 live births",
+        direction="higher_is_more_need",
+        default_weight=0.10,
+        rationale="Primary neonatal and acute infant healthcare deficiency indicator.",
+    ),
+    WdiIndicatorSpec(
+        indicator_code="SH.STA.MMRT",
+        indicator_name="Maternal mortality ratio (modeled estimate, per 100,000 live births)",
+        domain="health",
+        unit="per 100,000 live births",
+        direction="higher_is_more_need",
+        default_weight=0.10,
+        rationale="Measures critical obstetric and primary healthcare system gaps.",
     ),
     WdiIndicatorSpec(
         indicator_code="SP.DYN.LE00.IN",
@@ -52,8 +70,26 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="health",
         unit="years",
         direction="higher_is_less_need",
-        default_weight=0.10,
+        default_weight=0.06,
         rationale="Broad population health and healthcare system outcome measure.",
+    ),
+    WdiIndicatorSpec(
+        indicator_code="SH.XPD.CHEX.GD.ZS",
+        indicator_name="Current health expenditure (% of GDP)",
+        domain="health",
+        unit="% of GDP",
+        direction="higher_is_less_need",
+        default_weight=0.05,
+        rationale="Domestic healthcare financing investment relative to economic output.",
+    ),
+    WdiIndicatorSpec(
+        indicator_code="SH.MED.PHYS.ZS",
+        indicator_name="Physicians (per 1,000 people)",
+        domain="health",
+        unit="per 1,000 people",
+        direction="higher_is_less_need",
+        default_weight=0.05,
+        rationale="Clinical healthcare workforce density; sparse in low-reporting years.",
     ),
     WdiIndicatorSpec(
         indicator_code="SE.SEC.ENRR",
@@ -61,7 +97,7 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="education",
         unit="% gross",
         direction="higher_is_less_need",
-        default_weight=0.10,
+        default_weight=0.07,
         rationale="Captures youth human-capital transition beyond basic primary schooling.",
     ),
     WdiIndicatorSpec(
@@ -70,7 +106,7 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="education",
         unit="% gross",
         direction="higher_is_less_need",
-        default_weight=0.05,
+        default_weight=0.04,
         rationale="Captures foundational primary education access coverage.",
     ),
     WdiIndicatorSpec(
@@ -79,7 +115,7 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="infrastructure",
         unit="% of population",
         direction="higher_is_less_need",
-        default_weight=0.10,
+        default_weight=0.06,
         rationale="Core physical energy infrastructure prerequisite for services and growth.",
     ),
     WdiIndicatorSpec(
@@ -88,7 +124,7 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="infrastructure",
         unit="% of population",
         direction="higher_is_less_need",
-        default_weight=0.10,
+        default_weight=0.06,
         rationale="Essential WASH (water, sanitation, hygiene) basic infrastructure coverage.",
     ),
     WdiIndicatorSpec(
@@ -97,8 +133,17 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="economic",
         unit="current US$",
         direction="higher_is_less_need",
-        default_weight=0.15,
+        default_weight=0.08,
         rationale="Macro-economic capacity per person; log10-transformed before need inversion.",
+    ),
+    WdiIndicatorSpec(
+        indicator_code="NY.GNP.PCAP.CD",
+        indicator_name="GNI per capita, Atlas method (current US$)",
+        domain="poverty",
+        unit="current US$",
+        direction="higher_is_less_need",
+        default_weight=0.00,
+        rationale="World Bank Atlas income benchmark used alongside GDP/capita and poverty headcount (optional weight).",
     ),
     WdiIndicatorSpec(
         indicator_code="SL.UEM.TOTL.ZS",
@@ -106,7 +151,7 @@ WDI_INDICATORS: List[WdiIndicatorSpec] = [
         domain="economic",
         unit="% of labor force",
         direction="higher_is_more_need",
-        default_weight=0.08,
+        default_weight=0.05,
         rationale="Labor market distress and livelihoods vulnerability signal.",
     ),
     WdiIndicatorSpec(
@@ -158,7 +203,7 @@ def compute_development_need_and_mismatch_scores(
         if col not in out.columns:
             continue
         series = pd.to_numeric(out[col], errors="coerce")
-        if col == "NY_GDP_PCAP_CD":
+        if col in ("NY_GDP_PCAP_CD", "NY_GNP_PCAP_CD"):
             series_t = series.where(series > 0).apply(lambda v: math.log10(v) if pd.notna(v) else float("nan"))
         else:
             series_t = series
@@ -220,11 +265,11 @@ def compute_development_need_and_mismatch_scores(
 
     # Domain sub-indices for Sector Mismatch Mapping (0-100)
     domain_groups = {
-        "health_need_score": ["SH_DYN_MORT", "SP_DYN_LE00_IN"],
+        "health_need_score": ["SH_DYN_MORT", "SP_DYN_IMRT_IN", "SH_STA_MMRT", "SP_DYN_LE00_IN", "SH_XPD_CHEX_GD_ZS", "SH_MED_PHYS_ZS"],
         "education_need_score": ["SE_SEC_ENRR", "SE_PRM_ENRR"],
         "water_need_score": ["SH_H2O_BASW_ZS"],
         "energy_infra_need_score": ["EG_ELC_ACCS_ZS"],
-        "poverty_econ_need_score": ["SI_POV_DDAY", "NY_GDP_PCAP_CD", "SL_UEM_TOTL_ZS"],
+        "poverty_econ_need_score": ["SI_POV_DDAY", "NY_GDP_PCAP_CD", "NY_GNP_PCAP_CD", "SL_UEM_TOTL_ZS"],
     }
     for dcol, cols in domain_groups.items():
         avail_cols = {c: norm_cols[c] for c in cols if c in norm_cols}
@@ -260,6 +305,45 @@ def compute_development_need_and_mismatch_scores(
         else None,
         axis=1,
     )
+
+    # Module 3: 5-Tier Development Needs Index (DNI) Classification
+    def _classify_dni_tier(val: Any) -> str:
+        if pd.isna(val):
+            return "Insufficient Data"
+        score = float(val)
+        if score >= 80.0:
+            return "Critical Development Need"
+        if score >= 60.0:
+            return "High Development Need"
+        if score >= 40.0:
+            return "Moderate Development Need"
+        if score >= 20.0:
+            return "Low Development Need"
+        return "Very Low Development Need"
+
+    out["dni_tier"] = out["need_index"].apply(_classify_dni_tier)
+
+    # Module 4: Aid Alignment Score (0-100: 100 = tight alignment between Need & Aid Intensity)
+    out["aid_alignment_score"] = out.apply(
+        lambda r: round(max(0.0, 100.0 - abs(float(r["need_index"]) - float(r["allocation_intensity_score"]))), 2)
+        if pd.notna(r["need_index"]) and pd.notna(r["allocation_intensity_score"])
+        else None,
+        axis=1,
+    )
+
+    def _classify_quadrant(r: pd.Series) -> str:
+        ni, ai = r.get("need_index"), r.get("allocation_intensity_score")
+        if pd.isna(ni) or pd.isna(ai):
+            return "Insufficient Data"
+        if float(ni) >= 50.0 and float(ai) < 50.0:
+            return "High need + low funding"
+        if float(ni) >= 50.0 and float(ai) >= 50.0:
+            return "High need + adequate funding"
+        if float(ni) < 50.0 and float(ai) >= 50.0:
+            return "Low need + high funding"
+        return "Low need + low funding"
+
+    out["alignment_quadrant"] = out.apply(_classify_quadrant, axis=1)
 
     def _classify(r: pd.Series) -> str:
         ni, ai, ms = r.get("need_index"), r.get("allocation_intensity_score"), r.get("mismatch_score")

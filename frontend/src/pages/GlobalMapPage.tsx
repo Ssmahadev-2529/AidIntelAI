@@ -8,6 +8,7 @@ import type {
   FundingGapsResponse,
   SectorItem,
   StakeholderNetworkResponse,
+  SubnationalGeoResponse,
 } from "../types/api";
 import { WorldAidMap } from "../components/WorldAidMap";
 import { KpiCard } from "../components/KpiCard";
@@ -27,6 +28,7 @@ export const GlobalMapPage: React.FC = () => {
   const [tileProvider, setTileProvider] = useState<"carto" | "osm">("osm");
   const [compareCountryCode, setCompareCountryCode] = useState<string>("");
   const [network, setNetwork] = useState<StakeholderNetworkResponse | null>(null);
+  const [subgeo, setSubgeo] = useState<SubnationalGeoResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,14 +46,16 @@ export const GlobalMapPage: React.FC = () => {
         donor: filters.donor || undefined,
         limit: 10,
       }).catch(() => null),
+      api.getSubnationalGeospatial(15, filters.sector || undefined).catch(() => null),
     ])
-      .then(([ctryRes, donRes, secRes, gapRes, netRes]) => {
+      .then(([ctryRes, donRes, secRes, gapRes, netRes, subRes]) => {
         if (!cancelled) {
           setData(ctryRes);
           setDonors(donRes.items);
           setSectors(secRes.items);
           setGaps(gapRes);
           setNetwork(netRes);
+          setSubgeo(subRes);
         }
       })
       .catch((e: Error) => {
@@ -509,6 +513,77 @@ export const GlobalMapPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {subgeo && subgeo.flow_separation.length > 0 && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5 space-y-2">
+            <h2 className="text-[15px] font-medium">
+              Separated IATI Financial Flows (Commitments vs. Disbursements vs. Expenditure)
+            </h2>
+            <p className="text-[12px] text-[var(--p-muted)]">
+              Extracted from Activity.csv embedded transactions (all historical years) keeping Commitments (Types 2 &amp; 11),
+              Disbursements (Type 3), and Actual Expenditures (Type 4) strictly separate by native currency.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[12px] border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--p-hairline)] text-left text-[var(--p-muted)]">
+                    <th className="py-1.5 pr-2">Flow Category</th>
+                    <th className="py-1.5 pr-2">CCY</th>
+                    <th className="py-1.5 pr-2 text-right">Acts</th>
+                    <th className="py-1.5 pr-2 text-right">Native Sum</th>
+                    <th className="py-1.5 text-right">FX USD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {subgeo.flow_separation.slice(0, 12).map((f, idx) => (
+                    <tr key={`${f.flow_category}-${f.currency}-${idx}`} className="border-b border-[var(--p-hairline)]/60">
+                      <td className="py-1.5 pr-2 font-medium">{f.flow_category}</td>
+                      <td className="py-1.5 pr-2 font-mono">{f.currency}</td>
+                      <td className="py-1.5 pr-2 text-right font-mono">{f.activity_count.toLocaleString()}</td>
+                      <td className="py-1.5 pr-2 text-right font-mono">{formatCompactMoney(f.native_amount, f.currency)}</td>
+                      <td className="py-1.5 text-right font-mono">
+                        {f.fx_converted_usd !== null ? formatCompactMoney(f.fx_converted_usd, "USD") : "No rate"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="rounded-[8px] border border-[var(--p-hairline)] bg-[var(--p-surface)] p-5 space-y-2">
+            <h2 className="text-[15px] font-medium">
+              Subnational Geocoded Project Hotspots ({subgeo.summary.geocoded_activities?.toLocaleString()} Geocoded Activities · {subgeo.summary.total_subnational_pins?.toLocaleString()} Pins)
+            </h2>
+            <p className="text-[12px] text-[var(--p-muted)]">
+              Verified IATI coordinate clusters (<code>location_point_pos</code>) aggregated into spatial clusters.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[12px] border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--p-hairline)] text-left text-[var(--p-muted)]">
+                    <th className="py-1.5 pr-2">Location</th>
+                    <th className="py-1.5 pr-2">Coords</th>
+                    <th className="py-1.5 pr-2 text-right">Acts</th>
+                    <th className="py-1.5 text-right">Est. Disb (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {subgeo.clusters.slice(0, 12).map((c, idx) => (
+                    <tr key={`${c.lat_grid}-${c.lon_grid}-${idx}`} className="border-b border-[var(--p-hairline)]/60">
+                      <td className="py-1.5 pr-2 font-medium truncate max-w-[180px]">{c.representative_location}</td>
+                      <td className="py-1.5 pr-2 font-mono text-[11px]">{c.lat_grid}, {c.lon_grid}</td>
+                      <td className="py-1.5 pr-2 text-right font-mono">{c.activity_count.toLocaleString()}</td>
+                      <td className="py-1.5 text-right font-mono">{formatCompactMoney(c.estimated_site_disbursement_usd, "USD")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

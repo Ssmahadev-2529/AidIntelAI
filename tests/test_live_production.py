@@ -80,6 +80,8 @@ def test_live_production_end_to_end() -> None:
             ("Activity Explorer", "44000-P102771"),
             ("Reports & Downloads", "Country Funding Report"),
             ("Development Need Overview", "Mean Development Need Index"),
+            ("Poverty & Aid Analysis", "Poverty Headcount (%) vs. log1p(Aid per Capita USD)"),
+            ("Healthcare & Aid Analysis", "Health-Sector FX Disbursed"),
             ("Country Need vs Aid", "Configurable Indicator Weights"),
             ("Sector Mismatch Analysis", "Sector Domain Need vs. Allocation Summary"),
             ("Global Mismatch Map", "Donor Concentration"),
@@ -88,6 +90,7 @@ def test_live_production_end_to_end() -> None:
             ("AI Research Assistant", "Grounded AI Research Assistant"),
             ("Proposal Intelligence", "Draft Logical Framework"),
             ("Impact Monitoring", "Cumulative Aid Disbursement vs. Annual Flow"),
+            ("Spark Performance Lab", "Parquet Compression (Budgets)"),
         ]
         for nav_name, expected_text in nav_checks:
             tp = time.time()
@@ -103,6 +106,7 @@ def test_live_production_end_to_end() -> None:
                 )
                 assert page.get_by_text("Configure Google Maps Platform").count() == 0
                 page.get_by_text("Donor-to-Recipient Stakeholder Flows").first.wait_for(timeout=10000)
+                page.get_by_text("Subnational Geocoded Project Hotspots").first.wait_for(timeout=10000)
                 page.get_by_role("button", name="IN", exact=True).click()
                 page.get_by_text("Drilled down to country:").first.wait_for(timeout=15000)
                 page.screenshot(path=str(AUDIT_DIR / "live_02_map.png"), full_page=False)
@@ -134,6 +138,12 @@ def test_live_production_end_to_end() -> None:
                 page.screenshot(path=str(AUDIT_DIR / "live_20_proposals.png"), full_page=False)
             elif nav_name == "Impact Monitoring":
                 page.screenshot(path=str(AUDIT_DIR / "live_21_impact.png"), full_page=False)
+            elif nav_name == "Poverty & Aid Analysis":
+                page.screenshot(path=str(AUDIT_DIR / "live_22_poverty.png"), full_page=False)
+            elif nav_name == "Healthcare & Aid Analysis":
+                page.screenshot(path=str(AUDIT_DIR / "live_23_health.png"), full_page=False)
+            elif nav_name == "Spark Performance Lab":
+                page.screenshot(path=str(AUDIT_DIR / "live_24_spark.png"), full_page=False)
 
             page_results.append({"page": nav_name, "status": "PASS", "duration_s": round(time.time() - tp, 2)})
 
@@ -173,7 +183,7 @@ def test_live_production_end_to_end() -> None:
     }
     report_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    assert len(page_results) == 21
+    assert len(page_results) == 24
     assert len(api_calls) > 0
     assert http_errors == [], f"Unexpected HTTP >=400 errors: {http_errors}"
     assert request_failures == [], f"Unexpected request failures: {request_failures}"

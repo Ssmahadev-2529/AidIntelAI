@@ -112,7 +112,18 @@ def test_wdi_country_mapping_and_financial_conservation() -> None:
 def test_development_api_endpoints_and_custom_weights(client: TestClient) -> None:
     ind = client.get("/api/development/indicators")
     assert ind.status_code == 200
-    assert len(ind.json()["items"]) == 10
+    assert len(ind.json()["items"]) == 15
+
+    # Poverty & Health Modules (M1 & M2)
+    pov = client.get("/api/development/poverty-aid")
+    assert pov.status_code == 200
+    assert pov.json()["summary"]["countries_with_poverty_data"] > 100
+    assert pov.json()["correlations"]["sample_n"] > 100
+
+    hl = client.get("/api/development/health-aid")
+    assert hl.status_code == 200
+    assert len(hl.json()["health_correlations"]) == 6
+    assert hl.json()["summary"]["total_health_disbursement_usd"] > 0
 
     # Custom weights recalculation endpoint
     custom_w = json.dumps({"SI.POV.DDAY": 0.6, "SH.DYN.MORT": 0.4})
@@ -157,6 +168,11 @@ def test_development_api_endpoints_and_custom_weights(client: TestClient) -> Non
         assert t["p_value"] is not None
     assert st_data["ols_regression"]["r_squared"] >= 0.0
     assert len(st_data["anova_tests"]) >= 1
+    assert len(st_data.get("hypothesis_tests", [])) >= 4
+    types_seen = {t["test_type"] for t in st_data["hypothesis_tests"]}
+    assert any("t-test" in t for t in types_seen)
+    assert any("Mann-Whitney" in t for t in types_seen)
+    assert any("Chi-Square" in t for t in types_seen)
 
     # Evidence-based recommendations
     rec = client.get("/api/development/recommendations")
