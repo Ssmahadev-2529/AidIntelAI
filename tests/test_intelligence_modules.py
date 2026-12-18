@@ -56,9 +56,19 @@ def test_rag_assistant_query_and_exports() -> None:
         assert md.status_code == 200
         assert "AIDINTEL" in md.text or "Verified" in md.text
 
-        pdf = client.get("/api/assistant/export", params={"query": "India disbursement and WDI trend", "format": "pdf"})
+        pdf = client.get("/api/assistant/export", params={"query": "India disbursement and WDI trend & <Phase 1>", "format": "pdf"})
         assert pdf.status_code == 200
         assert pdf.content.startswith(b"%PDF")
+
+        # Regression checks for all donor & fallback RAG branches
+        for q in (
+            "Which donors contribute the most USD comparable disbursements and what is their utilization?",
+            "World Bank utilization and disbursements",
+            "zzzz nonexistent topic xyz",
+        ):
+            res = client.post("/api/assistant/query", json={"query": q})
+            assert res.status_code == 200
+            assert len(res.json()["verified_facts"]) >= 1
 
 
 def test_proposal_impact_geospatial_and_search_endpoints() -> None:

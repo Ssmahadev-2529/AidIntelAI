@@ -5,6 +5,7 @@ documentation chunks without external LLM hallucination, citing exact sources, s
 """
 
 import datetime
+import html
 import io
 import re
 from pathlib import Path
@@ -228,9 +229,9 @@ def answer_research_query(
                 "reporting_org_ref": r.get("reporting_org_ref"),
                 "reporting_org_name": r.get("reporting_org_name"),
                 "comparable_activities": int(r.get("comparable_activities", 0)),
-                "comparable_budget_usd": float(r.get("comparable_budget_2015_2026", 0.0)),
-                "comparable_disbursement_usd": float(r.get("comparable_disbursement_2015_2026", 0.0)),
-                "utilization_pct": ana_svc.clean_value(r.get("aggregate_utilization_pct")),
+                "comparable_budget_usd": float(r.get("aligned_budget_2015_2026", 0.0)),
+                "comparable_disbursement_usd": float(r.get("net_disbursement_2015_2026", 0.0)),
+                "utilization_pct": ana_svc.clean_value(r.get("utilization_pct")),
             }
             facts.append(
                 f"Donor {donor_ctx['reporting_org_name']} (USD comparable): {donor_ctx['comparable_activities']} activities, "
@@ -238,11 +239,11 @@ def answer_research_query(
                 f"Utilization {donor_ctx['utilization_pct']}%."
             )
             sources_cited.append("output/utilization/utilization_by_donor (USD)")
-    elif not don_df.empty and any(w in q_clean.lower() for w in ["donor", "top", "who funds", "provider", "agency"]):
-        top_d = don_df[don_df["currency"] == "USD"].sort_values("comparable_disbursement_2015_2026", ascending=False).head(3)
+    elif not don_df.empty and re.search(r"\b(donor|donors|top|who funds|provider|providers|agency|agencies)\b", q_clean.lower()):
+        top_d = don_df[don_df["currency"] == "USD"].sort_values("net_disbursement_2015_2026", ascending=False).head(3)
         if not top_d.empty:
             d_list = "; ".join(
-                f"{r['reporting_org_name']} (${float(r['comparable_disbursement_2015_2026']):,.0f})"
+                f"{r['reporting_org_name']} (${float(r['net_disbursement_2015_2026']):,.0f}, util {ana_svc.clean_value(r.get('utilization_pct'))}%)"
                 for _, r in top_d.iterrows()
             )
             facts.append(f"Top USD comparable donors (2015–2026): {d_list}.")
@@ -347,22 +348,23 @@ def export_research_report_bytes(payload: Dict[str, Any], fmt: str = "md") -> by
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=40, rightMargin=40, topMargin=40, bottomMargin=40)
     styles = getSampleStyleSheet()
+    esc = lambda s: html.escape(str(s), quote=False)
     story = [
         Paragraph("<b>AIDINTEL Evidence-Backed Research Brief</b>", styles["Title"]),
-        Paragraph(f"<b>Query:</b> {payload['query']}", styles["Normal"]),
-        Paragraph(f"<b>Generated UTC:</b> {payload['generated_utc']}", styles["Normal"]),
+        Paragraph(f"<b>Query:</b> {esc(payload['query'])}", styles["Normal"]),
+        Paragraph(f"<b>Generated UTC:</b> {esc(payload['generated_utc'])}", styles["Normal"]),
         Spacer(1, 12),
         Paragraph("<b>Verified Analytical Findings</b>", styles["Heading2"]),
     ]
     for f in payload["verified_facts"]:
-        story.append(Paragraph(f"• {f}", styles["Normal"]))
+        story.append(Paragraph(f"• {esc(f)}", styles["Normal"]))
     story.append(Spacer(1, 10))
     story.append(Paragraph("<b>Data Sources &amp; Documentation Cited</b>", styles["Heading2"]))
     for s in payload["sources_cited"]:
-        story.append(Paragraph(f"• {s}", styles["Normal"]))
+        story.append(Paragraph(f"• {esc(s)}", styles["Normal"]))
     story.append(Spacer(1, 10))
     story.append(Paragraph("<b>Limitations &amp; Epistemic Guardrails</b>", styles["Heading2"]))
     for lim in payload["limitations"]:
-        story.append(Paragraph(f"• {lim}", styles["Normal"]))
+        story.append(Paragraph(f"• {esc(lim)}", styles["Normal"]))
     doc.build(story)
     return buf.getvalue()

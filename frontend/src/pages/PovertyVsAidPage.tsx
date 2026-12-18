@@ -14,6 +14,8 @@ export const PovertyVsAidPage: React.FC = () => {
   const [region, setRegion] = useState("");
   const [incomeLevel, setIncomeLevel] = useState("");
   const [data, setData] = useState<PovertyAidResponse | null>(null);
+  const [allRegions, setAllRegions] = useState<string[]>([]);
+  const [allIncomes, setAllIncomes] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,7 +30,13 @@ export const PovertyVsAidPage: React.FC = () => {
         income_level: incomeLevel || undefined,
       })
       .then((res) => {
-        if (!cancelled) setData(res);
+        if (!cancelled) {
+          setData(res);
+          const nextRegions = Array.from(new Set(res.items.map((x) => x.region_name).filter(Boolean))) as string[];
+          const nextIncomes = Array.from(new Set(res.items.map((x) => x.income_level_name).filter(Boolean))) as string[];
+          setAllRegions((prev) => Array.from(new Set([...prev, ...nextRegions])).sort());
+          setAllIncomes((prev) => Array.from(new Set([...prev, ...nextIncomes])).sort());
+        }
       })
       .catch((e: Error) => {
         if (!cancelled) setError(e.message);
@@ -45,14 +53,14 @@ export const PovertyVsAidPage: React.FC = () => {
   if (error) return <ErrorState message={error} />;
   if (!data) return null;
 
-  const povItems = data.items.filter((r) => r.poverty_headcount_pct !== null && r.aid_per_capita_usd !== null);
+  const povItems = data.items.filter((r) => r.poverty_headcount_pct != null && r.aid_per_capita_usd != null);
   const exportHref = (fmt: "csv" | "pdf") =>
     `${API_BASE}/development/poverty-aid/export?scope=${scope}&format=${fmt}` +
     (region ? `&region=${encodeURIComponent(region)}` : "") +
     (incomeLevel ? `&income_level=${encodeURIComponent(incomeLevel)}` : "");
 
-  const regions = Array.from(new Set(data.items.map((x) => x.region_name).filter(Boolean))) as string[];
-  const incomes = Array.from(new Set(data.items.map((x) => x.income_level_name).filter(Boolean))) as string[];
+  const regions = allRegions;
+  const incomes = allIncomes;
 
   const cols: ColumnDef<Record<string, any>>[] = [
     {
@@ -70,25 +78,25 @@ export const PovertyVsAidPage: React.FC = () => {
       key: "pov",
       header: "Poverty $2.15/day",
       align: "right",
-      render: (r) => (r.poverty_headcount_pct !== null ? `${Number(r.poverty_headcount_pct).toFixed(1)}%` : "N/A"),
+      render: (r) => (r.poverty_headcount_pct != null ? `${Number(r.poverty_headcount_pct).toFixed(1)}%` : "N/A"),
     },
     {
       key: "gdp",
       header: "GDP / Cap",
       align: "right",
-      render: (r) => (r.gdp_per_capita_usd !== null ? `$${Number(r.gdp_per_capita_usd).toLocaleString()}` : "N/A"),
+      render: (r) => (r.gdp_per_capita_usd != null ? `$${Number(r.gdp_per_capita_usd).toLocaleString()}` : "N/A"),
     },
     {
       key: "gni",
       header: "GNI / Cap (Atlas)",
       align: "right",
-      render: (r) => (r.gni_per_capita_usd !== null ? `$${Number(r.gni_per_capita_usd).toLocaleString()}` : "N/A"),
+      render: (r) => (r.gni_per_capita_usd != null ? `$${Number(r.gni_per_capita_usd).toLocaleString()}` : "N/A"),
     },
     {
       key: "aidpc",
       header: "Aid / Capita (USD)",
       align: "right",
-      render: (r) => (r.aid_per_capita_usd !== null ? `$${Number(r.aid_per_capita_usd).toFixed(4)}` : "N/A"),
+      render: (r) => (r.aid_per_capita_usd != null ? `$${Number(r.aid_per_capita_usd).toFixed(4)}` : "N/A"),
     },
     {
       key: "disb",
@@ -102,7 +110,7 @@ export const PovertyVsAidPage: React.FC = () => {
       align: "right",
       render: (r) => (
         <span className="font-mono font-semibold">
-          {r.aid_alignment_score !== null ? `${Number(r.aid_alignment_score).toFixed(1)}` : "N/A"}
+          {r.aid_alignment_score != null ? `${Number(r.aid_alignment_score).toFixed(1)}` : "N/A"}
         </span>
       ),
     },

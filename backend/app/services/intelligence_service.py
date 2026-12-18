@@ -1,6 +1,7 @@
 """Proposal Intelligence, Impact Monitoring, Geospatial Slice, Stakeholder Network & Global Search."""
 
 import datetime
+import html
 import io
 import math
 from typing import Any, Dict, List, Optional
@@ -213,23 +214,24 @@ def export_proposal_brief_bytes(payload: Dict[str, Any], fmt: str = "md") -> byt
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=40, rightMargin=40, topMargin=40, bottomMargin=40)
     styles = getSampleStyleSheet()
+    esc = lambda s: html.escape(str(s), quote=False)
     story = [
-        Paragraph(f"<b>Proposal Intelligence Brief: {inp['project_title']}</b>", styles["Title"]),
-        Paragraph(f"{inp['country_name']} ({inp['country_code']}) · {inp['sector_domain']} · Target ${inp['target_budget_usd']:,.0f}", styles["Normal"]),
+        Paragraph(f"<b>Proposal Intelligence Brief: {esc(inp['project_title'])}</b>", styles["Title"]),
+        Paragraph(f"{esc(inp['country_name'])} ({esc(inp['country_code'])}) · {esc(inp['sector_domain'])} · Target ${inp['target_budget_usd']:,.0f}", styles["Normal"]),
         Spacer(1, 10),
-        Paragraph(payload["concept_brief"]["problem_statement"], styles["Normal"]),
+        Paragraph(esc(payload["concept_brief"]["problem_statement"]), styles["Normal"]),
         Spacer(1, 10),
         Paragraph("<b>Top Historically Aligned Donors</b>", styles["Heading2"]),
     ]
     for d in payload["recommended_donors"][:6]:
         story.append(
             Paragraph(
-                f"• {d['reporting_org_name']} — Fit {d['alignment_fit_score']}/100 · {d['historical_activities']} projects · Median ${d['median_activity_disb_usd']:,.0f}",
+                f"• {esc(d['reporting_org_name'])} — Fit {d['alignment_fit_score']}/100 · {d['historical_activities']} projects · Median ${d['median_activity_disb_usd']:,.0f}",
                 styles["Normal"],
             )
         )
     story.append(Spacer(1, 10))
-    story.append(Paragraph(f"<b>Risk Note:</b> {payload['historical_delivery_risks']['guidance_note']}", styles["Normal"]))
+    story.append(Paragraph(f"<b>Risk Note:</b> {esc(payload['historical_delivery_risks']['guidance_note'])}", styles["Normal"]))
     doc.build(story)
     return buf.getvalue()
 

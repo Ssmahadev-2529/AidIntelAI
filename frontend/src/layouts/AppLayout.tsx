@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Activity,
   BarChart3,
@@ -134,6 +134,24 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
   const [quickSearch, setQuickSearch] = useState("");
   const [quickResults, setQuickResults] = useState<GlobalSearchResponse | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
+  const quickSearchRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onMouseDown = (ev: MouseEvent) => {
+      if (quickSearchRef.current && !quickSearchRef.current.contains(ev.target as Node)) {
+        setQuickOpen(false);
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setQuickOpen(false);
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     const q = quickSearch.trim();
@@ -322,7 +340,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ activePage, onNavigate, ch
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="relative hidden md:block">
+                <div ref={quickSearchRef} className="relative hidden md:block">
                   <div className="relative flex items-center">
                     <Search className="w-3.5 h-3.5 text-[var(--p-muted)] absolute left-2.5 pointer-events-none" />
                     <input

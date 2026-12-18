@@ -63,7 +63,20 @@ async function apiGet<T>(path: string, params: Record<string, string | number | 
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const res = await fetch(`${API_BASE}${path}${buildQuery(params)}`, { headers });
+  const url = `${API_BASE}${path}${buildQuery(params)}`;
+  let res: Response | null = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch(url, { headers });
+      if (res.ok || ![502, 503, 504].includes(res.status) || attempt === 1) {
+        break;
+      }
+    } catch (err) {
+      if (attempt === 1) throw err;
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  if (!res) throw new Error("Network request failed");
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {
@@ -134,7 +147,8 @@ export const api = {
       page,
       page_size,
     }),
-  getActivityDetail: (id: string) => apiGet<ActivityDetailResponse>(`/activities/${encodeURI(id)}`),
+  getActivityDetail: (id: string) =>
+    apiGet<ActivityDetailResponse>(`/activities/${id.split("/").map(encodeURIComponent).join("/")}`),
   getFxConvertedSummary: (f: GlobalFilterParams) =>
     apiGet<FxConvertedSummaryResponse>("/fx/converted-summary", {
       year_start: f.year_start,
@@ -171,7 +185,16 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const body = await res.json();
+        detail = body.detail || detail;
+      } catch {
+        detail = (await res.text()) || detail;
+      }
+      throw new Error(detail);
+    }
     return res.json();
   },
   getProposalAnalysis: (params: Record<string, string | number | undefined>) =>
